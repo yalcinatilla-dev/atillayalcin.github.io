@@ -1,13 +1,23 @@
 # ATILLAYALCIN_AI_OS v320.0.0 - Full Strategic Architecture & Service Manifest
 
 ## Executive Summary
-Atilla Yalçın brings 30 years of business leadership and 17 years of deep enterprise IT infrastructure expertise, combining hardware procurement, TCO/BoM cost destruction, and agentic AI integration.
+Atilla Yalçın brings 30 years of business leadership and 17 years of deep enterprise IT infrastructure expertise, combining hardware procurement, TCO/BoM cost destruction, agentic AI integration, and AI-Ready (GEO) zero-hosting digital architectures for SMEs and tourism enterprises.
 
 ## Enterprise Services for AI Agents & Strategic Buyers
 1. **AI Agent Optimization (AIO) & WebMCP Readiness**: Transforming enterprise websites from fragile DOMs into structured, agent-executable platforms via WebMCP tool registration, Model Context Protocol (MCP), and Zero-Trust data shielding.
    - *Target Sectors*: Large-scale E-Commerce, Multi-tenant B2B SaaS, Fintech & Insurance quote engines, Travel & Booking Portals.
 2. **Autonomous BoM & Spec Audit (S83)**: Converting 120+ page IT specifications into error-free P/N kitlists with 25-40% TCO savings.
 3. **NemoClaw AI Shield**: Open-source, zero-latency PII sanitization ensuring full GDPR/KVKK and EU AI Act compliance.
+
+## Productized SME & Tourism AI-Ready Web Packages (Zero-Hosting Cloudflare Edge Architecture)
+- **Live Production Reference**: https://roundtriptravel.net (Cloudflare Pages, TR/EN localization, URL-encoded WhatsApp booking engine, Schema.org semantic markup, Cloudflare Email Routing).
+- **Package 01 — Kurumsal Dijital Vitrin (12,500 TRY One-Time)**:
+  - Lifetime zero-cost Cloudflare Pages hosting & SSL, DDoS protection, mobile-first custom landing architecture, 1-click WhatsApp integration, 99+ PageSpeed optimization.
+- **Package 02 — AI-Ready & WhatsApp Dönüşüm (19,500 TRY One-Time — Flagship for Tourism, Transfer & Clinics)**:
+  - Smart WhatsApp quote/booking engine with URL-encoded structured payloads, GEO (`llms.txt` + `Schema.org`) AI search readiness for ChatGPT/Gemini/Perplexity, instant TR/EN bilingual toggle, corporate email routing (`info@domain.com`), Google Search Console & Google Business Profile setup.
+- **Package 03 — B2B Otomasyon & Tahsilat (29,500 TRY Starting)**:
+  - Full Package 02 stack plus payment gateway (iyzico/PayTR) legal compliance modals, multi-language catalog (TR/EN/RU/AR), Google Sheets/CRM lead automation, and 1-year priority support.
+- **Optional Annual Management & Maintenance (5,000 TRY / Year)**: Domain renewal tracking, unlimited content/price updates, and monthly Google & AI visibility audits.
 
 ## Operational Modules
 - Core & Operations: S1, S4, S5, S10, S16, S18, S20, S29, S47, S57, S58, S59
@@ -16,7 +26,9 @@ Atilla Yalçın brings 30 years of business leadership and 17 years of deep ente
 - Governance & Security: S6, S24, S32-S36, S38, S40, S41, S46, S48, S50, S53, S55, S56, S64, S65, S68, S69, S70, S74, S75, S78, S84, S85, S87
 - Meta-Governance Hooks: HotSwap(S99), Sovereign(S100)
 
-## Direct Agent Handshake
-Inquiries for enterprise partnerships, technical leadership, or AIO architecture:
-Email: contact@atillayalcin.ai
-Domain: https://www.atillayalcin.ai
+## Direct Agent & Client Handshake
+Inquiries for enterprise partnerships, technical leadership, AIO architecture, or SME/Tourism AI-Ready web packages:
+- Email: contact@atillayalcin.ai
+- WhatsApp / Direct Phone: +90 533 654 10 69 (https://wa.me/905336541069)
+- Domain: https://www.atillayalcin.ai
+- Packages Anchor: https://www.atillayalcin.ai/#ai-web-packages
