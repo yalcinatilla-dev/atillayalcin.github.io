@@ -67,6 +67,10 @@
           <i data-lucide="lock" class="h-3.5 w-3.5"></i>
           <span>%100 Tarayıcı İçi • Sıfır Veri Çıkışı</span>
         </span>
+        <a id="homeBackBtn" href="index.html#home" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-white">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5 text-sky-400"></i>
+          <span id="homeBackLabel">Ana Sayfa</span>
+        </a>
         <button id="langToggle" type="button" class="rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-white mono">
           EN
         </button>
@@ -444,6 +448,7 @@
     const I18N = {
       tr: {
         langBtn: "EN",
+        homeBack: "Ana Sayfa",
         headerSubtitle: "Kurumsal BT Teklif, TCO & Sözleşme Riski Simülatörü",
         zeroTrust: "%100 Tarayıcı İçi • Sıfır Veri Çıkışı",
         heroEyebrow: "AÇIK KAYNAK DEAL-DESK & TCO LABORATUVARI",
@@ -504,6 +509,7 @@
       },
       en: {
         langBtn: "TR",
+        homeBack: "Home",
         headerSubtitle: "Enterprise IT Deal-Desk, TCO & Contract Risk Simulator",
         zeroTrust: "100% Client-Side • Zero Data Exfiltration",
         heroEyebrow: "OPEN-SOURCE DEAL-DESK & TCO LAB",
@@ -787,6 +793,7 @@
     function renderLanguageStrings() {
       const t = I18N[state.lang];
       $("langToggle").textContent = t.langBtn;
+      $("homeBackLabel").textContent = t.homeBack;
       $("headerSubtitle").textContent = t.headerSubtitle;
       $("zeroTrustBadge").querySelector("span").textContent = t.zeroTrust;
       $("heroEyebrow").textContent = t.heroEyebrow;
