@@ -1105,7 +1105,7 @@
             <span class="aios-tag">S01 Macro Router</span>
           </div>
           <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">
-            Gelen talebi DOM-A..H ekseninde yönlendirir, yalnızca en yüksek sinyalli 2–4 mikro-komutu uyandırır ve onay kapılarını yönetir.
+            IntentGate ön kontrolü, <code>/full-audit</code> makro zinciri, ADR Inherited Wisdom delegasyonu ve tek-GPU/bulut Adaptif Dağıtım (<code>--serial</code> / <code>--parallel</code>) ile DOM-A..H ajanlarını yönetir.
           </p>
         </div>
         <div class="aios-agent-card" style="border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.05);">
@@ -1114,7 +1114,7 @@
             <span class="aios-tag" style="border-color:rgba(244,63,94,0.4); color:#fb7185;">Anti-Confirmation Pass</span>
           </div>
           <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">
-            <code>/devil</code> ve <code>/red-team</code> tetiklendiğinde bağımsız denetçi olarak varsayımları çürütür, Zero-Trust (S04) kontrolü yapar.
+            <code>/full-audit</code>, <code>/devil</code> ve <code>/red-team</code> akışlarında salt-okunur (<code>edit: deny</code>) çapraz model (<code>gemma4:12b</code> + Fallback) ile varsayımları çürütür; <code>SYSTEM_KERNEL</code> S04 <code>[UNVERIFIED]</code> denetimi yapar.
           </p>
         </div>
       </div>
@@ -1128,6 +1128,9 @@
         <span class="aios-pill">Durum &amp; Karar Kaydı: /adr-log (.team/decisions/)</span>
         <span class="aios-pill">Adaptif Çıktı: --full | --compact | --raw</span>
         <span class="aios-pill">Onay Kapısı: SHA-256 Checkpoint</span>
+              <span class="aios-pill">Makro &amp; Dağıtım: /full-audit (--serial | --parallel)</span>
+              <span class="aios-pill">Zero-Trust: PreToolUse PII Hook &amp; init-ollama</span>
+              <span class="aios-pill">Doğrulama: Field Replay Benchmarks (4 Senaryo)</span>
       </div>
     </div>
 
