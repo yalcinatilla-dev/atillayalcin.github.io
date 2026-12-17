@@ -1017,16 +1017,19 @@
     <!-- Başlık & Durum Rozeti -->
     <div style="text-align: center; margin-bottom: 36px;">
       <h4 style="color: #00d2ff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; margin: 0 0 10px 0;">
-        <i class="fas fa-network-wired"></i> Proprietary Cognitive Engine
+        <i class="fas fa-network-wired"></i> Open-Source Local-First AI OS (MIT)
       </h4>
       <h3 id="os-title" style="color: #fff; font-size: 2.4rem; margin: 0 0 16px 0; font-weight: 800; letter-spacing: -0.5px; transition: all 0.4s;">
         ATILLAYALCIN_AI_OS
       </h3>
+      <p id="aios-elevator-pitch" style="color: #94a3b8; font-size: 0.98rem; max-width: 760px; margin: 0 auto 18px auto; line-height: 1.65;">
+        Hassas kurumsal veriyi buluta çıkarmadan; <strong style="color: #e2e8f0;">1 Orkestratör, 8 Uzman Ajan ve 1 Bağımsız Denetçi (Critic)</strong> ile yerel GPU üzerinde çalışan açık kaynak karar destek mimarisi.
+      </p>
 
       <div style="display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.55); padding: 10px 20px; border-radius: 50px;">
         <span style="width: 8px; height: 8px; background: #00d2ff; border-radius: 50%; display: inline-block; animation: aiosPulse 1.6s infinite;"></span>
         <span style="color: #e2e8f0; font-size: 0.88rem; font-weight: 600;">
-          v324.0.0 Aktif • 88 Bilişsel Devre → 8 Domain (DOM-A..H) • 10 Canlı OpenCode 2.x Ajanı • 120+ Komut
+          v324.0.0 Aktif • 10 Canlı OpenCode 2.x Ajanı • 27 Slash Komutu • 88 Bilişsel Modül (8 Domain)
         </span>
       </div>
 
@@ -1049,11 +1052,11 @@
 
       <!-- Görünüm Anahtarı -->
       <div style="display: inline-flex; background: #0c0c0c; border: 1px solid #2a2a2a; border-radius: 8px; padding: 4px; gap: 4px;">
-        <button id="btn-view-matrix" onclick="switchAiosView('matrix')" style="background: #00d2ff; color: #050505; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;">
-          88 Modül Matrisi
-        </button>
-        <button id="btn-view-agents" onclick="switchAiosView('agents')" style="background: transparent; color: #94a3b8; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+        <button id="btn-view-agents" onclick="switchAiosView('agents')" style="background: #00d2ff; color: #050505; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;">
           Canlı 10-Ajan Mimarisi
+        </button>
+        <button id="btn-view-matrix" onclick="switchAiosView('matrix')" style="background: transparent; color: #94a3b8; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+          88 Modül Matrisi
         </button>
       </div>
 
@@ -1069,7 +1072,7 @@
       </div>
 
       <!-- Domain Filtresi -->
-      <div id="filter-wrap" style="display: flex; align-items: center; gap: 10px;">
+      <div id="filter-wrap" style="display: flex; align-items: center; gap: 10px; visibility: hidden;">
         <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Hiyerarşi Filtresi:</span>
         <select id="category-filter" onchange="filterModules()" style="background: #111; color: #fff; border: 1px solid #3a3a3a; padding: 8px 12px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;">
           <option value="all">Tüm Modüller (88)</option>
@@ -1086,7 +1089,7 @@
     </div>
 
     <!-- GÖRÜNÜM 1: 88 Modül Matrisi -->
-    <div id="view-matrix">
+    <div id="view-matrix" style="display: none;">
       <div id="module-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 12px; justify-items: center; padding: 14px 8px;"></div>
 
       <!-- Seçili Modül Detay Şeridi -->
@@ -1102,26 +1105,22 @@
     </div>
 
     <!-- GÖRÜNÜM 2: Canlı 10-Ajan Mimarisi (OpenCode 2.x + Ollama) -->
-    <div id="view-agents" style="display: none;">
+    <div id="view-agents" style="display: block;">
       <!-- Üst Katman: Orchestrator & Critic -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
         <div class="aios-agent-card" style="border-color: rgba(0,210,255,0.45); background: rgba(0,210,255,0.05);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <strong style="color:#00d2ff; font-size:1rem;">orchestrator</strong>
-            <span class="aios-tag">S01 Macro Router</span>
+            <span class="aios-tag">Yönetici &amp; Yönlendirici (S01)</span>
           </div>
-          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">
-            IntentGate ön kontrolü, <code>/full-audit</code> makro zinciri, ADR Inherited Wisdom delegasyonu ve tek-GPU/bulut Adaptif Dağıtım (<code>--serial</code> / <code>--parallel</code>) ile DOM-A..H ajanlarını yönetir.
-          </p>
+          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">Gelen talebi 8 uzman alana (DOM-A..H) böler; geçmiş karar hafızasını (/adr-log) enjekte eder ve tek GPU'da kuyruk çakışmasını önleyen uyarlanabilir dağıtımla (--serial / --parallel) akışı yönetir.</p>
         </div>
         <div class="aios-agent-card" style="border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.05);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <strong style="color:#fb7185; font-size:1rem;">critic</strong>
-            <span class="aios-tag" style="border-color:rgba(244,63,94,0.4); color:#fb7185;">Anti-Confirmation Pass</span>
+            <span class="aios-tag" style="border-color:rgba(244,63,94,0.4); color:#fb7185;">Bağımsız Denetçi (Salt-Okunur)</span>
           </div>
-          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">
-            <code>/full-audit</code>, <code>/devil</code> ve <code>/red-team</code> akışlarında salt-okunur (<code>edit: deny</code>) çapraz model (<code>gemma4:12b</code> + Fallback) ile varsayımları çürütür; <code>SYSTEM_KERNEL</code> S04 <code>[UNVERIFIED]</code> denetimi yapar.
-          </p>
+          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">Kod veya dosya değiştirme yetkisi olmadan (edit: deny) farklı bir yerel modelle (gemma4:12b) varsayımları çürütür; kanıtsız iddiaları [UNVERIFIED] etiketiyle bloke eder.</p>
         </div>
       </div>
 
@@ -1136,7 +1135,7 @@
         <span class="aios-pill">Onay Kapısı: SHA-256 Checkpoint</span>
               <span class="aios-pill">Makro &amp; Dağıtım: /full-audit (--serial | --parallel)</span>
               <span class="aios-pill">Zero-Trust: PreToolUse PII Hook &amp; init-ollama</span>
-              <span class="aios-pill">Doğrulama: Field Replay Benchmarks (4 Senaryo)</span>
+              <span class="aios-pill">Doğrulama: 6 Kurumsal Eval + 4 Saha Senaryosu</span>
       </div>
     </div>
 
@@ -1293,7 +1292,7 @@
       btnA.style.color = isMatrix ? '#94a3b8' : '#050505';
     }
 
-    document.addEventListener('DOMContentLoaded', initAiosSection);
+    document.addEventListener('DOMContentLoaded', () => { initAiosSection(); switchAiosView('agents'); });
   </script>
 </div>
 <!-- AIOS v321 SECTION END -->
@@ -1307,9 +1306,7 @@
                             <span style="width: 7px; height: 7px; background: #a855f7; border-radius: 50%; display: inline-block;"></span> v324.0.0 • ADVERSARIAL EVAL &amp; VERIFICATION SUITE • 0 NPM BAĞIMLILIĞI
                         </div>
                         <h3 style="color: #fff; font-size: 1.65rem; font-weight: 800; margin: 0 0 12px 0;">27 Slash Komutu &amp; Yerel Model Arena Motoru</h3>
-                        <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; margin: 0 0 18px 0;">
-                            Üretken yapay zeka çıktılarını tahmine değil <strong style="color: #fff;">deterministik ölçüme ve çapraz model hakemliğine</strong> dayandıran yerel doğrulama katmanı. Sıfır bağımlılıklı <code style="color: #38bdf8;">eval_runner.py</code> ve <code style="color: #38bdf8;">trace_audit.py</code> motorlarıyla halüsinasyon, sahte Critic ve bağlam sızıntısı anında yakalanır.
-                        </p>
+                        <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; margin: 0 0 18px 0;">Hassas kurumsal veriyi buluta göndermeden, hangi yerel yapay zeka modelinin halüsinasyon yapmadığını <strong style="color: #fff;">deterministik testlerle ve çapraz model hakemliğiyle</strong> ölçen doğrulama katmanı. Sıfır bağımlılıklı <code style="color: #38bdf8;">eval_runner.py</code> ve <code style="color: #38bdf8;">trace_audit.py</code> motorlarıyla uydurma kaynak, sahte Critic ve bağlam sızıntısı anında yakalanır.</p>
                         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                             <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/eval-builder</span>
                             <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/model-arena</span>
@@ -1375,12 +1372,10 @@
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px;">
                     <div style="flex: 2; min-width: 280px;">
                         <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: #00d2ff; padding: 5px 14px; border-radius: 50px; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;">
-                            <span style="width: 7px; height: 7px; background: #00d2ff; border-radius: 50%; display: inline-block;"></span> CANLI AR-GE SİMÜLATÖRÜ • DEAL-DESK &amp; TCO LABORATUVARI • %100 YEREL
+                            <span style="width: 7px; height: 7px; background: #00d2ff; border-radius: 50%; display: inline-block;"></span> CANLI VİTRİN • ATILLAYALCIN_AI_OS DOM-D MOTORU • %100 YEREL
                         </div>
                         <h3 style="color: #fff; font-size: 1.7rem; font-weight: 800; margin: 0 0 12px 0;">Adversarial Procurement Twin</h3>
-                        <p style="color: #cbd5e1; font-size: 0.98rem; line-height: 1.7; margin: 0 0 18px 0;">
-                            Kurumsal BT altyapı, siber güvenlik ve veri merkezi tekliflerindeki <strong style="color: #fff;">3–5 yıllık TCO etkisini, gizli lisans eskalasyonlarını ve kilitlenme risklerini</strong> tarayıcıda anlık modelleyen açık kaynak Ar-Ge simülatörü.
-                        </p>
+                        <p style="color: #cbd5e1; font-size: 0.98rem; line-height: 1.7; margin: 0 0 18px 0;">ATILLAYALCIN_AI_OS içindeki <code style="color: #38bdf8;">dom-d-sales-rfp</code> satış ve ihale motorunun tarayıcıda çalışan canlı vitrini: kurumsal BT altyapı, siber güvenlik ve veri merkezi tekliflerindeki <strong style="color: #fff;">3–5 yıllık TCO etkisini, gizli lisans eskalasyonlarını ve kilitlenme risklerini</strong> veriyi dışarı çıkarmadan anlık modeller.</p>
                         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                             <span class="scenario-badge" style="background: rgba(0,210,255,0.1); color: #38bdf8; border-color: rgba(0,210,255,0.25);">4 Kurumsal Saha Senaryosu</span>
                             <span class="scenario-badge" style="background: rgba(0,210,255,0.1); color: #38bdf8; border-color: rgba(0,210,255,0.25);">Canlı 5 Yıllık TCO &amp; Redline</span>
