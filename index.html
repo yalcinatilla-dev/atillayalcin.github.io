@@ -1062,48 +1062,7 @@
       </video>
     </div>
 
-    <!-- Kontrol Çubuğu -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: rgba(255,255,255,0.025); padding: 16px 20px; border-radius: 12px; border: 1px solid #222; margin-bottom: 24px;">
-
-      <!-- Görünüm Anahtarı -->
-      <div style="display: inline-flex; background: #0c0c0c; border: 1px solid #2a2a2a; border-radius: 8px; padding: 4px; gap: 4px;">
-        <button id="btn-view-agents" onclick="switchAiosView('agents')" style="background: #00d2ff; color: #050505; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;">
-          Canlı 10-Ajan Mimarisi
-        </button>
-        <button id="btn-view-matrix" onclick="switchAiosView('matrix')" style="background: transparent; color: #94a3b8; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
-          88 Modül Matrisi
-        </button>
-      </div>
-
-      <!-- Overseer-OS Odağı -->
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Overseer-OS Odağı</span>
-        <label style="position: relative; display: inline-block; width: 48px; height: 26px; cursor: pointer;">
-          <input type="checkbox" id="overseer-toggle" style="opacity: 0; width: 0; height: 0;" onchange="toggleOverseer()">
-          <span id="toggle-bg" style="position: absolute; inset: 0; background-color: #333; transition: .35s; border-radius: 34px;">
-            <span id="toggle-knob" style="position: absolute; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: #fff; transition: .35s; border-radius: 50%;"></span>
-          </span>
-        </label>
-      </div>
-
-      <!-- Domain Filtresi -->
-      <div id="filter-wrap" style="display: flex; align-items: center; gap: 10px; visibility: hidden;">
-        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Hiyerarşi Filtresi:</span>
-        <select id="category-filter" onchange="filterModules()" style="background: #111; color: #fff; border: 1px solid #3a3a3a; padding: 8px 12px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;">
-          <option value="all">Tüm Modüller (88)</option>
-          <option value="DOM-A">DOM-A • Analiz &amp; Adli İnceleme</option>
-          <option value="DOM-B">DOM-B • Strateji &amp; Nicel Değerlendirme</option>
-          <option value="DOM-C">DOM-C • İcra &amp; Operasyon</option>
-          <option value="DOM-D">DOM-D • Satış, RFP &amp; Müzakere</option>
-          <option value="DOM-E">DOM-E • Altyapı, Cloud &amp; Red Team</option>
-          <option value="DOM-F">DOM-F • Ürün, Yazılım &amp; AI</option>
-          <option value="DOM-G">DOM-G • Yönetim, Finans &amp; Büyüme</option>
-          <option value="DOM-H">DOM-H • Verimlilik &amp; Zihinsel Modeller</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- ATILLAYALCIN_AI_OS: 10 Ajanın Karar Sicili (Track Record) + 30 Saniye Canlı Önizleme -->
+        <!-- ATILLAYALCIN_AI_OS: 10 Ajanın Karar Sicili (Track Record) + 30 Saniye Canlı Önizleme -->
     <div id="aios-track-record" style="max-width: 920px; margin: 0 auto 24px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px;">
       <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 14px 16px;">
         <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #38bdf8; font-weight: 700;">KARAR SİCİLİ • KAPSAMA</div>
@@ -1272,6 +1231,47 @@
       renderRole("infra");
     })();
     </script>
+
+    <!-- Kontrol Çubuğu -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: rgba(255,255,255,0.025); padding: 16px 20px; border-radius: 12px; border: 1px solid #222; margin-bottom: 24px;">
+
+      <!-- Görünüm Anahtarı -->
+      <div style="display: inline-flex; background: #0c0c0c; border: 1px solid #2a2a2a; border-radius: 8px; padding: 4px; gap: 4px;">
+        <button id="btn-view-agents" onclick="switchAiosView('agents')" style="background: #00d2ff; color: #050505; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;">
+          Canlı 10-Ajan Mimarisi
+        </button>
+        <button id="btn-view-matrix" onclick="switchAiosView('matrix')" style="background: transparent; color: #94a3b8; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+          88 Modül Matrisi
+        </button>
+      </div>
+
+      <!-- Overseer-OS Odağı -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Overseer-OS Odağı</span>
+        <label style="position: relative; display: inline-block; width: 48px; height: 26px; cursor: pointer;">
+          <input type="checkbox" id="overseer-toggle" style="opacity: 0; width: 0; height: 0;" onchange="toggleOverseer()">
+          <span id="toggle-bg" style="position: absolute; inset: 0; background-color: #333; transition: .35s; border-radius: 34px;">
+            <span id="toggle-knob" style="position: absolute; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: #fff; transition: .35s; border-radius: 50%;"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Domain Filtresi -->
+      <div id="filter-wrap" style="display: flex; align-items: center; gap: 10px; visibility: hidden;">
+        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Hiyerarşi Filtresi:</span>
+        <select id="category-filter" onchange="filterModules()" style="background: #111; color: #fff; border: 1px solid #3a3a3a; padding: 8px 12px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;">
+          <option value="all">Tüm Modüller (88)</option>
+          <option value="DOM-A">DOM-A • Analiz &amp; Adli İnceleme</option>
+          <option value="DOM-B">DOM-B • Strateji &amp; Nicel Değerlendirme</option>
+          <option value="DOM-C">DOM-C • İcra &amp; Operasyon</option>
+          <option value="DOM-D">DOM-D • Satış, RFP &amp; Müzakere</option>
+          <option value="DOM-E">DOM-E • Altyapı, Cloud &amp; Red Team</option>
+          <option value="DOM-F">DOM-F • Ürün, Yazılım &amp; AI</option>
+          <option value="DOM-G">DOM-G • Yönetim, Finans &amp; Büyüme</option>
+          <option value="DOM-H">DOM-H • Verimlilik &amp; Zihinsel Modeller</option>
+        </select>
+      </div>
+    </div>
 
 
     <!-- GÖRÜNÜM 1: 88 Modül Matrisi -->
