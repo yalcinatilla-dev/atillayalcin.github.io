@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATILLAYALCIN_AI_OS v325 — 3D Veri Merkezi &amp; 10-Ajan Karar İkizi</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: rgba(10, 16, 30, 0.88);
+      --border: rgba(56, 189, 248, 0.25);
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #0c1730 0%, #050811 72%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+    #sceneCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      cursor: grab;
+    }
+    #sceneCanvas:active { cursor: grabbing; }
+
+    /* Top Header */
+    .top-bar {
+      position: fixed; top: 14px; left: 16px; right: 16px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 10px 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    .brand-title { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, monospace; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      text-decoration: none; font-size: 0.76rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px; transition: all 0.2s;
+      border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; background: rgba(15, 23, 42, 0.75);
+    }
+    .nav-btn:hover { border-color: var(--cyan); color: #fff; }
+    .nav-btn.primary { background: #0ea5e9; color: #04101a; border-color: #0ea5e9; }
+
+    /* KPI Strip */
+    .kpi-hud {
+      position: fixed; top: 76px; left: 16px; z-index: 15;
+      display: grid; grid-template-columns: repeat(2, minmax(150px, 185px)); gap: 8px;
+    }
+    .kpi-card {
+      background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(10px); border-radius: 12px; padding: 10px 12px;
+    }
+    .kpi-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.18rem; font-weight: 800; margin-top: 2px; font-family: ui-monospace, monospace; }
+
+    /* Right Inspector */
+    .inspector {
+      position: fixed; top: 76px; right: 16px; width: 300px; max-width: calc(100vw - 32px); z-index: 15;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .ins-eyebrow { font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; color: var(--cyan); text-transform: uppercase; }
+    .ins-title { font-size: 0.96rem; font-weight: 800; margin-top: 4px; color: #fff; }
+    .ins-desc { font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; line-height: 1.5; }
+    .ins-meta {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: ui-monospace, monospace; font-size: 0.72rem;
+    }
+    .ins-pill {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px; padding: 6px 8px;
+    }
+    .log-box {
+      margin-top: 10px; max-height: 135px; overflow-y: auto;
+      background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 10px; padding: 8px 10px; font-family: ui-monospace, monospace; font-size: 0.7rem; line-height: 1.5;
+    }
+    .log-row { margin-bottom: 4px; color: #cbd5e1; }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 10px 14px;
+      max-width: calc(100vw - 24px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .dock-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dock-sep { width: 1px; height: 22px; background: rgba(148, 163, 184, 0.25); }
+    .ctrl-btn {
+      cursor: pointer; border-radius: 8px; padding: 6px 11px; font-size: 0.75rem; font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.82); color: #cbd5e1;
+      transition: all 0.18s;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); color: #fff; }
+    .ctrl-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); color: #e0f2fe; }
+    .ctrl-btn.play { background: var(--emerald); color: #04101a; border-color: var(--emerald); }
+
+    @media (max-width: 900px) {
+      .inspector { display: none; }
+      .kpi-hud { grid-template-columns: repeat(2, 1fr); right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sceneCanvas"></canvas>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">ATILLAYALCIN_AI_OS v325 • 3D Karar Merkezi İkizi</div>
+        <div class="brand-sub">RTX 5070 Ti (16GB Yerel GPU) • 10 Ajan • 0 Bayt Bulut • Sürükle &amp; Ajanlara Tıkla</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="index.html#aios-engine">← Ana Sayfa</a>
+      <a class="nav-btn primary" href="procurement-twin.html">TCO &amp; KVKK Lab →</a>
+      <a class="nav-btn" href="https://github.com/yalcinatilla-dev/atillayalcin-ai-os" target="_blank" rel="noopener">GitHub (MIT)</a>
+    </nav>
+  </header>
+
+  <section class="kpi-hud">
+    <div class="kpi-card" style="border-left: 3px solid var(--rose);">
+      <div class="kpi-label">Tespit Edilen Sızıntı</div>
+      <div id="hudLeak" class="kpi-val" style="color: var(--rose);">$896,413</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid var(--emerald);">
+      <div class="kpi-label">Hedef Tasarruf</div>
+      <div id="hudSavings" class="kpi-val" style="color: var(--emerald);">$735,059</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid var(--cyan);">
+      <div class="kpi-label">KVKK Maskelenen</div>
+      <div id="hudKvkk" class="kpi-val" style="color: var(--cyan);">7 Alan</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid var(--violet);">
+      <div class="kpi-label">Critic (gemma4:12b)</div>
+      <div id="hudCritic" class="kpi-val" style="color: var(--violet);">0.37 sn • PASS</div>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div id="insEyebrow" class="ins-eyebrow">SEÇİLİ 3D DÜĞÜM • KARAR SİCİLİ</div>
+    <div id="insTitle" class="ins-title">RTX 5070 Ti Yerel GPU Çekirdeği</div>
+    <div id="insDesc" class="ins-desc">Tüm 10 ajan ve bağımsız Çapraz Model Denetçi (gemma4:12b) tek 16GB yerel GPU üzerinde sıfır bulut telemetrisiyle çalışır. Herhangi bir 3D ajan bloğuna tıklayarak sicilini inceleyin.</div>
+    <div class="ins-meta">
+      <div class="ins-pill"><span style="color:#94a3b8;">Kapsama:</span> <strong id="insCov" style="color:#34d399;">6/6 (%100)</strong></div>
+      <div class="ins-pill"><span style="color:#94a3b8;">Durum:</span> <strong id="insStatus" style="color:#38bdf8;">AKTİF</strong></div>
+    </div>
+    <div id="liveLog" class="log-box"></div>
+  </aside>
+
+  <footer class="bottom-dock">
+    <div class="dock-group">
+      <button id="btnPlayPause" class="ctrl-btn play" type="button">❚❚ Duraklat</button>
+      <button class="ctrl-btn speed-btn active" data-speed="1" type="button">1×</button>
+      <button class="ctrl-btn speed-btn" data-speed="3" type="button">3×</button>
+      <button class="ctrl-btn speed-btn" data-speed="8" type="button">8×</button>
+    </div>
+    <span class="dock-sep"></span>
+    <div class="dock-group">
+      <button class="ctrl-btn scen-btn active" data-scen="hci" type="button">HCI vs SAN (40 TB)</button>
+      <button class="ctrl-btn scen-btn" data-scen="siem" type="button">SIEM Lock-in</button>
+      <button class="ctrl-btn scen-btn" data-scen="kvkk" type="button">KVKK Şartname</button>
+      <button class="ctrl-btn scen-btn" data-scen="deal" type="button">1.2M$ Deal-Desk</button>
+    </div>
+    <span class="dock-sep"></span>
+    <div class="dock-group">
+      <button class="ctrl-btn cam-btn active" data-cam="0" type="button">İzometrik 1</button>
+      <button class="ctrl-btn cam-btn" data-cam="1" type="button">İzometrik 2</button>
+      <button class="ctrl-btn cam-btn" data-cam="2" type="button">Üst Görünüm</button>
+    </div>
+  </footer>
+
+  <script>
+  (function() {
+    var canvas = document.getElementById("sceneCanvas");
+    var ctx = canvas.getContext("2d");
+
+    var W = 0, H = 0, DPR = 1;
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // 3D Isometric Camera State
+    var cam = { yaw: -0.68, pitch: 0.58, scale: 36, targetYaw: -0.68, targetPitch: 0.58 };
+    var dragging = false, lastX = 0, lastY = 0;
+
+    canvas.addEventListener("pointerdown", function(e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener("pointerup", function() { dragging = false; });
+    window.addEventListener("pointermove", function(e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      cam.targetYaw += dx * 0.008;
+      cam.targetPitch = Math.max(0.25, Math.min(1.25, cam.targetPitch + dy * 0.006));
+    });
+
+    function project(x, y, z) {
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      var rx = x * cy - z * sy;
+      var rz = x * sy + z * cy;
+      var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      var ry = y * cp - rz * sp;
+      var rz2 = y * sp + rz * cp;
+      var s = Math.min(W, H) * 0.046;
+      return {
+        x: W * 0.48 + rx * s,
+        y: H * 0.52 - ry * s,
+        depth: rz2
+      };
+    }
+
+    // 3D Nodes in our Data Center Floor
+    var NODES = [
+      { id: "ingress", label: "İhale Girişi", short: "PDF/RFP", x: -7.2, z: 0.0, h: 1.0, w: 1.5, color: "#94a3b8", role: "Kaynak Giriş Kapısı", desc: "PDF, Word, Excel veya TXT formatındaki kurumsal teklifler sıfır bulut bağlantısıyla yerel boru hattına alınır.", cov: "0 Bayt Bulut" },
+      { id: "pii", label: "PreToolUse PII", short: "KVKK KALKAN", x: -4.2, z: 0.0, h: 1.7, w: 1.6, color: "#34d399", role: "KVKK Çift Yönlü Maskeleme", desc: "IBAN, TCKN, VKN, telefon, e-posta ve şirket unvanlarını yerel RAM'de tutarlı etiketlere ([IBAN_1], [KURUM_1]) dönüştürür.", cov: "0 Sızıntı" },
+      { id: "orch", label: "orchestrator", short: "ORCHESTRATOR", x: -1.4, z: 0.0, h: 2.2, w: 1.8, color: "#38bdf8", role: "Qwen3.5-9B Orkestratör", desc: "Görevi 8 uzman alana böler, geçmiş /adr-log hafızasını enjekte eder ve paralel akışı yönetir (67.4 tok/s).", cov: "5/6 (83%)" },
+      { id: "gpu", label: "RTX 5070 Ti", short: "16GB VRAM CORE", x: 0.0, z: 0.0, h: 2.8, w: 1.3, color: "#0ea5e9", role: "Yerel GPU Çekirdeği", desc: "Tek 16GB RTX 5070 Ti üzerinde Ollama + OpenCode 2.x ile çalışan %100 hava boşluklu (air-gapped) çıkarım merkezi.", cov: "67.4 tok/s" },
+      { id: "domB", label: "dom-b-tco", short: "DOM-B TCO", x: 1.6, z: -3.2, h: 1.5, w: 1.5, color: "#818cf8", role: "Strateji & Nicel TCO", desc: "3-5 yıllık bileşik lisans artışı, atıl kapasite (shelfware) ve gizli marjı hesaplar.", cov: "12 Modül" },
+      { id: "domD", label: "dom-d-rfp", short: "DOM-D RFP", x: 1.6, z: -1.1, h: 1.6, w: 1.5, color: "#a78bfa", role: "Satış, RFP & Deal-Desk", desc: "Şartname tuzaklarını, 90 gün otomatik yenileme ve 2.5x aşım çarpanlarını yakalayıp redline üretir.", cov: "8 Modül" },
+      { id: "domE", label: "dom-e-infra", short: "DOM-E INFRA", x: 1.6, z: 1.1, h: 1.5, w: 1.5, color: "#60a5fa", role: "Altyapı & Red-Team", desc: "SPOF, egress kilidi, mimari kesinti ve Zero-Trust güvenlik boşluklarını denetler.", cov: "20 Modül" },
+      { id: "domG", label: "dom-g-legal", short: "DOM-G FİNANS", x: 1.6, z: 3.2, h: 1.5, w: 1.5, color: "#c084fc", role: "Yönetim, Finans & Hukuk", desc: "Cezai şart, SLA nakit iade maddesi, KVKK veri işleme sınırı ve CFO onay özetini hazırlar.", cov: "7 Modül" },
+      { id: "critic", label: "critic (gemma4)", short: "CRITIC 12B", x: 4.8, z: 0.0, h: 2.3, w: 1.8, color: "#fb7185", role: "Bağımsız Çapraz Denetçi", desc: "Farklı model ailesiyle (gemma4:12b, edit: deny) çıktıyı çapraz denetler; sahte onayı 0.37 sn'de bloke eder.", cov: "6/6 (%100)" },
+      { id: "adr", label: "ADR Mührü", short: "ADR VAULT", x: 7.4, z: 0.0, h: 1.3, w: 1.5, color: "#fbbf24", role: "Değiştirilemez Karar Sicili", desc: "Onaylanan raporu SHA-256 hash ile /adr-seal mührüne işler ve KVKK eşleştirme tablosuyla yerelde deşifre eder.", cov: "SHA-256" }
+    ];
+
+    var SCENARIOS = {
+      hci: {
+        name: "HCI vs SAN (40 TB • 5Y)",
+        leak: "$896,413", savings: "$735,059", kvkk: "7 Alan", critic: "0.37 sn • COND.",
+        activeDoms: ["domB", "domE"],
+        logs: [
+          "[PreToolUse] 7 KVKK alanı maskelendi ([KURUM_1], [IBAN_1])",
+          "[orchestrator] Görev dom-b-tco + dom-e-infra'ya dağıtıldı",
+          "[dom-b + dom-e] 5Y bileşik artış (%24) -> $896,413 sızıntı",
+          "[critic gemma4:12b] 'Sıfır kesinti' iddiası [UNVERIFIED] bloke",
+          "[ADR Vault] Karar mühürlendi: adr-9f4c2a1b • Tasarruf $735,059"
+        ]
+      },
+      siem: {
+        name: "SIEM Log & Egress Kilidi",
+        leak: "$839,306", savings: "$688,231", kvkk: "5 Alan", critic: "0.39 sn • COND.",
+        activeDoms: ["domD", "domE"],
+        logs: [
+          "[PreToolUse] 5 hassas alan yerel RAM'de maskelendi",
+          "[orchestrator] Görev dom-d-rfp + dom-e-infra'ya yönlendirildi",
+          "[dom-d + dom-e] 2.5x burst aşım + %38 2. yıl zammı yakalandı",
+          "[critic gemma4:12b] Özel arşiv formatı lock-in riski doğrulandı",
+          "[ADR Vault] 3 Redline + Karşı-Teklif hazır • Tasarruf $688,231"
+        ]
+      },
+      kvkk: {
+        name: "KVKK Hukuk & Şartname",
+        leak: "$245,000", savings: "$198,000", kvkk: "14 Alan", critic: "0.35 sn • PASS",
+        activeDoms: ["domD", "domG"],
+        logs: [
+          "[PreToolUse] 14 KVKK alanı (TCKN, IBAN, VKN) maskelendi",
+          "[orchestrator] Görev dom-d-rfp + dom-g-legal'e atandı",
+          "[dom-d + dom-g] 90 gün sessiz otomatik yenileme & yurt dışı aktarım tespit",
+          "[critic gemma4:12b] Tüm maddeler kanıtlı -> PASS (0 halüsinasyon)",
+          "[ADR Vault] Yerel 'Deşifre Et' ile kurum adları geri yüklendi"
+        ]
+      },
+      deal: {
+        name: "1.2M$ RFP Deal-Desk",
+        leak: "$148,000", savings: "$112,000", kvkk: "9 Alan", critic: "0.38 sn • COND.",
+        activeDoms: ["domB", "domD", "domG"],
+        logs: [
+          "[PreToolUse] Müşteri fiyat kırılımı & kâr marjı yerel korundu",
+          "[orchestrator] dom-b + dom-d + dom-g paralel başlatıldı",
+          "[dom-d] Donanım indirimi hizmet marjını %6.4 eritiyor",
+          "[critic gemma4:12b] 36 ay bakım ayrıştırmasıyla +%4.2 marj korundu",
+          "[ADR Vault] CFO onay özeti mühürlendi: adr-4e8d71c0"
+        ]
+      }
+    };
+
+    var currentScen = "hci";
+    var playing = true;
+    var speed = 1;
+    var time = 0;
+    var packets = [];
+    var sparks = [];
+    var screenBoxes = [];
+
+    function getNode(id) {
+      for (var i = 0; i < NODES.length; i++) if (NODES[i].id === id) return NODES[i];
+      return NODES[0];
+    }
+
+    function pushLog(msg) {
+      var box = document.getElementById("liveLog");
+      if (!box) return;
+      var d = document.createElement("div");
+      d.className = "log-row";
+      d.textContent = msg;
+      box.appendChild(d);
+      while (box.children.length > 6) box.removeChild(box.firstChild);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function selectScenario(key) {
+      currentScen = key;
+      var sc = SCENARIOS[key];
+      document.getElementById("hudLeak").textContent = sc.leak;
+      document.getElementById("hudSavings").textContent = sc.savings;
+      document.getElementById("hudKvkk").textContent = sc.kvkk;
+      document.getElementById("hudCritic").textContent = sc.critic;
+      document.getElementById("liveLog").innerHTML = "";
+      sc.logs.forEach(pushLog);
+      document.querySelectorAll(".scen-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-scen") === key);
+      });
+      spawnWave();
+    }
+
+    function spawnWave() {
+      var sc = SCENARIOS[currentScen];
+      sc.activeDoms.forEach(function(domId, idx) {
+        packets.push({
+          route: ["ingress", "pii", "orch", domId, "critic", "adr"],
+          seg: 0,
+          t: -idx * 0.35,
+          color: "#38bdf8",
+          masked: false,
+          verified: false
+        });
+      });
+    }
+
+    function spawnSparks(x, y, z, color) {
+      for (var i = 0; i < 8; i++) {
+        sparks.push({
+          x: x, y: y, z: z,
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: 0.04 + Math.random() * 0.08,
+          vz: (Math.random() - 0.5) * 0.08,
+          life: 1.0,
+          color: color
+        });
+      }
+    }
+
+    function shade(hex, factor) {
+      var n = parseInt(hex.slice(1), 16);
+      var r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      var g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      var b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return "rgb(" + r + "," + g + "," + b + ")";
+    }
+
+    function drawBox3D(cx, cz, w, d, h, color, active, label, shortText, nodeId) {
+      var hw = w / 2, hd = d / 2;
+      var p0 = project(cx - hw, 0, cz - hd);
+      var p1 = project(cx + hw, 0, cz - hd);
+      var p2 = project(cx + hw, 0, cz + hd);
+      var p3 = project(cx - hw, 0, cz + hd);
+      var t0 = project(cx - hw, h, cz - hd);
+      var t1 = project(cx + hw, h, cz - hd);
+      var t2 = project(cx + hw, h, cz + hd);
+      var t3 = project(cx - hw, h, cz + hd);
+
+      // Left / Right / Front faces by simple painter order
+      var faces = [
+        { pts: [p0, p1, t1, t0], col: shade(color, active ? 0.55 : 0.32) },
+        { pts: [p1, p2, t2, t1], col: shade(color, active ? 0.72 : 0.44) },
+        { pts: [p2, p3, t3, t2], col: shade(color, active ? 0.62 : 0.38) },
+        { pts: [p3, p0, t0, t3], col: shade(color, active ? 0.48 : 0.28) }
+      ];
+      faces.forEach(function(f) {
+        var avgD = (f.pts[0].depth + f.pts[1].depth + f.pts[2].depth + f.pts[3].depth) / 4;
+        f.depth = avgD;
+      });
+      faces.sort(function(a, b) { return a.depth - b.depth; });
+
+      faces.forEach(function(f) {
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].x, f.pts[0].y);
+        for (var i = 1; i < 4; i++) ctx.lineTo(f.pts[i].x, f.pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.col;
+        ctx.fill();
+        ctx.strokeStyle = active ? color : "rgba(148,163,184,0.22)";
+        ctx.lineWidth = active ? 1.3 : 0.8;
+        ctx.stroke();
+      });
+
+      // Top face
+      ctx.beginPath();
+      ctx.moveTo(t0.x, t0.y); ctx.lineTo(t1.x, t1.y); ctx.lineTo(t2.x, t2.y); ctx.lineTo(t3.x, t3.y);
+      ctx.closePath();
+      ctx.fillStyle = shade(color, active ? 1.05 : 0.62);
+      ctx.fill();
+      ctx.strokeStyle = active ? "#ffffff" : "rgba(226,232,240,0.35)";
+      ctx.lineWidth = active ? 1.4 : 0.9;
+      ctx.stroke();
+
+      // Label above top
+      var topCenter = project(cx, h + 0.35, cz);
+      ctx.font = "700 11px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = active ? "#f8fafc" : "#94a3b8";
+      ctx.fillText(shortText, topCenter.x, topCenter.y - 4);
+
+      screenBoxes.push({ id: nodeId, x: topCenter.x, y: topCenter.y + 18, r: 34 });
+    }
+
+    function drawConduit(aId, bId, active) {
+      var a = getNode(aId), b = getNode(bId);
+      var pa = project(a.x, 0.06, a.z);
+      var pb = project(b.x, 0.06, b.z);
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = active ? "rgba(56, 189, 248, 0.72)" : "rgba(71, 85, 105, 0.35)";
+      ctx.lineWidth = active ? 2.4 : 1.2;
+      ctx.stroke();
+    }
+
+    function render() {
+      cam.yaw += (cam.targetYaw - cam.yaw) * 0.1;
+      cam.pitch += (cam.targetPitch - cam.pitch) * 0.1;
+
+      ctx.clearRect(0, 0, W, H);
+      screenBoxes = [];
+
+      // Isometric Floor Grid
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+      ctx.lineWidth = 1;
+      for (var gx = -9; gx <= 9; gx += 1.5) {
+        var a = project(gx, 0, -6);
+        var b = project(gx, 0, 6);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (var gz = -6; gz <= 6; gz += 1.5) {
+        var c = project(-9, 0, gz);
+        var d = project(9, 0, gz);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+
+      // Zero-Cloud Airgap Ring around GPU core
+      ctx.beginPath();
+      for (var ang = 0; ang <= Math.PI * 2 + 0.1; ang += 0.2) {
+        var rp = project(Math.cos(ang) * 2.2, 0.04, Math.sin(ang) * 2.2);
+        if (ang === 0) ctx.moveTo(rp.x, rp.y); else ctx.lineTo(rp.x, rp.y);
+      }
+      ctx.strokeStyle = "rgba(52, 211, 153, " + (0.28 + 0.18 * Math.sin(time * 2.5)) + ")";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      var sc = SCENARIOS[currentScen];
+      // Conduits
+      drawConduit("ingress", "pii", true);
+      drawConduit("pii", "orch", true);
+      ["domB", "domD", "domE", "domG"].forEach(function(domId) {
+        var isAct = sc.activeDoms.indexOf(domId) !== -1;
+        drawConduit("orch", domId, isAct);
+        drawConduit(domId, "critic", isAct);
+      });
+      drawConduit("critic", "adr", true);
+
+      // Sort 3D nodes back-to-front
+      var sorted = NODES.slice().sort(function(a, b) {
+        return project(a.x, 0, a.z).depth - project(b.x, 0, b.z).depth;
+      });
+      sorted.forEach(function(n) {
+        var isActive = (n.id.indexOf("dom") !== 0) || (sc.activeDoms.indexOf(n.id) !== -1);
+        var pulse = isActive ? Math.sin(time * 3 + n.x) * 0.08 : 0;
+        drawBox3D(n.x, n.z, n.w, n.w, n.h + pulse, n.color, isActive, n.label, n.short, n.id);
+      });
+
+      // Animate data packets
+      if (playing) {
+        time += 0.016 * speed;
+        if (packets.length === 0) spawnWave();
+        for (var i = packets.length - 1; i >= 0; i--) {
+          var pk = packets[i];
+          pk.t += 0.015 * speed;
+          if (pk.t < 0) continue;
+          if (pk.t >= 1) {
+            pk.t = 0;
+            pk.seg++;
+            var reached = pk.route[pk.seg];
+            if (reached === "pii") {
+              pk.color = "#34d399";
+              var pn = getNode("pii");
+              spawnSparks(pn.x, pn.h, pn.z, "#34d399");
+            } else if (reached === "critic") {
+              pk.color = "#fb7185";
+              var cn = getNode("critic");
+              spawnSparks(cn.x, cn.h, cn.z, "#fb7185");
+            } else if (reached === "adr") {
+              var an = getNode("adr");
+              spawnSparks(an.x, an.h, an.z, "#fbbf24");
+              packets.splice(i, 1);
+              continue;
+            }
+          }
+          var nA = getNode(pk.route[pk.seg]);
+          var nB = getNode(pk.route[pk.seg + 1]);
+          if (!nB) { packets.splice(i, 1); continue; }
+          var px = nA.x + (nB.x - nA.x) * pk.t;
+          var pz = nA.z + (nB.z - nA.z) * pk.t;
+          var py = 0.5 + Math.sin(pk.t * Math.PI) * 0.9;
+          var sp = project(px, py, pz);
+
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = pk.color;
+          ctx.shadowColor = pk.color;
+          ctx.shadowBlur = 14;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      // Sparks
+      for (var s = sparks.length - 1; s >= 0; s--) {
+        var sk = sparks[s];
+        sk.x += sk.vx; sk.y += sk.vy; sk.z += sk.vz;
+        sk.vy -= 0.004; sk.life -= 0.03;
+        if (sk.life <= 0) { sparks.splice(s, 1); continue; }
+        var psk = project(sk.x, sk.y, sk.z);
+        ctx.globalAlpha = Math.max(0, sk.life);
+        ctx.fillStyle = sk.color;
+        ctx.fillRect(psk.x - 2, psk.y - 2, 4, 4);
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    // Click to inspect any 3D pod
+    canvas.addEventListener("click", function(e) {
+      var rect = canvas.getBoundingClientRect();
+      var mx = e.clientX - rect.left;
+      var my = e.clientY - rect.top;
+      for (var i = 0; i < screenBoxes.length; i++) {
+        var b = screenBoxes[i];
+        var dist = Math.hypot(mx - b.x, my - b.y);
+        if (dist <= b.r) {
+          var n = getNode(b.id);
+          document.getElementById("insEyebrow").textContent = "SEÇİLİ 3D AJAN • " + n.short;
+          document.getElementById("insTitle").textContent = n.role;
+          document.getElementById("insDesc").textContent = n.desc;
+          document.getElementById("insCov").textContent = n.cov;
+          document.getElementById("insStatus").textContent = "DOĞRULANDI";
+          break;
+        }
+      }
+    });
+
+    // Controls
+    document.getElementById("btnPlayPause").addEventListener("click", function(e) {
+      playing = !playing;
+      e.target.textContent = playing ? "❚❚ Duraklat" : "▶ Oynat";
+    });
+    document.querySelectorAll(".speed-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        speed = Number(btn.getAttribute("data-speed")) || 1;
+        document.querySelectorAll(".speed-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+    document.querySelectorAll(".scen-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        selectScenario(btn.getAttribute("data-scen"));
+      });
+    });
+    document.querySelectorAll(".cam-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var idx = Number(btn.getAttribute("data-cam"));
+        if (idx === 0) { cam.targetYaw = -0.68; cam.targetPitch = 0.58; }
+        else if (idx === 1) { cam.targetYaw = 0.62; cam.targetPitch = 0.52; }
+        else { cam.targetYaw = 0.0; cam.targetPitch = 1.22; }
+        document.querySelectorAll(".cam-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+
+    selectScenario("hci");
+    render();
+  })();
+  </script>
+</body>
+</html>
