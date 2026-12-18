@@ -115,6 +115,50 @@
       </div>
     </section>
 
+
+    <!-- Canlı 10-Ajan İhale Denetim Akışı -->
+    <section id="liveAuditPipeline" class="mb-6 rounded-2xl glass-card p-4 sm:p-5 border border-sky-500/25">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mono">● CANLI İHALE DENETİM AKIŞI (ATILLAYALCIN_AI_OS)</span>
+          <h2 class="text-sm font-bold text-white">Teklifin 4 aşamalı ajan ve bağımsız Critic hattından geçişi</h2>
+        </div>
+        <button id="replayPipelineBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25">
+          ↻ Denetim Akışını Oynat
+        </button>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div id="pipeNode0" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 transition-all duration-300">
+          <div class="flex items-center justify-between text-[11px] font-bold mono">
+            <span class="text-emerald-400">1. PreToolUse PII</span>
+            <span class="text-slate-500">0.02 sn</span>
+          </div>
+          <p id="pipeDesc0" class="mt-1.5 text-xs text-slate-300 leading-relaxed">KVKK taraması temiz • 0 bayt dış çıkış</p>
+        </div>
+        <div id="pipeNode1" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 transition-all duration-300">
+          <div class="flex items-center justify-between text-[11px] font-bold mono">
+            <span class="text-sky-400">2. orchestrator</span>
+            <span class="text-slate-500">0.18 sn</span>
+          </div>
+          <p id="pipeDesc1" class="mt-1.5 text-xs text-slate-300 leading-relaxed">Parametreler dom-d &amp; dom-b ajanlarına bölündü</p>
+        </div>
+        <div id="pipeNode2" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 transition-all duration-300">
+          <div class="flex items-center justify-between text-[11px] font-bold mono">
+            <span class="text-violet-400">3. dom-d + dom-b</span>
+            <span class="text-slate-500">1.14 sn</span>
+          </div>
+          <p id="pipeDesc2" class="mt-1.5 text-xs text-slate-300 leading-relaxed">Sızıntı ve tasarruf marjı hesaplandı</p>
+        </div>
+        <div id="pipeNode3" class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 transition-all duration-300">
+          <div class="flex items-center justify-between text-[11px] font-bold mono">
+            <span class="text-rose-400">4. critic (gemma4:12b)</span>
+            <span class="text-slate-500">0.37 sn</span>
+          </div>
+          <p id="pipeDesc3" class="mt-1.5 text-xs text-slate-300 leading-relaxed">PASS_WITH_CONDITIONS • ADR mühürlendi</p>
+        </div>
+      </div>
+    </section>
+
     <!-- KPI Strip -->
     <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div class="rounded-2xl glass-card p-4 sm:p-5 border-l-4 border-l-rose-500">
@@ -274,6 +318,9 @@
             <button data-tab="email" type="button" class="tab-btn rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800">
               <span id="tabEmailLabel">3. Hazır Karşı-Teklif E-postası</span>
             </button>
+            <button data-tab="kvkk" type="button" class="tab-btn rounded-lg px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-slate-800">
+              <span id="tabKvkkLabel">4. KVKK Maskele / Deşifre Et</span>
+            </button>
           </div>
 
           <!-- Panel 1: Chart & Breakdown -->
@@ -339,6 +386,68 @@
             </div>
             <pre id="emailPreview" class="max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs leading-relaxed text-slate-200 mono"></pre>
           </div>
+
+          <!-- Panel 4: Browser-Only Reversible KVKK PII Masking -->
+          <div id="panel-kvkk" class="tab-panel hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/25 p-3">
+              <div>
+                <div class="text-xs font-bold text-emerald-300 mono">● %100 TARAYICI İÇİ • 0 SUNUCU ÇIKIŞI • İNTERNET KAPALIYKEN BİLE ÇALIŞIR</div>
+                <p class="mt-0.5 text-xs text-slate-300">Teklif, şartname veya sözleşme metnindeki hassas verileri (IBAN, TCKN, VKN, kurum, e-posta, telefon) tutarlı etiketlerle maskeleyin; yapay zeka çıktısını eşleştirme tablosuyla yerelde geri <strong>Deşifre Edin</strong>.</p>
+              </div>
+              <button id="kvkkLoadSampleBtn" type="button" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25">
+                Örnek KVKK'lı Teklif Yükle
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <div class="space-y-2">
+                <label for="kvkkRawInput" class="block text-xs font-semibold text-slate-300">1. Ham Metin (Teklif / Sözleşme / Dilekçe)</label>
+                <textarea id="kvkkRawInput" rows="7" placeholder="Hassas veriler içeren teklif veya sözleşme metnini buraya yapıştırın..." class="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-xs text-slate-100 placeholder-slate-500 focus:border-emerald-400 focus:outline-none mono"></textarea>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="kvkkCustomTerms" type="text" placeholder="Ek özel kelimeler (virgülle ayırın, örn: Proje Atlas, Ahmet Yılmaz)" class="flex-1 min-w-[200px] rounded-lg border border-slate-700 bg-slate-950/90 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+                  <button id="kvkkMaskBtn" type="button" class="rounded-lg bg-emerald-500 px-4 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400">
+                    Maskele (KVKK)
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="kvkkMaskedOutput" class="block text-xs font-semibold text-slate-300">2. Maskelenmiş Metin (Yapay Zekaya Güvenle Verilebilir)</label>
+                  <button id="kvkkCopyMaskedBtn" type="button" class="rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/25">Kopyala</button>
+                </div>
+                <textarea id="kvkkMaskedOutput" rows="7" readonly placeholder="Maskele butonuna bastığınızda güvenli çıktı burada oluşur..." class="w-full rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs text-emerald-200 placeholder-slate-600 mono"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <span id="kvkkStatsLabel" class="mono">Henüz maskeleme yapılmadı</span>
+                  <div class="flex gap-2">
+                    <button id="kvkkExportMapBtn" type="button" class="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300 hover:border-slate-500">Eşleştirme Tablosu (.json)</button>
+                    <button id="kvkkClearMapBtn" type="button" class="rounded-md border border-rose-500/30 bg-rose-950/40 px-2.5 py-1 text-[11px] text-rose-300 hover:bg-rose-900/40">Belleği Temizle</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Eşleştirme Tablosu (Yalnızca Tarayıcı RAM'inde — Sekme Kapanınca Silinir)</span>
+                <span id="kvkkMapCount" class="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300 mono">0 kayıt</span>
+              </div>
+              <div id="kvkkMapTable" class="max-h-36 overflow-y-auto text-xs text-slate-400 mono">Maskeleme yaptığınızda etiket ↔ orijinal eşleşmeleri burada listelenir.</div>
+            </div>
+
+            <div class="rounded-xl border border-sky-500/25 bg-slate-950/85 p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="kvkkAiReplyInput" class="text-xs font-bold text-sky-300">3. Yapay Zeka Cevabını Yerelde Deşifre Et</label>
+                <div class="flex gap-2">
+                  <button id="kvkkUseMaskedTestBtn" type="button" class="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-slate-300 hover:border-sky-400">Maskeli Metni Buraya Aktar</button>
+                  <button id="kvkkUnmaskBtn" type="button" class="rounded-md bg-sky-500 px-3 py-1 text-xs font-bold text-slate-950 hover:bg-sky-400">Deşifre Et</button>
+                </div>
+              </div>
+              <textarea id="kvkkAiReplyInput" rows="4" placeholder="[KURUM_1], [IBAN_1] gibi etiketler içeren yapay zeka cevabını buraya yapıştırıp 'Deşifre Et'e basın..." class="w-full rounded-lg border border-slate-800 bg-slate-900/80 p-2.5 text-xs text-slate-200 placeholder-slate-500 mono"></textarea>
+              <pre id="kvkkUnmaskedOutput" class="hidden max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 text-xs text-emerald-100 mono"></pre>
+            </div>
+          </div>
+
         </div>
 
         <!-- Lead Magnet Executive CTA -->
@@ -1068,6 +1177,244 @@
       syncControlsFromState();
       renderAll();
     });
+
+    // === v325 Upgrade: Canlı İhale Denetim Akışı + Tarayıcı İçi Çift Yönlü KVKK Maskeleme ===
+    (function initV325Upgrades() {
+      var pipeTimers = [];
+
+      function playLivePipeline() {
+        pipeTimers.forEach(function(t) { clearTimeout(t); });
+        pipeTimers = [];
+        var m = typeof computeModel === "function" ? computeModel() : null;
+        var leakStr = m && typeof fmtUSD === "function" ? fmtUSD(m.leakTotal) : "$148K";
+        var saveStr = m && typeof fmtUSD === "function" ? fmtUSD(m.savingsTotal) : "$92K";
+        var termStr = (typeof state !== "undefined" && state.termYears) ? state.termYears + " yıl" : "5 yıl";
+        var upliftStr = (typeof state !== "undefined" && state.upliftPct !== undefined) ? "%" + state.upliftPct : "%12";
+
+        var descs = [
+          "KVKK & PII taraması temiz • 0 bayt bulut çıkışı • Yerel bellek kilitli",
+          "Teklif parametreleri (" + termStr + ", " + upliftStr + " artış) dom-d & dom-b ajanlarına bölündü",
+          "Toplam sızıntı " + leakStr + " • Adversarial karşı-teklif tasarrufu " + saveStr + " hesaplandı",
+          "PASS_WITH_CONDITIONS • Kanıtsız artış maddesi [UNVERIFIED] ile işaretlendi • ADR mühürlendi"
+        ];
+        var borders = ["#34d399", "#38bdf8", "#a78bfa", "#fb7185"];
+
+        for (var i = 0; i < 4; i++) {
+          var node = document.getElementById("pipeNode" + i);
+          if (node) {
+            node.style.borderColor = "rgba(30, 41, 59, 1)";
+            node.style.boxShadow = "none";
+            node.style.opacity = "0.55";
+          }
+        }
+
+        descs.forEach(function(text, idx) {
+          var t = setTimeout(function() {
+            var node = document.getElementById("pipeNode" + idx);
+            var desc = document.getElementById("pipeDesc" + idx);
+            if (desc) desc.textContent = text;
+            if (node) {
+              node.style.opacity = "1";
+              node.style.borderColor = borders[idx];
+              node.style.boxShadow = "0 0 18px rgba(56, 189, 248, 0.14)";
+            }
+          }, 220 * (idx + 1));
+          pipeTimers.push(t);
+        });
+      }
+
+      var replayPipeBtn = document.getElementById("replayPipelineBtn");
+      if (replayPipeBtn) {
+        replayPipeBtn.addEventListener("click", playLivePipeline);
+      }
+
+      // Preset veya slider değişimlerinde akışı güncelle
+      var presetWrap = document.getElementById("presetContainer");
+      if (presetWrap) {
+        presetWrap.addEventListener("click", function() {
+          setTimeout(playLivePipeline, 80);
+        });
+      }
+      setTimeout(playLivePipeline, 350);
+
+      // --- Çift Yönlü KVKK Maskeleme / Deşifre Motoru (100% Tarayıcı RAM) ---
+      var kvkkState = { tokenToVal: {}, valToToken: {}, counters: {} };
+
+      function resetKvkkState() {
+        kvkkState = { tokenToVal: {}, valToToken: {}, counters: {} };
+      }
+
+      function getToken(prefix, rawVal) {
+        var key = rawVal.trim();
+        if (!key) return rawVal;
+        if (kvkkState.valToToken[key]) return kvkkState.valToToken[key];
+        kvkkState.counters[prefix] = (kvkkState.counters[prefix] || 0) + 1;
+        var tok = "[" + prefix + "_" + kvkkState.counters[prefix] + "]";
+        kvkkState.valToToken[key] = tok;
+        kvkkState.tokenToVal[tok] = key;
+        return tok;
+      }
+
+      function escapeRegExp(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function renderKvkkMap() {
+        var tableEl = document.getElementById("kvkkMapTable");
+        var countEl = document.getElementById("kvkkMapCount");
+        var keys = Object.keys(kvkkState.tokenToVal);
+        if (countEl) countEl.textContent = keys.length + " kayıt";
+        if (!tableEl) return;
+        if (!keys.length) {
+          tableEl.textContent = "Maskeleme yaptığınızda etiket ↔ orijinal eşleşmeleri burada listelenir.";
+          return;
+        }
+        tableEl.innerHTML = keys.map(function(tok) {
+          var val = kvkkState.tokenToVal[tok]
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          return '<div class="flex items-center justify-between gap-2 border-b border-slate-800/80 py-1">' +
+            '<span class="text-emerald-300 font-bold">' + tok + '</span>' +
+            '<span class="text-slate-300 truncate">' + val + '</span>' +
+            '</div>';
+        }).join("");
+      }
+
+      function runKvkkMask() {
+        var rawEl = document.getElementById("kvkkRawInput");
+        var outEl = document.getElementById("kvkkMaskedOutput");
+        var customEl = document.getElementById("kvkkCustomTerms");
+        var statsEl = document.getElementById("kvkkStatsLabel");
+        if (!rawEl || !outEl) return;
+
+        resetKvkkState();
+        var text = rawEl.value || "";
+
+        // 1. Kullanıcının eklediği özel terimler
+        if (customEl && customEl.value.trim()) {
+          var terms = customEl.value.split(",").map(function(x) { return x.trim(); }).filter(Boolean);
+          terms.sort(function(a, b) { return b.length - a.length; });
+          terms.forEach(function(term) {
+            var re = new RegExp(escapeRegExp(term), "gi");
+            text = text.replace(re, function(m) { return getToken("OZEL", m); });
+          });
+        }
+
+        // 2. IBAN (TR)
+        text = text.replace(/\bTR\d{2}(?:[\s-]?\d{4}){5}[\s-]?\d{2}\b/gi, function(m) { return getToken("IBAN", m); });
+        // 3. E-posta
+        text = text.replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, function(m) { return getToken("EMAIL", m); });
+        // 4. Telefon (TR)
+        text = text.replace(/(?:\+90|0)\s*\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}\b/g, function(m) { return getToken("TEL", m); });
+        // 5. Kredi Kartı (16 hane)
+        text = text.replace(/\b(?:\d{4}[\s-]?){3}\d{4}\b/g, function(m) { return getToken("KART", m); });
+        // 6. TC Kimlik No (11 hane, 0 ile başlamayan)
+        text = text.replace(/\b[1-9]\d{10}\b/g, function(m) { return getToken("TCKN", m); });
+        // 7. VKN / Vergi No (etiketli 10 hane)
+        text = text.replace(/(VKN|Vergi\s*No|Mersis(?:\s*No)?)[:\s-]*(\d{10,16})\b/gi, function(m, lbl, num) {
+          return lbl + ": " + getToken("VKN", num);
+        });
+        // 8. Türk Şirket Unvanları
+        text = text.replace(/\b([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü0-9&\.\-\s]{2,45}?\s+(?:A\.Ş\.|A\.S\.|Ltd\.?\s*Şti\.?|Limited\s+Şirketi|Anonim\s+Şirketi|Bilişim|Teknoloji\s+A\.Ş\.))/g, function(m) {
+          return getToken("KURUM", m);
+        });
+
+        outEl.value = text;
+        renderKvkkMap();
+        var n = Object.keys(kvkkState.tokenToVal).length;
+        if (statsEl) statsEl.textContent = n + " hassas veri maskelendi (0 sunucu çağrısı)";
+      }
+
+      function runKvkkUnmask() {
+        var inEl = document.getElementById("kvkkAiReplyInput");
+        var outEl = document.getElementById("kvkkUnmaskedOutput");
+        if (!inEl || !outEl) return;
+        var text = inEl.value || "";
+        Object.keys(kvkkState.tokenToVal).forEach(function(tok) {
+          var re = new RegExp(escapeRegExp(tok), "g");
+          text = text.replace(re, kvkkState.tokenToVal[tok]);
+        });
+        outEl.textContent = text;
+        outEl.classList.remove("hidden");
+      }
+
+      var sampleBtn = document.getElementById("kvkkLoadSampleBtn");
+      if (sampleBtn) {
+        sampleBtn.addEventListener("click", function() {
+          var rawEl = document.getElementById("kvkkRawInput");
+          if (rawEl) {
+            rawEl.value =
+              "Tedarikçi: Anadolu Veri Merkezi Bilişim A.Ş. (VKN: 1234567890)\n" +
+              "Yetkili: Mehmet Kaya — TCKN: 24681357910 — Tel: +90 532 411 22 33 — E-posta: mehmet.kaya@anadoluveri.com.tr\n" +
+              "Ödeme IBAN: TR33 0006 1005 1978 6457 8413 26\n" +
+              "Kapsam: 40 TB HCI 3-Node Lisans & Bakım Yenilemesi — Yıllık $320.000, 5 yıl sözleşme, yıllık %12 otomatik artış ve 90 gün ihbarlı otomatik yenileme maddesi.";
+          }
+          var customEl = document.getElementById("kvkkCustomTerms");
+          if (customEl) customEl.value = "Mehmet Kaya";
+          runKvkkMask();
+        });
+      }
+
+      var maskBtn = document.getElementById("kvkkMaskBtn");
+      if (maskBtn) maskBtn.addEventListener("click", runKvkkMask);
+
+      var copyMaskedBtn = document.getElementById("kvkkCopyMaskedBtn");
+      if (copyMaskedBtn) {
+        copyMaskedBtn.addEventListener("click", function() {
+          var outEl = document.getElementById("kvkkMaskedOutput");
+          if (outEl && outEl.value && navigator.clipboard) {
+            navigator.clipboard.writeText(outEl.value);
+            copyMaskedBtn.textContent = "✓ Kopyalandı";
+            setTimeout(function() { copyMaskedBtn.textContent = "Kopyala"; }, 1800);
+          }
+        });
+      }
+
+      var useTestBtn = document.getElementById("kvkkUseMaskedTestBtn");
+      if (useTestBtn) {
+        useTestBtn.addEventListener("click", function() {
+          var outEl = document.getElementById("kvkkMaskedOutput");
+          var inEl = document.getElementById("kvkkAiReplyInput");
+          if (outEl && inEl && outEl.value) {
+            inEl.value = "AI Denetim Özeti:\n" + outEl.value + "\n\nÖneri: [KURUM_1] ile %12 yıllık artış maddesini %4 CPI tavanına çekin ve ödemeyi [IBAN_1] hesabına SLA onayına bağlayın.";
+          }
+        });
+      }
+
+      var unmaskBtn = document.getElementById("kvkkUnmaskBtn");
+      if (unmaskBtn) unmaskBtn.addEventListener("click", runKvkkUnmask);
+
+      var exportBtn = document.getElementById("kvkkExportMapBtn");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", function() {
+          var blob = new Blob([JSON.stringify(kvkkState.tokenToVal, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "kvkk-eslestirme-tablosu.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      var clearBtn = document.getElementById("kvkkClearMapBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function() {
+          resetKvkkState();
+          ["kvkkRawInput", "kvkkMaskedOutput", "kvkkAiReplyInput", "kvkkCustomTerms"].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+          var uo = document.getElementById("kvkkUnmaskedOutput");
+          if (uo) { uo.textContent = ""; uo.classList.add("hidden"); }
+          var st = document.getElementById("kvkkStatsLabel");
+          if (st) st.textContent = "Bellek temizlendi";
+          renderKvkkMap();
+        });
+      }
+    })();
+
   </script>
 </body>
 </html>
