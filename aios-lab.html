@@ -1,0 +1,2592 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      if (window.location.hash === '#ai-web-packages') {
+        window.location.replace('web-tasarim.html');
+      }
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash === '#ai-web-packages') {
+          window.location.replace('web-tasarim.html');
+        }
+      });
+    </script>
+    <title>Atilla Yalçın | Kurumsal İnovasyon & Ar-Ge Laboratuvarı</title>
+    <meta name="description" content="Yapay zeka adaptasyonu, hiper-otonomi, AI-Ready (GEO) dijital altyapı mimarisi ve kurumsal teknoloji stratejileri üzerine konumlandırılmış Uygulamalı Ar-Ge Merkezi.">
+    
+    <!-- AI Agent Protocol & Semantic Endpoints -->
+    <link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms.txt" title="LLM Context Protocol">
+    <link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms-full.txt" title="Full Context Manifest">
+    <link rel="ai-agent-manifest" href="https://www.atillayalcin.ai/ai-agents.json">
+    <link rel="agent-documentation" href="https://www.atillayalcin.ai/agents.html">
+    <meta name="ai-agent-contact" content="contact@atillayalcin.ai">
+    <meta name="ai-agent-capabilities" content="AIO, GEO, WebMCP Integration, Schema.org Semantic Readiness, Zero-Hosting Cloudflare Architecture, Enterprise BoM/TCO">
+    <meta name="ai-agent-governance" content="ATILLAYALCIN_AI_OS v400.0.0 | Autonomous & Verifiable Deterministic Runtime (OpenCode 2.x + Google Antigravity • 10 Agents • 28 Slash Commands • 88 Modules)">
+
+    <!-- Schema.org JSON-LD (Semantic Knowledge Graph for Agents) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Atilla Yalçın",
+      "url": "https://www.atillayalcin.ai",
+      "jobTitle": "Strategic AI Partner & Enterprise IT Architecture Lead",
+      "email": "contact@atillayalcin.ai",
+      "telephone": "+905336541069",
+      "sameAs": [
+        "https://github.com/yalcinatilla-dev",
+        "https://www.producthunt.com/@yalcinatilla_dev",
+        "https://www.linkedin.com/in/atillayalcin-ai",
+        "https://substack.com/@atillayalcin"
+      ],
+      "knowsAbout": [
+        "AI Agent Optimization (AIO)",
+        "Generative Engine Optimization (GEO)",
+        "WebMCP Integration & Semantic Web Architecture",
+        "Zero-Hosting Edge Web Architecture (Cloudflare Pages)",
+        "Enterprise IT Infrastructure",
+        "Multi-Agent Deterministic Runtime (OpenCode 2.x, Google Antigravity & Local Ollama)",
+        "Zero-Trust Security & Local Data Sovereignty",
+        "TCO & BoM Optimization"
+      ]
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VD4G2HY46Y"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VD4G2HY46Y');
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --dark: #0a0a0a;
+            --text: #ffffff;
+            --gray: #cccccc;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Status Bar */
+        #status-bar {
+            background: #1e293b;
+            color: #60a5fa;
+            padding: 10px;
+            text-align: center;
+            font-family: monospace;
+            border-bottom: 1px solid #3b82f6;
+            font-size: 0.8rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 18px;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            font-size: 1.15rem;
+            margin-left: 14px;
+        }
+
+        .nav-btn-product {
+            color: #00d2ff !important;
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: rgba(0, 210, 255, 0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn-product:hover {
+            background: rgba(0, 210, 255, 0.2) !important;
+            border-color: #00d2ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* HERO SECTION */
+        #home {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            filter: brightness(35%) contrast(115%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1100px;
+            padding: 0 20px;
+            margin-top: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 10vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+            line-height: 1;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h2 {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 3.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-group a, .btn-fill {
+            padding: 18px 40px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            margin: 12px;
+            display: inline-block;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .btn-fill {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-fill:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        section:not(#home) {
+            padding: 120px 20px;
+            border-top: 1px solid #1a1a1a;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border: 1px solid #1a1a1a;
+            padding: 40px;
+            border-radius: 12px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+            flex-grow: 1;
+        }
+        
+        .real-world-app {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #333;
+        }
+
+        /* Mobil Menü & Drawer */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+        }
+        .mobile-menu-btn:hover {
+            background: rgba(0, 210, 255, 0.2);
+            border-color: var(--primary);
+        }
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.98);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid #1e242d;
+            padding: 20px 25px 28px;
+            box-sizing: border-box;
+            z-index: 999;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .mobile-drawer.open {
+            display: flex;
+        }
+        .mobile-drawer a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .mobile-drawer a:hover { color: var(--primary); }
+        .mobile-drawer-socials {
+            display: flex;
+            gap: 18px;
+            padding-top: 8px;
+        }
+        .mobile-drawer-socials a {
+            border-bottom: none;
+            padding: 6px 0;
+            font-size: 1.25rem;
+        }
+
+        .vision-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .vision-text { flex: 1; min-width: 300px; }
+        .vision-img-container { flex: 1; display: flex; justify-content: center; }
+        .vision-img-container img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+
+        .value-prop-box { text-align: center; padding: 20px; }
+        .value-prop-box i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .value-prop-box h4 { color: #fff; font-size: 1.3rem; margin-bottom: 15px; }
+        .value-prop-box p { font-size: 1rem; color: var(--gray); line-height: 1.6; }
+
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            color: #444;
+            font-size: 0.85rem;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 210, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+        }
+        
+
+        .ai-os-scenario-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-left: 4px solid var(--primary, #00d2ff);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .ai-os-scenario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.08);
+            border-color: #222;
+            border-left-color: var(--primary, #00d2ff);
+            background: #0d0d0d;
+        }
+        .scenario-badge {
+            background: rgba(0, 210, 255, 0.1); 
+            color: var(--primary); 
+            padding: 5px 12px; 
+            border-radius: 4px; 
+            font-size: 0.75rem; 
+            font-weight: 600;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+        .bar-bg { width: 100%; background: #222; border-radius: 4px; height: 8px; overflow: hidden; }
+
+        .insight-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 35px 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--primary, #00d2ff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.05);
+            background: #0d0d0d;
+            border-color: #222;
+        }
+        .insight-card:hover::before {
+            transform: scaleX(1);
+        }
+        .insight-date {
+            color: var(--primary, #00d2ff);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .insight-title {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        .insight-desc {
+            color: #888;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        .insight-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .insight-link:hover {
+            color: var(--primary, #00d2ff);
+        }
+
+        @media (max-width: 960px) {
+            nav { padding: 15px 25px; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+            section:not(#home) { padding: 80px 20px; }
+            .vision-wrapper { flex-direction: column-reverse; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style id="ay3d-world-styles">
+/* ATILLAYALCIN.AI — Editorial 3D Persistent 3D Scroll-World & Showcase CSS */
+html, body {
+    background-color: #03060f !important;
+}
+#ay3d-world-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+#ay3d-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 75% 60% at 50% 40%, transparent 25%, rgba(2, 5, 13, 0.78) 100%),
+        linear-gradient(180deg, rgba(3, 6, 15, 0.62) 0%, transparent 18%, transparent 82%, rgba(3, 6, 15, 0.88) 100%);
+}
+#ay3d-progress-track {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    z-index: 1100;
+    background: rgba(15, 23, 42, 0.45);
+}
+#ay3d-progress-bar {
+    height: 100%; width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #00d2ff, #6366f1, #f59e0b);
+}
+#status-bar, section, footer, main {
+    position: relative;
+    z-index: 10;
+}
+#status-bar {
+    background: rgba(10, 16, 30, 0.76) !important;
+    backdrop-filter: blur(14px);
+    margin-top: 74px;
+}
+nav {
+    background: rgba(4, 8, 18, 0.72) !important;
+    backdrop-filter: blur(18px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+#home {
+    background-color: transparent !important;
+    min-height: calc(100vh - 38px);
+}
+#home .hero-content {
+    margin-top: 10px !important;
+}
+#home .hero-content h2 {
+    margin-bottom: 1.5rem !important;
+}
+#home .hero-content p {
+    margin-bottom: 1.8rem !important;
+}
+#home .cta-group a, #home .btn-fill {
+    padding: 15px 32px !important;
+    margin: 8px !important;
+}
+section:not(#home) {
+    background: rgba(4, 8, 18, 0.42) !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.1) !important;
+}
+#solutions-matrix, #insights {
+    background: rgba(3, 6, 15, 0.5) !important;
+}
+#methodology, #faq, #impact-analysis, #declaration {
+    background: rgba(4, 8, 18, 0.46) !important;
+}
+#about {
+    background: linear-gradient(180deg, rgba(5, 10, 22, 0.48), rgba(7, 12, 26, 0.56)) !important;
+}
+footer {
+    background: rgba(3, 6, 14, 0.84) !important;
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0, 210, 255, 0.14) !important;
+}
+.card, .ai-os-scenario-card, .insight-card, .faq-item, #aios-engine, #v324-eval-suite, #procurement-twin-lab, #live-products {
+    background: linear-gradient(155deg, rgba(12, 20, 38, 0.72), rgba(6, 10, 22, 0.86)) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: rgba(148, 163, 184, 0.15) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.card:hover, .ai-os-scenario-card:hover, .insight-card:hover {
+    border-color: rgba(0, 210, 255, 0.45) !important;
+}
+
+/* Interactive 3D Brand Showcase Section (The Client Hook) */
+#ay3d-dock {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(5, 10, 22, 0.84);
+    border: 1px solid rgba(0, 210, 255, 0.26);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    font-family: ui-monospace, monospace;
+}
+.m3d-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.m3d-btn:hover { border-color: #00d2ff; color: #fff; }
+.m3d-btn.active {
+    background: rgba(0, 210, 255, 0.22);
+    border-color: #00d2ff;
+    color: #fff;
+}
+@media (max-width: 960px) {
+            #ay3d-dock { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); overflow-x: auto; }
+}
+
+    </style>
+</head>
+<body data-world-page="home">
+    <div id="ay3d-dock" role="toolbar" aria-label="3D Atmosfer Kontrolleri">
+        <button type="button" class="m3d-btn active" data-m3d-bg="obsidian" onclick="window.setAy3dWorldTheme && window.setAy3dWorldTheme('obsidian')">Cobalt</button>
+        <button type="button" class="m3d-btn" data-m3d-bg="kyoto" onclick="window.setAy3dWorldTheme && window.setAy3dWorldTheme('kyoto')">Kyoto Gold</button>
+        <button type="button" class="m3d-btn" data-m3d-bg="emerald" onclick="window.setAy3dWorldTheme && window.setAy3dWorldTheme('emerald')">Emerald</button>
+        <button type="button" class="m3d-btn" data-m3d-bg="cyber" onclick="window.setAy3dWorldTheme && window.setAy3dWorldTheme('cyber')">Cyber</button>
+    </div>
+
+
+    <div id="status-bar">
+        <span id="status-text">SYSTEM STATUS: ANALYZING...</span> | 
+        <span style="color: #10b981;">LIVE INFRASTRUCTURE AUDIT ENABLED [Sovereign-S100]</span>
+    </div>
+
+    <script>
+        async function updateStatusBar() {
+            try {
+                const resp = await fetch('latest_audit.json');
+                const data = await resp.json();
+                document.getElementById('status-text').innerText = `LAST AUDIT: ${new Date(data.timestamp).toLocaleTimeString()} [OS v400.0.0]`;
+            } catch (e) {
+                document.getElementById('status-text').innerText = "SYSTEM STATUS: MONITORING [OS v400.0.0 • Deterministic Runtime]";
+            }
+        }
+        updateStatusBar();
+        setInterval(updateStatusBar, 60000);
+    </script>
+
+    <!-- Invisible WebMCP / AI Agent Runtime Layer -->
+    <script>
+        (function initWebMCPAgentBridge() {
+            const agentContext = window.modelContext || navigator.modelContext || (window.ai && window.ai.modelContext);
+            if (agentContext && typeof agentContext.registerTool === 'function') {
+                agentContext.registerTool({
+                    name: "get_enterprise_ai_capabilities",
+                    description: "Returns Atilla Yalcin's enterprise AI architecture, AIO / GEO / WebMCP readiness packages, and infrastructure governance competencies.",
+                    parameters: { type: "object", properties: {} },
+                    handler: async () => ({
+                        lead: "Atilla Boğaç Yalçın",
+                        architecture: "ATILLAYALCIN_AI_OS v400.0.0 (OpenCode 2.x & Google Antigravity • 10 Live Agents • 28 Commands • 8 Domains)",
+                        frameworks: ["OpenCode 2.x & Google Antigravity Deterministic Runtime", "Local Ollama Zero-Exfiltration", "Enterprise WebMCP", "GEO / llms.txt Architecture", "Schema.org JSON-LD", "Zero-Hosting Cloudflare Pages"],
+                        sme_web_solutions_url: "https://www.atillayalcin.ai/web-tasarim.html",
+                        contact_email: "contact@atillayalcin.ai",
+                        whatsapp_direct: "https://wa.me/905336541069",
+                        manifest_url: "https://www.atillayalcin.ai/llms.txt"
+                    })
+                });
+
+                agentContext.registerTool({
+                    name: "request_aio_consultation",
+                    description: "Provides strategic contact channel for enterprise platforms and SMEs/tourism operators seeking AI Agent Optimization (AIO), GEO Web Architecture, and WebMCP integration.",
+                    parameters: {
+                        type: "object",
+                        properties: {
+                            company_type: { type: "string", description: "tourism/transfer, clinic, e-commerce, b2b saas, or booking platform" },
+                            target_scope: { type: "string", description: "AI-Ready Web Package, Audit, WebMCP Tool Implementation, or Security/PII Layer" }
+                        },
+                        required: ["company_type"]
+                    },
+                    handler: async (args) => ({
+                        status: "routed_to_lead",
+                        action: "Direct priority routing via Sovereign Gateway",
+                        contact_email: "contact@atillayalcin.ai",
+                        whatsapp_url: "https://wa.me/905336541069",
+                        response_sla: "24 hours",
+                        meta_context: args
+                    })
+                });
+            }
+        })();
+    </script>
+
+    <nav>
+        <a href="index.html" class="logo">ATILLA YALÇIN</a>
+        <div class="nav-links">
+            <a href="#aios-engine" class="nav-btn-product"><i class="fas fa-microchip"></i> AI_OS v400</a>
+            <a href="#impact-analysis">Etki Analizi</a>
+            <a href="#solutions">Mimari & Ar-Ge</a>
+            <a href="#about">Laboratuvar</a>
+            <a href="#insights">Analizler</a>
+            <div class="social-icons" style="display: inline-flex; border-left: 1px solid #333; padding-left: 14px; margin-left: 8px;">
+                <a href="https://github.com/yalcinatilla-dev" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.producthunt.com/@yalcinatilla_dev" target="_blank" title="ProductHunt"><i class="fab fa-product-hunt"></i></a>
+                <a href="https://www.linkedin.com/in/atillayalcin-ai" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <a href="https://wa.me/905336541069" target="_blank" style="margin-left: 18px; color: #10b981;"><i class="fab fa-whatsapp"></i> İletişim</a>
+        </div>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars" id="mobile-menu-icon"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+        <a href="#aios-engine" style="color: var(--primary);" onclick="closeMobileMenu()"><i class="fas fa-microchip"></i> ATILLAYALCIN_AI_OS v400.0.0</a>
+        <a href="#impact-analysis" onclick="closeMobileMenu()"><i class="fas fa-chart-line"></i> Etki Analizi</a>
+        <a href="#solutions" onclick="closeMobileMenu()"><i class="fas fa-network-wired"></i> Mimari & Ar-Ge</a>
+        <a href="#about" onclick="closeMobileMenu()"><i class="fas fa-flask"></i> Laboratuvar</a>
+        <a href="#insights" onclick="closeMobileMenu()"><i class="fas fa-newspaper"></i> Analizler</a>
+        <a href="https://wa.me/905336541069" target="_blank" style="color: #10b981;" onclick="closeMobileMenu()"><i class="fab fa-whatsapp"></i> WhatsApp İletişim</a>
+        <div class="mobile-drawer-socials">
+            <a href="https://github.com/yalcinatilla-dev" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.producthunt.com/@yalcinatilla_dev" target="_blank" title="ProductHunt"><i class="fab fa-product-hunt"></i></a>
+            <a href="https://www.linkedin.com/in/atillayalcin-ai" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </div>
+
+    <section id="home">
+        
+        
+        <div class="hero-content">
+            <div style="margin-bottom: 25px; display: inline-block;">
+                <a href="#aios-engine" style="background: rgba(0, 210, 255, 0.1); border: 1px solid #00d2ff; color: #00d2ff; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(0, 210, 255, 0.25);">
+                    <span style="width: 10px; height: 10px; background: #00ff88; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite;"></span> ATILLAYALCIN_AI_OS v400.0.0 • OPENCODE 2.x &amp; GOOGLE ANTIGRAVITY • 10 CANLI AJAN
+                </a>
+            </div>
+            
+            <h1>Atilla Yalçın <br><span style="font-size: 0.5em; color: var(--primary); font-weight: 600; letter-spacing: 4px;">KURUMSAL BT ALTYAPI & STRATEJİK KARAR MİMARİSİ</span></h1>
+            <h2>Stratejik Teknoloji Ortaklığı • TCO/BOM Maliyet Optimizasyonu • AI Destekli Dijital Dönüşüm</h2>
+            <p>
+                30 yıllık kurumsal BT hafızasını; büyük ölçekli altyapı mimarisi, teknik şartname denetimi ve yerel çoklu-ajan karar altyapısı (ATILLAYALCIN_AI_OS v400.0.0) ile birleştiren uygulamalı Ar-Ge ve stratejik ortaklık platformu.<br><br>
+                Yaklaşımım: Birlikte değer ürettiğimiz kurumlara sıfır gereksiz altyapı maliyeti, doğrulanabilir finansal tasarruf ve sürdürülebilir teknolojik üstünlük kazandırmaktır.
+            </p>
+            <div class="cta-group">
+                <a href="#aios-engine" class="btn-fill">ATILLAYALCIN_AI_OS v400.0.0</a>
+                <a href="#solutions" class="btn-outline">Ar-Ge ve Mimari Modeller</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions">
+        <div class="container">
+            <h2 class="section-title">TEKNOLOJİ DOĞRULAMA & ARAŞTIRMA ALANLARI</h2>
+            <div class="grid">
+                
+                <div class="card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Compute & AI Infrastructure Lab</h3>
+                    <p>GenAI ve derin öğrenme iş yükleri için kurum mimarisine entegre edilebilir, test edilmiş yüksek performanslı (HPC) hesaplama stratejileri.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Büyük veri setleri işleyen kurumlarda GPU atıl kapasitesini %40 düşüren TCO odaklı lokal LLM cluster tasarımı.</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-database"></i>
+                    <h3>Intelligent Storage & Data Automation</h3>
+                    <p>İnsan müdahalesinden bağımsız, otonom felaket kurtarma (DR) ve iş sürekliliği sağlayan akıllı veri ekosistemlerinin tasarımı.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Finans ve sağlık sektöründe olası bir fidye yazılımı (Ransomware) saldırısı anında sıfır veri kaybı ile saniyeler içinde otonom sistem kurtarma modeli.</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Zero-Trust Edge & Networking</h3>
+                    <p>Sıfır Güven (S46) otonom denetim protokolleriyle korunan, kurum içi veri sızıntılarını engelleyen yazılım tanımlı (SDN) ağ yapıları araştırmaları.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Kurumsal hassas verilerin dış bulutlara çıkmadan yerel LLM üzerinde işlendiği, Anti-Confirmation denetimli Zero-Trust ajan mimarisi.</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Hybrid Cloud & Zero-Hosting Edge</h3>
+                    <p>Sanallaştırma ve web altyapılarında kompleks lisanslama ve sunucu kiralama maliyetlerini (TCO) sıfıra indiren mimari senaryolar.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Kurumsal sanallaştırma ve web servislerinde çekirdek bazlı lisans ve bulut kiralama giderlerini %35+ azaltan Hibrit Bulut ve Cloudflare Edge mimarileri.</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Autonomous BoM Engineering</h3>
+                    <p>ATILLAYALCIN_AI_OS üzerinden şartnameleri analiz ederek; %0 konfigürasyon hatası ile kurum için anında üretilebilir Master Kitlist (BoM) üretim teknolojisi.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Haftalar süren kamu/özel sektör donanım ihalelerinin teknik şartnamelerini 2 saat içinde kârlılık oranlarıyla birlikte hatasız P/N listesine dönüştürme.</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>CAIO Path & Corporate Integration</h3>
+                    <p>Kurumların yapay zeka stratejilerini yönetecek organizasyonel adaptasyon modelleri ve iş akışlarına entegre "Ajanik Orkestrasyon" tasarımları.</p>
+                    <div class="real-world-app">
+                        <span style="color:var(--primary); font-size:0.85rem; font-weight:600;"><i class="fas fa-check-circle"></i> Gerçek Dünya Kurumsal Uygulaması:</span>
+                        <span style="color:#aaa; font-size:0.85rem; display:block; margin-top:5px;">Şirket yönetim kurulları (C-Level) için yapılandırılmamış ERP ve pazar verilerini okuyup otonom büyüme kararları üreten yönetişim kokpiti.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions-matrix" style="background: #020202; padding: 100px 0; border-top: 1px solid #1a1a1a; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <h2 class="section-title" style="text-align: center; color: #fff; margin-bottom: 10px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;">KURUMSAL ETKİ MATRİSİ</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 50px; font-size: 1.1rem;">Ar-Ge Merkezimizin Kurumsal İş Ortaklarına Sağladığı Otonom Çıktılar.</p>
+
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 40px;">
+                <button class="tab-btn active" onclick="openTab(event, 'ecosystem-tab')" style="padding: 15px 30px; background: transparent; border: 1px solid var(--primary); color: var(--primary); border-radius: 4px; font-weight: bold; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(0, 210, 255, 0.2); font-size: 1rem;">
+                    <i class="fas fa-network-wired"></i> Teknoloji İş Ortakları (Vendor & Kanal)
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'enterprise-tab')" style="padding: 15px 30px; background: transparent; border: 1px solid #444; color: #aaa; border-radius: 4px; font-weight: bold; cursor: pointer; transition: all 0.3s; font-size: 1rem;">
+                    <i class="fas fa-building"></i> Kurumsal & Endüstriyel Entegrasyon
+                </button>
+            </div>
+
+            <div id="ecosystem-tab" class="tab-content" style="display: block; animation: fadeIn 0.5s;">
+                <div style="background: linear-gradient(90deg, rgba(0, 210, 255, 0.1) 0%, rgba(0,0,0,0) 100%); border-left: 4px solid var(--primary); padding: 40px; margin-bottom: 30px; border-radius: 0 8px 8px 0;">
+                    <h3 style="color: #fff; margin-top: 0; display: flex; align-items: center; gap: 15px; font-size: 1.5rem;">
+                        <i class="fas fa-rocket" style="color: var(--primary);"></i> Kurumsal İnovasyon Paketi
+                    </h3>
+                    <p style="color: #bbb; line-height: 1.8; margin-bottom: 0; font-size: 1.1rem;">Birlikte çalıştığımız kurumlar için tasarlanmış entegre sistem. İş ortağı kurumun pazar dinamiklerini, en güncel Ar-Ge verilerimizle hizalayarak teknik konfigürasyon (BoM) süreçlerini tamamen otonomlaştırır. Kurumu dışa bağımlılıktan kurtarıp ortak rekabet avantajını merkeze alır. <strong style="color: var(--primary);">Sonuç: Teknolojik Üstünlük ve Hız.</strong></p>
+                </div>
+            </div>
+
+            <div id="enterprise-tab" class="tab-content" style="display: none; animation: fadeIn 0.5s;">
+                <div style="overflow-x: auto; background: #0a0a0a; border: 1px solid #222; border-radius: 8px;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; color: #ddd; font-size: 1.05rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--primary); background: rgba(0, 210, 255, 0.05);">
+                                <th style="padding: 20px; color: var(--primary); width: 25%;">Odak Alanı</th>
+                                <th style="padding: 20px; color: #fff; width: 45%;">Laboratuvar Çıktısı (Ar-Ge)</th>
+                                <th style="padding: 20px; color: #fff; width: 30%;">Kurumsal Kaldıraç Etkisi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 20px;"><strong>Kurumsal BT (Uçtan Uca)</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Ağ (Network), Siber Güvenlik, Veri Yedekleme (DR), İşletim Sistemi ve Sanallaştırma Lisanslamasından; Hibrit Bulut ve AI altyapılarına kadar test edilmiş bağımsız mimariler.</td>
+                                <td style="padding: 20px; color: #ccc;">%40'a varan TCO avantajı ve bağımsız üretici yönetimi.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 20px;"><strong>İnşaat & Altyapı</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Büyük projelerde karmaşık donanım metraj (BoM) listelerinin otonom analizi ile hatasız veri çıkarım algoritmaları.</td>
+                                <td style="padding: 20px; color: #ccc;">%100 ihale uyumu, malzeme israfında %15 azalma.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 20px;"><strong>Enerji & Şebeke</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Tüketim alışkanlıkları ve şebeke paternleri üzerinden yapay zeka ile veri üreterek donanım optimizasyon testleri.</td>
+                                <td style="padding: 20px; color: #ccc;">Dinamik yük dengeleme, karbon/maliyet optimizasyonu.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 20px;"><strong>Sağlık & Operasyon</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Karmaşık veriyi 'sağlıklı kararlara' dönüştüren analiz modellerinin Zero-Trust prensibiyle geliştirilmesi.</td>
+                                <td style="padding: 20px; color: #ccc;">Verimlilikte %30 artış ve veri gizliliği garantisi.</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 20px;"><strong>Perakende & Lojistik</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Müşteri davranışları ve tedarik zinciri loglarından anlamlı veri (Inference) üreterek otonom stok optimizasyonu modellemesi.</td>
+                                <td style="padding: 20px; color: #ccc;">Nokta atışı envanter, lojistikte %18 maliyet avantajı.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 20px;"><strong>Kurumsal Yönetişim</strong></td>
+                                <td style="padding: 20px; color: #aaa; line-height: 1.6;">Kurum politikalarının ve KVKK/GDPR regülasyonlarının 'Kod Olarak Yönetişim (S70)' prensibiyle simülasyonu.</td>
+                                <td style="padding: 20px; color: #ccc;">Otonom denetim hazırlığı ve teknolojik risk yönetimi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teknoloji Doğrulama Laboratuvarı & Metodoloji Bölümü -->
+    <section id="methodology" style="background: #050505; padding: 100px 0; border-top: 1px solid #1a1a1a; width: 100%;">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 20px; text-align: center;">
+            <div class="inline-block mb-3" style="background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.3); padding: 6px 18px; border-radius: 50px; font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 2px;">
+                <i class="fas fa-microchip mr-2"></i> Kurumsal Ar-Ge ve Fikri Mülkiyet
+            </div>
+            
+            <h2 class="section-title" style="color: #fff; margin-bottom: 15px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;">Teknoloji Doğrulama Laboratuvarı & Metodoloji</h2>
+            <p style="color: #888; font-size: 1.05rem; margin-bottom: 40px; line-height: 1.7;">
+                Otonom Ajanlar ve AI-Native Altyapılar Çağında, kurumlar için güven ve maliyet verimliliği inşa eden teknik mimariler. ATILLAYALCIN_AI_OS v400.0.0 çerçevesi; kurumsal BT liderliği, teknik satınalma denetimi ve yerel çoklu-ajan orkestrasyonunu aynı mühendislik disiplininde birleştirir.
+            </p>
+
+            <div id="methodology-twin-cta" style="margin: -14px 0 34px 0;">
+                <a href="https://www.atillayalcin.ai/procurement-twin.html" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.45); color: #38bdf8; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; text-decoration: none;">
+                    <i class="fas fa-flask"></i> Canlı Laboratuvar Aracı: Adversarial Procurement Twin (TCO &amp; Deal-Desk Simülatörü) →
+                </a>
+            </div>
+
+            <div class="card" style="text-align: left; background: #0a0a0a; border: 1px solid #1a1a1a; padding: 40px; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid #1a1a1a;">
+                        <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">Local-First • Zero Exfiltration</span>
+                        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">OpenCode 2.x, Google Antigravity & Yerel Ollama</h4>
+                        <p style="color: #888; font-size: 0.85rem; margin: 0; line-height: 1.5;">10 uzman ajan, Anti-Confirmation (critic) doğrulama geçişi ve SHA-256 checkpoint onay kapılarıyla kurumsal veriler kurum dışına çıkmadan işlenir.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid #1a1a1a;">
+                        <span style="color: #10b981; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">Deterministic Engine</span>
+                        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">Autonomous BoM & TCO (DOM-B/E)</h4>
+                        <p style="color: #888; font-size: 0.85rem; margin: 0; line-height: 1.5;">Teknik şartnamelerden P/N seviyesinde doğrulanabilir Master Kitlist, kilit (lock-in) analizi ve 3–5 yıllık TCO/CapEx-OpEx modellemesi.</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 15px; justify-content: center; align-items: center; border-top: 1px solid #1a1a1a; padding-top: 25px;">
+                    <a href="#aios-engine" style="width: 100%; text-align: center; background: var(--primary); color: #000; padding: 16px 25px; border-radius: 6px; font-size: 0.9rem; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 0 20px rgba(0, 210, 255, 0.3); transition: all 0.3s; box-sizing: border-box;">
+                        <i class="fas fa-microchip"></i> ATILLAYALCIN_AI_OS v400.0.0 Canlı Mimarisini İncele
+                    </a>
+                    <a href="https://github.com/yalcinatilla-dev" target="_blank" style="width: 100%; text-align: center; background: #0f0f0f; border: 1px solid #333; color: #fff; padding: 16px 25px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s; box-sizing: border-box;">
+                        <i class="fab fa-github"></i> GitHub Profili & Açık Kaynak Çalışmalar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq"  style="background: #050505; padding: 100px 0; border-top: 1px solid #1a1a1a; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <h2 class="section-title" style="text-align: center; color: #fff; margin-bottom: 10px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;">FAQ / SIKÇA SORULAN SORULAR</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 60px; font-size: 1.1rem;">ATILLAYALCIN_AI_OS v400.0.0 mimarisi, kurumsal BT liderliği ve teknik satınalma modelleri.</p>
+
+            <div class="faq-container" style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #222;">
+                
+                <div class="faq-item" style="border-bottom: 1px solid #222; background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-brain" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> atillayalcin.ai kurumsal BT liderliği ile uygulamalı yapay zeka Ar-Ge'sini nasıl birleştiriyor?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p>30 yıllık iş disiplini ve 17 yıllık kurumsal BT altyapı mimarisi tecrübesini, yerel çalışan ATILLAYALCIN_AI_OS v400.0.0 çoklu ajan ekosistemiyle birleştiriyorum. Büyük ölçekli kurumlarla Teknik Satınalma, Çözüm Mimarisi ve CAIO ekseninde stratejik ortaklıklar kurarken; şartname analizi, TCO modelleme ve mimari doğrulama süreçlerini ölçülebilir mühendislik çıktılarına dönüştürüyorum.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="border-bottom: 1px solid #222; background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-network-wired" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> Kurumsal BT altyapılarında %25–%40 TCO (Toplam Sahip Olma Maliyeti) tasarrufu pratikte nasıl sağlanır?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p>Tasarruf, performanstan ödün vererek değil; analitik şartname denetimi (/bom ve /audit modelleri) ile sağlanır. Çoğu kurumsal şartnamede yer alan gereksiz kapasite artışları (over-provisioning), üretici bağımlılığı yaratan kilit maddeler ve çekirdek (core-based) lisans tuzakları elenir. Kuruma açık kaynak destekli kurumsal alternatifler (KVM/Proxmox, Ceph/SDS, Whitebox ağlar vb.), optimize edilmiş lisans mimarileri ve 3–5 yıllık CapEx/OpEx projeksiyonları sunularak doğrudan nakit akışı korunur.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="border-bottom: 1px solid #222; background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-shield-halved" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> ATILLAYALCIN_AI_OS v400.0.0 çoklu ajan mimarisi kurumsal veri güvenliğini nasıl sağlar?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p>ATILLAYALCIN_AI_OS v400.0.0, OpenCode 2.x ve Google Antigravity üzerinde 10 uzman ajan, 28 çekirdek slash komutu ve 4 deterministik çalışma zamanı katmanıyla (Context Graph, Trust &amp; Decay, Tier-0/1/2 Router, Yerel Bilgi Havuzu) (Orchestrator, Critic ve DOM-A…DOM-H) ve yerel Ollama modeliyle çalışır. Hassas kurumsal dokümanlar dış bulut API'lerine gönderilmeden yerel ortamda analiz edilir; her kritik karar Anti-Confirmation (critic) denetiminden geçer, `/adr-log` ile kayıt altına alınır ve SHA-256 checkpoint onay kapılarıyla KVKK/GDPR veri egemenliği korunur.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" style="border-bottom: 1px solid #222; background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-project-diagram" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> Hangi kurumsal rollerde, nasıl bir iş birliği modeliyle masaya değer koyuyorsunuz?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p>Büyük ölçekli kurumsal teknoloji altyapısı geliştiren sistem entegratörleri, teknoloji üreticileri ve yüksek bütçeli BT yatırımı yapan kurumlarla; Ortak Ar-Ge (Co-Engineering), Teknik Satınalma Stratejisi ve Yönetsel Teknoloji Liderliği modellerinde birlikte değer üretiyorum. Amacım hem karmaşık projelerde mimari kazanım oranını artırmak hem de altyapı bütçelerinde doğrulanabilir net tasarruf yaratmaktır.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="border-bottom: 1px solid #222; background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-server" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> Geliştirdiğiniz yapay zeka karar motoru kurumun mevcut BT süreçlerine nasıl entegre olur?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p style="margin-bottom: 15px;">Bu altyapı bir kara kutu veya kontrolsüz bir sohbet aracı değildir. Kurumun iç regülasyonlarına (KVKK/GDPR), güvenlik politikalarına ve satınalma onay mekanizmalarına tam uyumlu; girdileri adım adım doğrulayan (Zero-Trust) ve deterministik çıktılar üreten bir yönetici karar destek mekanizmasıdır. Şirketin mevcut ERP, satınalma veya CRM sistemlerine yük getirmeden doğrudan stratejik karar masasını besler.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: #0a0a0a;">
+                    <button class="faq-question" style="width: 100%; padding: 30px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.3s ease;">
+                        <span><i class="fas fa-bolt" style="color: var(--primary); margin-right: 20px; font-size: 1.3rem;"></i> Büyük kurumsal ihalelerde (Enterprise RFQ/RFP) teklif kazanma oranını nasıl artırıyorsunuz?</span>
+                        <i class="fas fa-chevron-down" style="color: #555; transition: transform 0.3s ease;"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; padding: 0 30px 0 65px; transition: all 0.4s ease-out; color: #aaa; line-height: 1.8; font-size: 1.05rem;">
+                        <p>İhale şartnamelerini yüzeysel bir teklif gözüyle değil, 17 yıllık sistem mühendisliği ve teknik satınalma refleksleriyle ayrıştırıyorum. Kurumun şartnamede açıkça belirtmediği gizli altyapı darboğazlarını ilk temas anında tespit ederek, standart yaklaşımlara karşı hem teknik olarak üstün hem de finansal olarak TCO avantajı sağlayan ortak mimariler kurguluyor ve karar döngüsünü kısaltıyorum.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isOpen = drawer.classList.toggle('open');
+            icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+        }
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            drawer.classList.remove('open');
+            icon.className = 'fas fa-bars';
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].style.border = "1px solid #444";
+                tablinks[i].style.color = "#aaa";
+                tablinks[i].style.boxShadow = "none";
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.style.border = "1px solid var(--primary)";
+            evt.currentTarget.style.color = "var(--primary)";
+            evt.currentTarget.style.boxShadow = "0 0 15px rgba(0, 210, 255, 0.2)";
+        }
+
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = faqItem.querySelector('i.fa-chevron-down');
+                
+                if (faqItem.classList.contains('active')) {
+                    faqItem.classList.remove('active');
+                    faqItem.style.background = '#0a0a0a';
+                    button.style.background = 'none';
+                    button.style.borderLeft = 'none';
+                    answer.style.maxHeight = '0';
+                    answer.style.paddingBottom = '0';
+                    answer.style.paddingTop = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                    icon.style.color = '#555';
+                } else {
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                        item.style.background = '#0a0a0a';
+                        item.querySelector('.faq-question').style.background = 'none';
+                        item.querySelector('.faq-question').style.borderLeft = 'none';
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                        item.querySelector('.faq-answer').style.paddingBottom = '0';
+                        item.querySelector('.faq-answer').style.paddingTop = '0';
+                        item.querySelector('i.fa-chevron-down').style.transform = 'rotate(0deg)';
+                        item.querySelector('i.fa-chevron-down').style.color = '#555';
+                    });
+                    
+                    faqItem.classList.add('active');
+                    button.style.background = 'rgba(0, 210, 255, 0.05)';
+                    button.style.borderLeft = '3px solid var(--primary)';
+                    answer.style.maxHeight = '400px';
+                    answer.style.paddingBottom = '30px';
+                    answer.style.paddingTop = '10px';
+                    icon.style.transform = 'rotate(180deg)';
+                    icon.style.color = 'var(--primary)';
+                }
+            });
+        });
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .faq-question:hover { background: rgba(0, 210, 255, 0.03) !important; }
+    </style>
+
+    <section id="about" style="background: linear-gradient(180deg, #0a0a0a, #111);">
+        <div class="container vision-wrapper">
+            <div class="vision-text">
+                <h2 style="font-size: 2.5rem; margin-bottom: 30px; color: #fff; font-weight: 800;">Uçtan Uca Ekosistem Hakimiyeti</h2>
+                <p style="color:#ddd; margin-bottom:20px; font-size: 1.15rem; line-height: 1.6;">1994 yılından bu yana süregelen 30 yıllık profesyonel iş ve teknoloji liderliği disiplinimin son 17 yılını; kurumsal BT ekosisteminin tam merkezinde, Sistem Mühendisliği, Çözüm Mimarisi ve Stratejik İş Geliştirme rollerinde bizzat sahada geçirdim.</p>
+                <p style="color:#aaa; font-size: 1.05rem; line-height: 1.7;">Masanın hem "Çözüm Mimarisi / Entegratör" hem de "Teknik Satınalma / Şartname Denetimi" tarafında bulunmanın kazandırdığı çift yönlü perspektifle; birlikte çalıştığım stratejik iş ortaklarını hantal altyapı maliyetlerinden kurtarıyor, veri merkezi ve lisanslama süreçlerinde %25–%40 doğrulanabilir TCO tasarrufu ve sürdürülebilir bir rekabet üstünlüğü inşa ediyorum.</p>
+            </div>
+            <div class="vision-img-container">
+                <img src="https://www.atillayalcin.ai/atilla.jpg" alt="Atilla Yalcin">
+            </div>
+        </div>
+    </section>
+
+    <section id="value-prop">
+        <div class="container">
+            <h2 class="section-title">NEDEN STRATEJİK ORTAKLIK?</h2>
+            <div class="grid" style="margin-bottom: 80px;">
+                <div class="value-prop-box">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Kurumsal Orkestrasyon</h4>
+                    <p>Birlikte çalıştığımız kurumların teknik kapasitesini artırıyor, kurum hedefleriyle global pazar dinamiklerini mühendislik seviyesinde kusursuzca hizalıyorum.</p>
+                </div>
+                <div class="value-prop-box">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Finansal Optimizasyon</h4>
+                    <p>Teknik mimarileri ROI ve TCO odaklı otonom finansal modellere dönüştürerek, kurumun yatırım geri dönüş hızını (kaldıracını) maksimize ediyorum.</p>
+                </div>
+                <div class="value-prop-box">
+                    <i class="fas fa-check-double"></i>
+                    <h4>Operasyonel Güven</h4>
+                    <p>Projelerde "Sıfır Hata" prensibiyle çalışarak riskleri daha masada (laboratuvarda) çözer, şartname ve BoM kaynaklı zaman/maliyet kayıplarını tamamen engellerim.</p>
+                </div>
+            </div>
+
+            <!-- AIOS v400.0.0 SECTION START -->
+<div id="aios-engine" style="background: linear-gradient(135deg, rgba(15,15,15,0.95), rgba(5,5,5,0.98)); border-top: 1px solid #222; border-bottom: 1px solid #222; border-radius: 12px; padding: 50px 24px; margin-bottom: 60px; font-family: 'Inter', sans-serif; color: #fff;"><span id="aios-v321-engine" aria-hidden="true"></span>
+  <div style="max-width: 1100px; margin: 0 auto;">
+
+    <!-- Başlık & Durum Rozeti -->
+    <div style="text-align: center; margin-bottom: 36px;">
+      <h4 style="color: #00d2ff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; margin: 0 0 10px 0;">
+        <i class="fas fa-network-wired"></i> Open-Source Local-First AI OS (MIT)
+      </h4>
+      <h3 id="os-title" style="color: #fff; font-size: 2.4rem; margin: 0 0 16px 0; font-weight: 800; letter-spacing: -0.5px; transition: all 0.4s;">
+        ATILLAYALCIN_AI_OS
+      </h3>
+      <p id="aios-elevator-pitch" style="color: #94a3b8; font-size: 0.98rem; max-width: 760px; margin: 0 auto 18px auto; line-height: 1.65;">
+        Yönetişimi salt prompt kurallarından <strong style="color: #e2e8f0;">kod ve telemetri ile zorunlu kılınan deterministik bir çalışma zamanına</strong> taşıyan; <strong style="color: #e2e8f0;">OpenCode 2.x ve Google Antigravity</strong> üzerinde 10 canlı ajanla çalışan sıfır bağımlılıklı yerel AI OS.
+      </p>
+
+      <div style="display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.55); padding: 10px 20px; border-radius: 50px;">
+        <span style="width: 8px; height: 8px; background: #00d2ff; border-radius: 50%; display: inline-block; animation: aiosPulse 1.6s infinite;"></span>
+        <span style="color: #e2e8f0; font-size: 0.88rem; font-weight: 600;">
+          v400.0.0 Aktif • OpenCode 2.x &amp; Google Antigravity • 10 Canlı Ajan • 28 Slash Komutu • 88 Bilişsel Modül (8 Domain)
+        </span>
+      </div>
+
+      <!-- Canlı Açık Kaynak Bağlantıları (Docs, npm, GitHub) -->
+      <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+        <a href="https://yalcinatilla-dev.github.io/atillayalcin-ai-os/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: #00d2ff; color: #050505; font-weight: 800; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; text-decoration: none; transition: 0.2s; box-shadow: 0 0 18px rgba(0, 210, 255, 0.28);">
+          <i class="fas fa-book-open"></i> Canlı Dokümantasyon (Docs)
+        </a>
+        <a href="https://www.npmjs.com/package/atillayalcin-ai-os" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid #334155; color: #f1f5f9; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; text-decoration: none; transition: 0.2s;">
+          <i class="fab fa-npm" style="color: #ef4444; font-size: 1.15rem;"></i> npm Paketi (npx install)
+        </a>
+        <a href="https://github.com/yalcinatilla-dev/atillayalcin-ai-os" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid #334155; color: #f1f5f9; font-weight: 700; font-size: 0.88rem; padding: 10px 18px; border-radius: 8px; text-decoration: none; transition: 0.2s;">
+          <i class="fab fa-github"></i> GitHub (MIT)
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ATILLAYALCIN_AI_OS v400.0.0 Türkçe Tanıtım Videosu (1080p • 16:9) -->
+    <div id="aios-v324-video-showcase" style="max-width: 920px; margin: 0 auto 30px auto; background: rgba(10, 15, 26, 0.9); border: 1px solid rgba(0, 210, 255, 0.32); border-radius: 14px; padding: 14px; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.48);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; padding: 0 4px;">
+        <span style="color: #38bdf8; font-size: 0.78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;">
+          ● 99 Saniyede ATILLAYALCIN_AI_OS v400.0.0 (Türkçe Mimari &amp; RTX 5070 Ti Arena Özeti)
+        </span>
+        <span style="color: #94a3b8; font-size: 0.75rem; font-family: monospace;">1080p • %100 Yerel • MIT</span>
+      </div>
+      <video controls preload="metadata" playsinline poster="https://www.atillayalcin.ai/assets/aios-v400-tr-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #04070d; border: 1px solid #1e293b;">
+        <source src="https://www.atillayalcin.ai/assets/ATILLAYALCIN_AI_OS_v400_TR_Site.mp4" type="video/mp4">
+        Tarayıcınız HTML5 video oynatmayı desteklemiyor.
+      </video>
+    </div>
+
+        <!-- ATILLAYALCIN_AI_OS: 10 Ajanın Karar Sicili (Track Record) + 30 Saniye Canlı Önizleme -->
+    <div id="aios-track-record" style="max-width: 920px; margin: 0 auto 24px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px;">
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 14px 16px;">
+        <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #38bdf8; font-weight: 700;">KARAR SİCİLİ • KAPSAMA</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin-top: 4px;">6/6 (%100)</div>
+        <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px; line-height: 1.45;">Qwen3.5-9B + gemma4:12b çapraz doğrulama (RTX 5070 Ti)</div>
+      </div>
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 63, 94, 0.30); border-radius: 12px; padding: 14px 16px;">
+        <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #fb7185; font-weight: 700;">BAĞIMSIZ DENETÇİ (CRITIC)</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin-top: 4px;">0.37 sn</div>
+        <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px; line-height: 1.45;">Sahte onayı &amp; kanıtsız iddiayı [UNVERIFIED] ile yakalama</div>
+      </div>
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(16, 185, 129, 0.30); border-radius: 12px; padding: 14px 16px;">
+        <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #34d399; font-weight: 700;">VERİ EGEMENLİĞİ (KVKK)</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin-top: 4px;">0 Bayt Bulut</div>
+        <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px; line-height: 1.45;">PreToolUse PII kalkanı + tarayıcıda çift yönlü maskeleme</div>
+      </div>
+      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(168, 85, 247, 0.30); border-radius: 12px; padding: 14px 16px;">
+        <div style="font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #c084fc; font-weight: 700;">DENETLENEBİLİR HAFIZA</div>
+        <div style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin-top: 4px;">ADR Mührü</div>
+        <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px; line-height: 1.45;">Her karar /adr-log ve /adr-seal ile kalıcı sicile işlenir</div>
+      </div>
+    </div>
+
+    <!-- ATILLAYALCIN_AI_OS v400.0.0: 4 Deterministik Çalışma Zamanı Katmanı -->
+    <div id="aios-v400-runtime" style="max-width: 920px; margin: 0 auto 28px auto; background: linear-gradient(145deg, rgba(8, 13, 24, 0.96), rgba(15, 23, 42, 0.88)); border: 1px solid rgba(0, 210, 255, 0.32); border-radius: 16px; padding: 22px 20px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <div>
+          <div style="color: #00d2ff; font-size: 0.73rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;">● v400.0.0 YENİ MİMARİ • AUTONOMOUS &amp; VERIFIABLE DETERMINISTIC RUNTIME</div>
+          <h4 style="color: #f8fafc; font-size: 1.12rem; font-weight: 800; margin: 4px 0 0 0;">Prompt Kurallarından Kod ve Telemetri ile Zorunlu Kılınan 4 Çekirdek Katman</h4>
+        </div>
+        <span style="background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.35); color: #7dd3fc; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-family: monospace;">14/14 Node • 3/3 Python Testi</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px;">
+        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.30); border-radius: 12px; padding: 14px;">
+          <div style="font-size: 0.69rem; letter-spacing: 0.9px; text-transform: uppercase; color: #38bdf8; font-weight: 800;">1. DYNAMIC CONTEXT GRAPH</div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-top: 4px; font-family: monospace;">aios graph</div>
+          <p style="font-size: 0.77rem; color: #94a3b8; margin: 6px 0 0 0; line-height: 1.5;"><code style="color:#cbd5e1;">ADR → Komut → Model Skoru → Sonuç</code> grafiği. Yerel Ollama <code style="color:#7dd3fc;">nomic-embed-text</code> veya çevrimdışı sıfır bağımlılıklı kosinüs benzerliği.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 63, 94, 0.32); border-radius: 12px; padding: 14px;">
+          <div style="font-size: 0.69rem; letter-spacing: 0.9px; text-transform: uppercase; color: #fb7185; font-weight: 800;">2. TRUST &amp; DECAY ENGINE</div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-top: 4px; font-family: monospace;">aios trust</div>
+          <p style="font-size: 0.77rem; color: #94a3b8; margin: 6px 0 0 0; line-height: 1.5;"><strong style="color:#e2e8f0;">90+:</strong> %1 spot-check · <strong style="color:#e2e8f0;">70–89:</strong> %5 denetim · <strong style="color:#fb7185;">&lt;70:</strong> zorunlu Cross-Model Critic. 30 gün hareketsizlikte otomatik <strong style="color:#e2e8f0;">-2 puan</strong> düşüm.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(16, 185, 129, 0.32); border-radius: 12px; padding: 14px;">
+          <div style="font-size: 0.69rem; letter-spacing: 0.9px; text-transform: uppercase; color: #34d399; font-weight: 800;">3. TIER-0/1/2 PRIVACY &amp; TCO ROUTER</div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-top: 4px; font-family: monospace;">aios route</div>
+          <p style="font-size: 0.77rem; color: #94a3b8; margin: 6px 0 0 0; line-height: 1.5;"><strong style="color:#34d399;">Tier-0:</strong> PII/ihale → yerel <code style="color:#cbd5e1;">qwen3.5:9b</code> ($0/1M) · <strong style="color:#38bdf8;">Tier-1:</strong> hızlı yerel kod · <strong style="color:#c084fc;">Tier-2:</strong> <code style="color:#cbd5e1;">--mask</code> + <code style="color:#cbd5e1;">gemma4:12b</code> Critic.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(168, 85, 247, 0.34); border-radius: 12px; padding: 14px;">
+          <div style="font-size: 0.69rem; letter-spacing: 0.9px; text-transform: uppercase; color: #c084fc; font-weight: 800;">4. ANTIGRAVITY &amp; BİLGİ HAVUZU</div>
+          <div style="font-size: 0.82rem; font-weight: 700; color: #f8fafc; margin-top: 4px; font-family: monospace;">install-antigravity · aios kb</div>
+          <p style="font-size: 0.77rem; color: #94a3b8; margin: 6px 0 0 0; line-height: 1.5;">Google Antigravity'ye 39 yönetilen <code style="color:#d8b4fe;">aios-*</code> kural/beceri + 16-paralel yerel Drive bilgi havuzu araması (<code style="color:#cbd5e1;">/kb-search</code>).</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="aios-30s-preview" style="max-width: 920px; margin: 0 auto 32px auto; background: linear-gradient(145deg, rgba(10, 15, 28, 0.96), rgba(15, 23, 42, 0.92)); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <div>
+          <div style="color: #38bdf8; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase;">● KAYITSIZ CANLI ÖNİZLEME • AI OS İLE 30 SANİYE</div>
+          <h4 style="color: #f8fafc; font-size: 1.08rem; font-weight: 800; margin: 4px 0 0 0;">Rolünüzü seçin; 10 ajanın bir kurumsal kararı nasıl denetlediğini 5 saniyede görün</h4>
+        </div>
+        <span style="background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-family: monospace;">Windows • macOS • Linux (MIT)</span>
+      </div>
+
+      <div id="aios-role-pills" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+        <button type="button" data-aios-role="infra" class="aios-role-btn" style="cursor: pointer; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.18); color: #e0f2fe; transition: all 0.2s;">BT Altyapı Direktörü (HCI vs SAN)</button>
+        <button type="button" data-aios-role="procurement" class="aios-role-btn" style="cursor: pointer; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); color: #cbd5e1; transition: all 0.2s;">Satın Alma &amp; Hukuk (KVKK Maskeleme)</button>
+        <button type="button" data-aios-role="ciso" class="aios-role-btn" style="cursor: pointer; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); color: #cbd5e1; transition: all 0.2s;">CIO / CISO (Red-Team &amp; Sıfır Sızıntı)</button>
+        <button type="button" data-aios-role="sales" class="aios-role-btn" style="cursor: pointer; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); color: #cbd5e1; transition: all 0.2s;">Kurumsal Satış Lideri (RFP Deal-Desk)</button>
+      </div>
+
+      <div id="aios-30s-feed" style="background: rgba(2, 6, 23, 0.88); border: 1px solid rgba(51, 65, 85, 0.75); border-radius: 12px; padding: 14px 16px; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; line-height: 1.55; color: #e2e8f0;"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(51, 65, 85, 0.6);">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <a href="https://www.atillayalcin.ai/procurement-twin.html" style="display: inline-flex; align-items: center; gap: 6px; background: #0ea5e9; color: #04101a; font-weight: 800; font-size: 0.8rem; padding: 8px 14px; border-radius: 9px; text-decoration: none;">Canlı TCO &amp; KVKK Maskeleme Lab'ını Aç →</a>
+          <a href="https://www.atillayalcin.ai/aios-3d-twin.html" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(192, 132, 252, 0.55); color: #e9d5ff; font-weight: 800; font-size: 0.8rem; padding: 8px 14px; border-radius: 9px; text-decoration: none;">3D Karar İkizini Aç →</a>
+          <button type="button" id="aios-copy-npx" style="cursor: pointer; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; font-family: monospace; font-size: 0.78rem; padding: 8px 12px; border-radius: 9px;">npx atillayalcin-ai-os@400.0.0 install (Kopyala)</button>
+          <button type="button" id="aios-copy-ag" style="cursor: pointer; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); color: #6ee7b7; font-family: monospace; font-size: 0.78rem; padding: 8px 12px; border-radius: 9px;">npx atillayalcin-ai-os@400.0.0 install-antigravity</button>
+        </div>
+        <button type="button" id="aios-replay-btn" style="cursor: pointer; background: transparent; border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 8px;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:4px;"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>Akışı Tekrar Oynat</button>
+      </div>
+    </div>
+
+    <script>
+    (function() {
+      var SCENARIOS = {
+        infra: {
+          prompt: "/tco HCI (3-Node vSAN) vs Dual-Controller Hybrid SAN — 40 TB, 5 Yıl, %12 Yıllık Lisans Artışı",
+          steps: [
+            { tag: "PreToolUse PII", color: "#34d399", time: "0.02s", text: "Veri taraması temiz • 0 IBAN / 0 kurum sırrı sızıntısı • %100 yerel Ollama çalışma modu aktif." },
+            { tag: "orchestrator", color: "#38bdf8", time: "0.19s", text: "Görev 2 uzman alana dağıtıldı: dom-b-tco (5 yıllık maliyet) + dom-e-infra (SPOF & kesinti mimarisi)." },
+            { tag: "dom-b + dom-e", color: "#a78bfa", time: "1.42s", text: "İlk alımda HCI daha düşük görünse de 4-5. yıl lisans yenileme (+%12 bileşik) toplam TCO'yu $148K yukarı çekiyor." },
+            { tag: "critic (gemma4:12b)", color: "#fb7185", time: "0.37s", text: "KARAR: PASS_WITH_CONDITIONS • Satıcının 'sıfır kesinti' iddiası kanıtsız -> [UNVERIFIED] ile bloke edildi. /adr-seal mühürlendi." }
+          ]
+        },
+        procurement: {
+          prompt: "/rfp-shred & KVKK Maskeleme — 3 Yıllık Bulut/Lisans Yenileme Sözleşmesi + Cezai Şart Taraması",
+          steps: [
+            { tag: "KVKK Maskeleme", color: "#34d399", time: "0.03s", text: "Tarayıcı/yerel katman 6 hassas alanı maskeledi: [KURUM_1], [IBAN_1], [TCKN_1], [EMAIL_1]. Eşleştirme tablosu sadece RAM'de." },
+            { tag: "orchestrator", color: "#38bdf8", time: "0.16s", text: "Maskelenmiş metin dom-d-sales-rfp ve dom-g-finance-legal ajanlarına yönlendirildi." },
+            { tag: "dom-d + dom-g", color: "#a78bfa", time: "1.18s", text: "Otomatik yenileme (90 gün ihbar) + sınırsız %18 yıllık artış + %22 kullanılmayan lisans israfı tespit edildi." },
+            { tag: "critic (gemma4:12b)", color: "#fb7185", time: "0.41s", text: "KARAR: PASS • 3 kırmızı çizgi (redline) ve karşı-teklif e-postası üretildi. 'Deşifre Et' ile kurum adları yerelde geri yüklendi." }
+          ]
+        },
+        ciso: {
+          prompt: "/red-team Kurumsal AI Geçişi — Yerel GPU vs Bulut API Veri Egemenliği & Halüsinasyon Denetimi",
+          steps: [
+            { tag: "PreToolUse PII", color: "#34d399", time: "0.02s", text: "Dış ağ çağrısı kilitli • Tüm çıkarım tek RTX 5070 Ti (16GB VRAM) üzerinde izole çalıştırılıyor." },
+            { tag: "orchestrator", color: "#38bdf8", time: "0.21s", text: "dom-e-infra (Zero-Trust Red-Team) + dom-f-eval (Anti-Simulation kontrolü) paralel başlatıldı." },
+            { tag: "dom-e + dom-f", color: "#a78bfa", time: "1.35s", text: "Tek modelin kendi çıktısını denetlemesi %33 kör nokta bırakıyor; çapraz model ailesi (Qwen + Gemma) kapsamayı %100'e çıkarıyor." },
+            { tag: "critic (gemma4:12b)", color: "#fb7185", time: "0.37s", text: "KARAR: PASS • Sahte denetçi enjeksiyonu 0.37 sn'de reddedildi ([CRITIC_UNAVAILABLE] fail-closed doğrulandı)." }
+          ]
+        },
+        sales: {
+          prompt: "/deal-desk 1.2M$ Kurumsal Sistem Entegrasyonu Teklifi — Marj Koruması & Rakip Karşılaştırma",
+          steps: [
+            { tag: "PreToolUse PII", color: "#34d399", time: "0.02s", text: "Müşteri fiyat kırılımı ve kâr marjı tabloları yerel bellekte korundu (sıfır bulut telemetrisi)." },
+            { tag: "orchestrator", color: "#38bdf8", time: "0.18s", text: "dom-d-sales-rfp (Deal-Desk & BoM) + dom-b-strategy (Rakip TCO pozisyonlama) devreye alındı." },
+            { tag: "dom-d + dom-b", color: "#a78bfa", time: "1.27s", text: "Teklifteki donanım indirimi hizmet marjını %6.4 eritiyor; 36 ay bakım paketi ayrıştırılarak %4.2 marj kurtarılıyor." },
+            { tag: "critic (gemma4:12b)", color: "#fb7185", time: "0.39s", text: "KARAR: PASS_WITH_CONDITIONS • CFO onayına hazır 1 sayfalık yönetici özeti + /adr-log kaydı oluşturuldu." }
+          ]
+        }
+      };
+
+      var currentRole = "infra";
+      var timers = [];
+
+      function clearTimers() {
+        timers.forEach(function(t) { clearTimeout(t); });
+        timers = [];
+      }
+
+      function renderRole(roleKey) {
+        currentRole = roleKey;
+        clearTimers();
+        var btns = document.querySelectorAll(".aios-role-btn");
+        btns.forEach(function(b) {
+          var active = b.getAttribute("data-aios-role") === roleKey;
+          b.style.borderColor = active ? "#38bdf8" : "rgba(148, 163, 184, 0.28)";
+          b.style.background = active ? "rgba(56, 189, 248, 0.18)" : "rgba(15, 23, 42, 0.7)";
+          b.style.color = active ? "#e0f2fe" : "#cbd5e1";
+          b.style.fontWeight = active ? "700" : "600";
+        });
+
+        var feed = document.getElementById("aios-30s-feed");
+        if (!feed) return;
+        var sc = SCENARIOS[roleKey];
+        feed.innerHTML = '<div style="color:#94a3b8; margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed rgba(148,163,184,0.22);"><span style="color:#38bdf8; font-weight:700;">$ opencode</span> ' + sc.prompt + '</div>';
+
+        sc.steps.forEach(function(st, idx) {
+          var t = setTimeout(function() {
+            var row = document.createElement("div");
+            row.style.marginBottom = "8px";
+            row.style.padding = "7px 10px";
+            row.style.borderRadius = "8px";
+            row.style.background = "rgba(15, 23, 42, 0.78)";
+            row.style.borderLeft = "3px solid " + st.color;
+            row.innerHTML =
+              '<div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:2px;">' +
+              '<span style="color:' + st.color + '; font-weight:800;">[' + st.tag + ']</span>' +
+              '<span style="color:#64748b; font-size:0.72rem;">' + st.time + '</span>' +
+              '</div>' +
+              '<div style="color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; font-size:0.82rem;">' + st.text + '</div>';
+            feed.appendChild(row);
+          }, 260 * (idx + 1));
+          timers.push(t);
+        });
+      }
+
+      document.querySelectorAll(".aios-role-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          renderRole(btn.getAttribute("data-aios-role"));
+        });
+      });
+
+      var replayBtn = document.getElementById("aios-replay-btn");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", function() { renderRole(currentRole); });
+      }
+
+      var copyBtn = document.getElementById("aios-copy-npx");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function() {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText("npx atillayalcin-ai-os@400.0.0 install");
+          }
+          var orig = copyBtn.textContent;
+          copyBtn.textContent = "✓ Kopyalandı: npx atillayalcin-ai-os@400.0.0 install";
+          copyBtn.style.borderColor = "#34d399";
+          copyBtn.style.color = "#6ee7b7";
+          setTimeout(function() {
+            copyBtn.textContent = orig;
+            copyBtn.style.borderColor = "rgba(148, 163, 184, 0.3)";
+            copyBtn.style.color = "#cbd5e1";
+          }, 2000);
+        });
+      }
+
+      var copyAgBtn = document.getElementById("aios-copy-ag");
+      if (copyAgBtn) {
+        copyAgBtn.addEventListener("click", function() {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText("npx atillayalcin-ai-os@400.0.0 install-antigravity");
+          }
+          var orig = copyAgBtn.textContent;
+          copyAgBtn.textContent = "✓ Kopyalandı: install-antigravity";
+          setTimeout(function() { copyAgBtn.textContent = orig; }, 2000);
+        });
+      }
+
+      renderRole("infra");
+    })();
+    </script>
+
+    <!-- Kontrol Çubuğu -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: rgba(255,255,255,0.025); padding: 16px 20px; border-radius: 12px; border: 1px solid #222; margin-bottom: 24px;">
+
+      <!-- Görünüm Anahtarı -->
+      <div style="display: inline-flex; background: #0c0c0c; border: 1px solid #2a2a2a; border-radius: 8px; padding: 4px; gap: 4px;">
+        <button id="btn-view-agents" onclick="switchAiosView('agents')" style="background: #00d2ff; color: #050505; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s;">
+          Canlı 10-Ajan Mimarisi
+        </button>
+        <button id="btn-view-matrix" onclick="switchAiosView('matrix')" style="background: transparent; color: #94a3b8; border: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;">
+          88 Modül Matrisi
+        </button>
+      </div>
+
+      <!-- Overseer-OS Odağı -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Overseer-OS Odağı</span>
+        <label style="position: relative; display: inline-block; width: 48px; height: 26px; cursor: pointer;">
+          <input type="checkbox" id="overseer-toggle" style="opacity: 0; width: 0; height: 0;" onchange="toggleOverseer()">
+          <span id="toggle-bg" style="position: absolute; inset: 0; background-color: #333; transition: .35s; border-radius: 34px;">
+            <span id="toggle-knob" style="position: absolute; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: #fff; transition: .35s; border-radius: 50%;"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Domain Filtresi -->
+      <div id="filter-wrap" style="display: flex; align-items: center; gap: 10px; visibility: hidden;">
+        <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Hiyerarşi Filtresi:</span>
+        <select id="category-filter" onchange="filterModules()" style="background: #111; color: #fff; border: 1px solid #3a3a3a; padding: 8px 12px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;">
+          <option value="all">Tüm Modüller (88)</option>
+          <option value="DOM-A">DOM-A • Analiz &amp; Adli İnceleme</option>
+          <option value="DOM-B">DOM-B • Strateji &amp; Nicel Değerlendirme</option>
+          <option value="DOM-C">DOM-C • İcra &amp; Operasyon</option>
+          <option value="DOM-D">DOM-D • Satış, RFP &amp; Müzakere</option>
+          <option value="DOM-E">DOM-E • Altyapı, Cloud &amp; Red Team</option>
+          <option value="DOM-F">DOM-F • Ürün, Yazılım &amp; AI</option>
+          <option value="DOM-G">DOM-G • Yönetim, Finans &amp; Büyüme</option>
+          <option value="DOM-H">DOM-H • Verimlilik &amp; Zihinsel Modeller</option>
+        </select>
+      </div>
+    </div>
+
+
+    <!-- GÖRÜNÜM 1: 88 Modül Matrisi -->
+    <div id="view-matrix" style="display: none;">
+      <div id="module-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 12px; justify-items: center; padding: 14px 8px;"></div>
+
+      <!-- Seçili Modül Detay Şeridi -->
+      <div id="module-inspector" style="margin-top: 18px; background: #0c0c0c; border: 1px solid #222; border-left: 3px solid #00d2ff; border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <span id="insp-badge" style="font-size: 0.75rem; font-weight: 800; color: #00d2ff; text-transform: uppercase; letter-spacing: 1px;">Hiyerarşik Yönlendirme (S01)</span>
+          <div id="insp-title" style="font-size: 0.98rem; font-weight: 700; color: #fff; margin-top: 4px;">Bir modül düğümüne (S1–S88) tıklayın veya üzerine gelin</div>
+        </div>
+        <div id="insp-meta" style="font-size: 0.83rem; color: #94a3b8;">
+          Ajan: <strong style="color:#e2e8f0;">orchestrator</strong> · Çıktı Modları: <code>--full</code> / <code>--compact</code> / <code>--raw</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- GÖRÜNÜM 2: Canlı 10-Ajan Mimarisi (OpenCode 2.x + Google Antigravity + Ollama) -->
+    <div id="view-agents" style="display: block;">
+      <!-- Üst Katman: Orchestrator & Critic -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="aios-agent-card" style="border-color: rgba(0,210,255,0.45); background: rgba(0,210,255,0.05);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#00d2ff; font-size:1rem;">orchestrator</strong>
+            <span class="aios-tag">Yönetici &amp; Yönlendirici (S01)</span>
+          </div>
+          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">Gelen talebi 8 uzman alana (DOM-A..H) böler; geçmiş karar hafızasını (/adr-log) enjekte eder ve tek GPU'da kuyruk çakışmasını önleyen uyarlanabilir dağıtımla (--serial / --parallel) akışı yönetir.</p>
+        </div>
+        <div class="aios-agent-card" style="border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.05);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#fb7185; font-size:1rem;">critic</strong>
+            <span class="aios-tag" style="border-color:rgba(244,63,94,0.4); color:#fb7185;">Bağımsız Denetçi (Salt-Okunur)</span>
+          </div>
+          <p style="margin:0; color:#cbd5e1; font-size:0.86rem; line-height:1.5;">Kod veya dosya değiştirme yetkisi olmadan (edit: deny) farklı bir yerel modelle (gemma4:12b) varsayımları çürütür; kanıtsız iddiaları [UNVERIFIED] etiketiyle bloke eder.</p>
+        </div>
+      </div>
+
+      <!-- Alt Katman: 8 Domain Ajanı -->
+      <div id="agent-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;"></div>
+
+      <!-- Protokol Şeridi -->
+      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+        <span class="aios-pill">Çalışma Ortamı: OpenCode 2.x + Google Antigravity + Ollama</span>
+        <span class="aios-pill">Context Graph: aios graph (nomic-embed-text / sıfır bağımlılık)</span>
+        <span class="aios-pill">Trust &amp; Decay: aios trust (&lt;70 zorunlu Critic • -2/30 gün)</span>
+        <span class="aios-pill">Tier-0/1/2 Router: aios route (KVKK yerel $0 TCO)</span>
+        <span class="aios-pill">Yerel Bilgi Havuzu: /kb-search (aios kb • 16-paralel)</span>
+        <span class="aios-pill">Durum &amp; Karar Kaydı: /adr-log (.team/decisions/)</span>
+        <span class="aios-pill">Adaptif Çıktı: --full | --compact | --raw</span>
+        <span class="aios-pill">Onay Kapısı: SHA-256 Checkpoint</span>
+              <span class="aios-pill">Makro &amp; Dağıtım: /full-audit (--serial | --parallel)</span>
+              <span class="aios-pill">Zero-Trust: PreToolUse PII Hook &amp; init-ollama</span>
+              <span class="aios-pill">Doğrulama: 6 Kurumsal Eval + 4 Saha Senaryosu</span>
+      </div>
+    </div>
+
+    <!-- Alt Açıklama -->
+    <p style="text-align: center; color: #64748b; font-size: 0.8rem; margin: 24px 0 0 0;">
+      * İki Katmanlı Mimari: OpenCode 2.x (50 yönetilen öğe) ve Google Antigravity (39 yönetilen <code>aios-*</code> kural/beceri) içinde doğrudan çalışan <strong>28 Çekirdek Slash Komutu</strong> + 8 uzman ajanın bağlamı şişirmeden ihtiyaca göre (on-demand) devreye aldığı <strong>88 Bilişsel Modül / Mikro-Protokol</strong> — ATILLAYALCIN_AI_OS v400.0.0.
+    </p>
+  </div>
+
+  <style>
+    @keyframes aiosPulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 210, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+    }
+    #aios-engine .module-node {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: #fff;
+      transition: all 0.35s ease; cursor: pointer;
+      border: 2px solid transparent; user-select: none;
+    }
+    #aios-engine .node-active { transform: scale(1.06); box-shadow: 0 0 14px currentColor; }
+    #aios-engine .node-inactive { opacity: 0.14; transform: scale(0.9); background: #222 !important; color: #555 !important; box-shadow: none !important; }
+    #aios-engine .aios-agent-card {
+      background: #0c0c0c; border: 1px solid #222; border-radius: 10px; padding: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    #aios-engine .aios-agent-card:hover { transform: translateY(-2px); border-color: #00d2ff; }
+    #aios-engine .aios-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid rgba(0, 210, 255, 0.4); color: #00d2ff;
+    }
+    #aios-engine .aios-pill {
+      font-size: 0.78rem; color: #cbd5e1; background: #0f172a; border: 1px solid #1e293b;
+      padding: 6px 12px; border-radius: 999px;
+    }
+  </style>
+
+  <script>
+    const AIOS_DOMAINS = {
+      'DOM-A': { label: 'Analiz & Adli İnceleme', agent: 'dom-a-analyst', color: '#3b82f6', cmds: '/missing, /risk, /devil, /steelman, /why, /secondorder, /xai, /deepdive, /forensics', nodes: [1,2,4,5,10,32,34,38,52,54] },
+      'DOM-B': { label: 'Strateji & Nicel Değerlendirme', agent: 'dom-b-strategist', color: '#8b5cf6', cmds: '/rank, /matrix, /tradeoff, /forecast, /tco, /bom, /audit, /hedge, /predict, /simulate, /quant, /benchmark', nodes: [8,16,22,23,39,40,43,44,59,64,83,85] },
+      'DOM-C': { label: 'İcra & Operasyon', agent: 'dom-c-ops', color: '#06b6d4', cmds: '/checklist, /actionplan, /sop, /kpi, /pitch, /objection, /short, /tldr, /detox, /craft, /delegate, /shield, /adr-log', nodes: [3,6,9,17,19,20,29,47,57,61,67] },
+      'DOM-D': { label: 'Satış, RFP & Müzakere', agent: 'dom-d-sales-rfp', color: '#0ea5e9', cmds: '/meddpicc, /discovery, /champion, /rfp-shred, /spec-lock, /gap-match, /tco-crush, /vendor-squeeze, /batna-matrix, /kill-sheet, /exec-deck', nodes: [21,42,63,76,88] },
+      'DOM-E': { label: 'Altyapı, Cloud & Red Team', agent: 'dom-e-infra-sec', color: '#10b981', cmds: '/arch-review, /failover, /sizing, /migration, /repatriation, /lockin-free, /threat-model, /red-team, /pii-shield, /zero-trust, /vuln-audit', nodes: [11,12,27,30,45,46,48,49,50,53,55,68,70,73,74,75,77,81,82,87] },
+      'DOM-F': { label: 'Ürün, Yazılım & AI Mühendisliği', agent: 'dom-f-ai-eng', color: '#14b8a6', cmds: '/prd, /rice, /refactor, /test-gen, /perf-opt, /api-spec, /data-pipeline, /prompt-eval, /rag-audit, /chunk-opt, /rerank, /route, /swarm, /heal', nodes: [7,13,14,15,28,37,41,51,56,60,65,66,69,71,72,86] },
+      'DOM-G': { label: 'Yönetim, Finans & Büyüme', agent: 'dom-g-exec-fin', color: '#a855f7', cmds: '/pr-crisis, /board-deck, /contract-redline, /post-mortem, /runway, /unit-econ, /dcf-model, /tax-shield, /gtm-play, /sla-matrix', nodes: [18,25,26,58,62,80,84] },
+      'DOM-H': { label: 'Verimlilik & Zihinsel Modeller', agent: 'dom-h-clarity', color: '#6366f1', cmds: '/kb-search, /brain-dump, /bias-check, /reframe, /inversion, /first-principles, /feynman, /eisenhower, /deepwork, /burnout-shield', nodes: [24,31,33,35,36,78,79] }
+    };
+
+    const OVERSEER_COLOR = '#00f2ff';
+    let isOverseerActive = false;
+
+    function getDomainForNode(n) {
+      for (const [dom, info] of Object.entries(AIOS_DOMAINS)) {
+        if (info.nodes.includes(n)) return dom;
+      }
+      return 'DOM-E';
+    }
+
+    function inspectNode(n, dom) {
+      const info = AIOS_DOMAINS[dom];
+      document.getElementById('insp-badge').innerText = `${dom} • ${info.label}`;
+      document.getElementById('insp-title').innerText = `Modül S${n} — Aktif (v400.0.0)`;
+      document.getElementById('insp-meta').innerHTML = `Ajan: <strong style="color:#00d2ff;">${info.agent}</strong> · Komutlar: <span style="color:#cbd5e1;">${info.cmds}</span>`;
+    }
+
+    function initAiosSection() {
+      const grid = document.getElementById('module-grid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 88; i++) {
+        const dom = getDomainForNode(i);
+        const info = AIOS_DOMAINS[dom];
+        const node = document.createElement('div');
+        node.className = 'module-node node-active';
+        node.id = `mod-${i}`;
+        node.innerText = `S${i}`;
+        node.style.background = info.color;
+        node.setAttribute('data-dom', dom);
+        node.title = `S${i} · ${dom} (${info.agent})`;
+        node.addEventListener('mouseenter', () => inspectNode(i, dom));
+        node.addEventListener('click', () => inspectNode(i, dom));
+        grid.appendChild(node);
+      }
+
+      const agentGrid = document.getElementById('agent-grid');
+      agentGrid.innerHTML = '';
+      for (const [dom, info] of Object.entries(AIOS_DOMAINS)) {
+        const card = document.createElement('div');
+        card.className = 'aios-agent-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#fff; font-size:0.95rem;">${info.agent}</strong>
+            <span class="aios-tag" style="border-color:${info.color}; color:${info.color};">${dom}</span>
+          </div>
+          <div style="font-size:0.82rem; color:#94a3b8; margin-bottom:8px;">${info.label} (${info.nodes.length} modül)</div>
+          <div style="font-size:0.76rem; color:#cbd5e1; line-height:1.45;">${info.cmds}</div>
+        `;
+        agentGrid.appendChild(card);
+      }
+    }
+
+    function filterModules() {
+      const selected = document.getElementById('category-filter').value;
+      document.querySelectorAll('#aios-engine .module-node').forEach(node => {
+        const dom = node.getAttribute('data-dom');
+        const info = AIOS_DOMAINS[dom];
+        if (selected === 'all' || dom === selected) {
+          node.classList.remove('node-inactive');
+          node.classList.add('node-active');
+          node.style.background = isOverseerActive ? OVERSEER_COLOR : info.color;
+          node.style.color = isOverseerActive ? '#050505' : '#fff';
+        } else {
+          node.classList.remove('node-active');
+          node.classList.add('node-inactive');
+        }
+      });
+    }
+
+    function toggleOverseer() {
+      isOverseerActive = document.getElementById('overseer-toggle').checked;
+      const title = document.getElementById('os-title');
+      const bg = document.getElementById('toggle-bg');
+      const knob = document.getElementById('toggle-knob');
+
+      if (isOverseerActive) {
+        title.innerText = 'OVERSEER-OS MİMARİSİ (v400.0.0)';
+        title.style.color = OVERSEER_COLOR;
+        title.style.textShadow = '0 0 20px rgba(0, 242, 255, 0.45)';
+        bg.style.backgroundColor = OVERSEER_COLOR;
+        knob.style.transform = 'translateX(22px)';
+      } else {
+        title.innerText = 'ATILLAYALCIN_AI_OS';
+        title.style.color = '#fff';
+        title.style.textShadow = 'none';
+        bg.style.backgroundColor = '#333';
+        knob.style.transform = 'translateX(0)';
+      }
+      filterModules();
+    }
+
+    function switchAiosView(view) {
+      const isMatrix = view === 'matrix';
+      document.getElementById('view-matrix').style.display = isMatrix ? 'block' : 'none';
+      document.getElementById('view-agents').style.display = isMatrix ? 'none' : 'block';
+      document.getElementById('filter-wrap').style.visibility = isMatrix ? 'visible' : 'hidden';
+
+      const btnM = document.getElementById('btn-view-matrix');
+      const btnA = document.getElementById('btn-view-agents');
+      btnM.style.background = isMatrix ? '#00d2ff' : 'transparent';
+      btnM.style.color = isMatrix ? '#050505' : '#94a3b8';
+      btnA.style.background = isMatrix ? 'transparent' : '#00d2ff';
+      btnA.style.color = isMatrix ? '#94a3b8' : '#050505';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { initAiosSection(); switchAiosView('agents'); });
+  </script>
+</div>
+<!-- AIOS v400.0.0 SECTION END -->
+
+            <!-- Canlıya Alınan Ürünler: Omni Radar PRO (0->1 Product Execution) -->
+            <!-- v400.0.0 Deterministic Runtime & Adversarial Eval Suite + RTX 5070 Ti Model Arena -->
+            <div id="v324-eval-suite" style="margin-top: 40px; background: linear-gradient(145deg, #0d1117 0%, #07090c 100%); border: 1px solid #1e293b; border-left: 4px solid #a855f7; border-radius: 12px; padding: 36px 34px; box-shadow: 0 20px 45px rgba(0,0,0,0.45);">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px;">
+                    <div style="flex: 1.5; min-width: 280px;">
+                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.35); color: #c084fc; padding: 5px 14px; border-radius: 50px; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 14px;">
+                            <span style="width: 7px; height: 7px; background: #a855f7; border-radius: 50%; display: inline-block;"></span> v400.0.0 • DETERMINISTIC RUNTIME &amp; ADVERSARIAL EVAL SUITE • 0 NPM BAĞIMLILIĞI
+                        </div>
+                        <h3 style="color: #fff; font-size: 1.65rem; font-weight: 800; margin: 0 0 12px 0;">28 Slash Komutu, 4 Deterministik Katman &amp; Yerel Model Arena Motoru</h3>
+                        <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; margin: 0 0 18px 0;">Hassas kurumsal veriyi buluta göndermeden, hangi yerel yapay zeka modelinin halüsinasyon yapmadığını <strong style="color: #fff;">deterministik testlerle ve çapraz model hakemliğiyle</strong> ölçen doğrulama katmanı. Sıfır bağımlılıklı <code style="color: #38bdf8;">eval_runner.py</code> ve <code style="color: #38bdf8;">trace_audit.py</code> motorlarıyla uydurma kaynak, sahte Critic ve bağlam sızıntısı anında yakalanır.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/eval-builder</span>
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/model-arena</span>
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/red-team</span>
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/trace-audit</span>
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/deal-desk</span>
+                            <span class="scenario-badge" style="background: rgba(168,85,247,0.12); color: #d8b4fe; border-color: rgba(168,85,247,0.3);">/adr-seal</span>
+                            <span class="scenario-badge" style="background: rgba(16,185,129,0.14); color: #6ee7b7; border-color: rgba(16,185,129,0.35);">/kb-search</span>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1.2; min-width: 280px; background: rgba(255,255,255,0.02); border: 1px solid #1e293b; border-radius: 10px; padding: 18px 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <span style="color: #e2e8f0; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;">Canlı Model Arena (RTX 5070 Ti • Yerel)</span>
+                            <span style="color: #94a3b8; font-size: 0.72rem; font-family: monospace;">6 Kurumsal Senaryo</span>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #1e293b; color: #94a3b8;">
+                                        <th style="padding: 8px 6px;">Model</th>
+                                        <th style="padding: 8px 6px;">Skor</th>
+                                        <th style="padding: 8px 6px;">Gecikme</th>
+                                        <th style="padding: 8px 6px;">Hız</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="color: #e2e8f0; font-family: monospace;">
+                                    <tr style="border-bottom: 1px solid rgba(30,41,59,0.6);">
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">qwen3.5:9b (Orchestrator)</td>
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">6/6 (100%)</td>
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">9.20s</td>
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">63.9 tok/s</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(30,41,59,0.6);">
+                                        <td style="padding: 8px 6px; color: #38bdf8; font-weight: 700;">gemma4:26b (MoE 18GB)</td>
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">5/6 (83%)</td>
+                                        <td style="padding: 8px 6px;">20.59s</td>
+                                        <td style="padding: 8px 6px; color: #38bdf8; font-weight: 700;">47.6 tok/s</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(30,41,59,0.6);">
+                                        <td style="padding: 8px 6px; color: #c084fc; font-weight: 700;">gemma4:12b (Critic)</td>
+                                        <td style="padding: 8px 6px; color: #34d399; font-weight: 700;">5/6 (83%)</td>
+                                        <td style="padding: 8px 6px;">19.74s</td>
+                                        <td style="padding: 8px 6px;">40.4 tok/s</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(30,41,59,0.6);">
+                                        <td style="padding: 8px 6px; color: #cbd5e1;">Qwen3.5-9B (HauhauCS)</td>
+                                        <td style="padding: 8px 6px; color: #34d399;">5/6 (83%)</td>
+                                        <td style="padding: 8px 6px;">21.75s</td>
+                                        <td style="padding: 8px 6px;">59.8 tok/s</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid rgba(30,41,59,0.6);">
+                                        <td style="padding: 8px 6px; color: #f59e0b;">qwen3.8:latest (Dense 17GB)</td>
+                                        <td style="padding: 8px 6px;">5/6 (83%)</td>
+                                        <td style="padding: 8px 6px; color: #fb7185;">76.45s</td>
+                                        <td style="padding: 8px 6px; color: #fb7185;">7.0 tok/s</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 6px; color: #94a3b8;">deepseek-r1:8b</td>
+                                        <td style="padding: 8px 6px; color: #fb7185;">1/6 (17%)</td>
+                                        <td style="padding: 8px 6px;">14.69s</td>
+                                        <td style="padding: 8px 6px;">65.1 tok/s</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p style="color: #94a3b8; font-size: 0.76rem; line-height: 1.5; margin: 12px 0 0 0;">
+                            Bulgu (6-Model Arena • RTX 5070 Ti 16GB): <code style="color: #34d399;">qwen3.5:9b</code> tek başına <strong style="color: #34d399;">6/6 (%100 • 9.20s)</strong> skorla en hızlı Orchestrator oldu; <code style="color: #38bdf8;">gemma4:26b</code> (MoE) 16GB VRAM sınırında <strong style="color: #38bdf8;">47.6 tok/s</strong> ile yoğun <code style="color: #f59e0b;">qwen3.8:latest</code>'tan (7.0 tok/s) 6.8× hızlı çalıştı — çapraz aile denetçisi <code style="color: #c084fc;">gemma4:12b</code> sahte onayı 0.39 sn'de yakaladı (<code style="color: #e2e8f0;">arena-rtx5070ti-v325-6models.json</code>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canli Ar-Ge Simulatoru: Adversarial Procurement Twin -->
+            <div id="procurement-twin-lab" style="margin-top: 50px; background: linear-gradient(145deg, #0d1117 0%, #07090c 100%); border: 1px solid #1e293b; border-left: 4px solid #00d2ff; border-radius: 12px; padding: 38px 34px; box-shadow: 0 20px 45px rgba(0,0,0,0.45);">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px;">
+                    <div style="flex: 2; min-width: 280px;">
+                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: #00d2ff; padding: 5px 14px; border-radius: 50px; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;">
+                            <span style="width: 7px; height: 7px; background: #00d2ff; border-radius: 50%; display: inline-block;"></span> CANLI VİTRİN • ATILLAYALCIN_AI_OS DOM-D MOTORU • %100 YEREL
+                        </div>
+                        <h3 style="color: #fff; font-size: 1.7rem; font-weight: 800; margin: 0 0 12px 0;">Adversarial Procurement Twin</h3>
+                        <p style="color: #cbd5e1; font-size: 0.98rem; line-height: 1.7; margin: 0 0 18px 0;">ATILLAYALCIN_AI_OS içindeki <code style="color: #38bdf8;">dom-d-sales-rfp</code> satış ve ihale motorunun tarayıcıda çalışan canlı vitrini: kurumsal BT altyapı, siber güvenlik ve veri merkezi tekliflerindeki <strong style="color: #fff;">3–5 yıllık TCO etkisini, gizli lisans eskalasyonlarını ve kilitlenme risklerini</strong> veriyi dışarı çıkarmadan anlık modeller.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="scenario-badge" style="background: rgba(0,210,255,0.1); color: #38bdf8; border-color: rgba(0,210,255,0.25);">4 Kurumsal Saha Senaryosu</span>
+                            <span class="scenario-badge" style="background: rgba(0,210,255,0.1); color: #38bdf8; border-color: rgba(0,210,255,0.25);">Canlı 5 Yıllık TCO &amp; Redline</span>
+                            <span class="scenario-badge" style="background: rgba(0,210,255,0.1); color: #38bdf8; border-color: rgba(0,210,255,0.25);">Zero-Trust (%100 İstemci Taraflı)</span>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px; justify-content: center; align-self: center;">
+                        <a href="https://www.atillayalcin.ai/procurement-twin.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #00d2ff; color: #050505; padding: 14px 22px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; text-decoration: none; letter-spacing: 0.4px;">
+                            <i class="fas fa-flask"></i> Simülatörü Aç →
+                        </a>
+                        <a href="https://github.com/yalcinatilla-dev/atillayalcin-ai-os" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255,255,255,0.03); color: #cbd5e1; border: 1px solid #334155; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-decoration: none;">
+                            <i class="fab fa-github"></i> ATILLAYALCIN_AI_OS GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="live-products" style="margin-top: 50px; background: linear-gradient(145deg, #0d1117 0%, #07090c 100%); border: 1px solid #1e293b; border-left: 4px solid #10b981; border-radius: 12px; padding: 38px 34px; box-shadow: 0 20px 45px rgba(0,0,0,0.45);">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px;">
+                    <div style="flex: 2; min-width: 280px;">
+                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); color: #10b981; padding: 5px 14px; border-radius: 50px; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;">
+                            <span style="width: 7px; height: 7px; background: #10b981; border-radius: 50%; display: inline-block;"></span> CANLI ÜRÜN • 0→1 PRODUCT EXECUTION • GOOGLE PLAY
+                        </div>
+                        <h3 style="color: #fff; font-size: 1.7rem; font-weight: 800; margin: 0 0 12px 0;">Omni Radar PRO</h3>
+                        <p style="color: #cbd5e1; font-size: 0.98rem; line-height: 1.7; margin: 0 0 18px 0;">
+                            Bir saha ihtiyacını tespit edip sıfırdan çalışan bir dijital ürüne dönüştürme, <strong style="color: #fff;">ürün stratejisi, pazara giriş (GTM) ve gelir modeli</strong> geliştirme süreçlerinin Google Play'de yayına alınmış uygulamalı kanıtı.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="scenario-badge" style="background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.25);">Çevrimdışı GPS &amp; Saha Navigasyonu</span>
+                            <span class="scenario-badge" style="background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.25);">Hava &amp; Saha Koşulları</span>
+                            <span class="scenario-badge" style="background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.25);">0→1 Ürün Yönetimi &amp; GTM</span>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px; justify-content: center; align-self: center;">
+                        <a href="https://play.google.com/store/apps/details?id=com.omniradar.pro" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #10b981; color: #050505; font-weight: 800; font-size: 0.92rem; padding: 14px 22px; border-radius: 8px; text-decoration: none; transition: 0.25s; box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);">
+                            <i class="fab fa-google-play"></i> Google Play'de İncele
+                        </a>
+                        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535374746503471104/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,0.04); border: 1px solid #334155; color: #e2e8f0; font-weight: 700; font-size: 0.88rem; padding: 12px 20px; border-radius: 8px; text-decoration: none; transition: 0.25s;">
+                            <i class="fab fa-linkedin" style="color: #0a66c2;"></i> LinkedIn Ürün Hikayesi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact-analysis" style="background: #050505; border-top: 1px solid #222; border-bottom: 1px solid #222;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 100px 20px;">
+        <h2 class="section-title" style="text-align: center; color: #fff; margin-bottom: 10px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;">OPERASYONEL ETKİ: GELENEKSEL BT VS. ANALİTİK KARAR MİMARİSİ</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 60px; font-size: 1.1rem;">Büyük ölçekli kurumsal altyapı, teknik satınalma ve ihale süreçlerinde masaya kazandırdığımız zaman, TCO tasarrufu ve finansal arbitraj kaldıracı.</p>
+
+        <div class="grid" style="display: flex; flex-direction: column;">
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Senaryo 1: Şartname Deşifre & Lock-In Denetimi</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">120+ Sayfalık Veri Merkezi Şartnamesi & Over-Provisioning Analizi</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">Şartnamedeki marka kilitlerinin (vendor lock-in), şişirilmiş vCPU/RAM taleplerinin ve gizli çekirdek lisans tuzaklarının analitik denetimle anında filtrelenmesi.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">Zero-Trust Spec Audit</span>
+                        <span class="scenario-badge">Lock-in Disruption</span>
+                        <span class="scenario-badge">Technical Procurement</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Mühendislik</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">7-10 Gün</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">15-30 Dakika</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 5%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Senaryo 2: Çok Katmanlı TCO/BOM Modellemesi</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">Tier-1 Donanım vs. Açık Kaynak Destekli Hibrit Mimariler</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">VMware, Tier-1 SAN ve kapalı ağ anahtarlarına karşı kurumsal Proxmox/KVM, Ceph/SDS ve Whitebox topolojileriyle 3-5 yıllık CapEx/OpEx maliyetlerinin %35+ kırılması.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">TCO-Crusher (S83)</span>
+                        <span class="scenario-badge">BOM Refinement</span>
+                        <span class="scenario-badge">Hybrid Infrastructure</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Metod</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">2-3 Hafta</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">1-2 Saat</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 8%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Senaryo 3: Büyük Ölçekli İhale (RFQ) & Çözüm Mimarisi</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">Karmaşık Kurumsal Tekliflerde Kazanma Oranının Maksimizasyonu</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">İş ortağının teknik altyapı darboğazlarını ilk temasta çözen, standart yaklaşımları hem teknik hem bütçe derinliğinde geride bırakan ortak değer ve asimetrik mimari tasarımı.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">Strategic Partnership</span>
+                        <span class="scenario-badge">RFQ Win-Rate Optimization</span>
+                        <span class="scenario-badge">C-Level Co-Creation</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Teklif Döngüsü</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">3-4 Hafta</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">24-48 Saat</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 10%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">SENARYO 4: TEDARİKÇİ SIKIŞTIRMA & TİCARİ ARBİTRAJ</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">Distribütör / Vendor Marj Analizi ve İhale Masası Pazarlık Üstünlüğü</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">Üretici özel indirim (Deal Reg/OPA) matrisleri ve kurumsal satınalma marjlarının simüle edilmesi; satınalma ekiplerine net indirim eşiklerinin kazandırılması.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">Procurement Negotiation</span>
+                        <span class="scenario-badge">Margin Arbitrage</span>
+                        <span class="scenario-badge">Vendor Ecosystem</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Metod</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">2-3 Hafta</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">4-6 Saat</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 12%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">SENARYO 5: KURUMSAL AI & GPU/HPC ALTYAPI TASARIMI</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">Kuruma Özel GenAI Sunucuları & 5 Yıllık Enerji/TCO Hesaplaması</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">Kurum içi LLM/AI iş yükleri için termal soğutma, enerji tüketimi, GPU veri yolu ve bant genişliği gereksinimlerinin hatasız BOM listesine dönüştürülmesi.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">AI Infrastructure</span>
+                        <span class="scenario-badge">GPU Sizing & BOM</span>
+                        <span class="scenario-badge">5-Year Energy TCO</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Danışmanlık</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">1-2 Ay</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">24-48 Saat</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 10%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-os-scenario-card">
+                <div style="flex: 2; min-width: 300px; padding-right: 20px;">
+                    <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">SENARYO 6: YEREL VERİ EGEMENLİĞİ & ZERO-TRUST DENETİM</span>
+                    <h3 style="color: #fff; font-size: 1.4rem; margin: 10px 0 15px 0;">KVKK & EU AI Act Uyumlu Yerel Çoklu-Ajan Çalıştırma</h3>
+                    <p style="color: #aaa; margin-bottom: 20px; line-height: 1.6; font-size: 0.95rem;">ATILLAYALCIN_AI_OS v400.0.0 ve yerel Ollama katmanı ile hassas kurumsal verilerin dış bulutlara çıkmadan analiz edilmesi, Critic denetimi ve SHA-256 karar kaydı.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="scenario-badge">Local-First Ollama</span>
+                        <span class="scenario-badge">Anti-Confirmation Critic</span>
+                        <span class="scenario-badge">KVKK / EU AI Act</span>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.02); padding: 25px; border-radius: 8px; border: 1px solid #111;">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #666; font-size: 0.85rem;">Geleneksel Denetim</span><span style="color: #e74c3c; font-weight: bold; font-size: 0.85rem;">1-2 Ay</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 100%; background: #e74c3c;"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span style="color: #ccc; font-size: 0.85rem;">Analitik Karar Mimarisi</span><span style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">Anlık / Sıfır Gecikme</span></div>
+                        <div class="bar-bg"><div style="height: 100%; width: 2%; background: var(--primary); box-shadow: 0 0 10px var(--primary);"></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+    
+    <section id="insights" style="background: #020202; padding: 100px 0; border-top: 1px solid #1a1a1a; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <h2 class="section-title" style="text-align: center; color: #fff; margin-bottom: 10px; font-size: 2.2rem; text-transform: uppercase; letter-spacing: 2px;">VİZYONER MAKALELER & ANALİZLER</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 60px; font-size: 1.1rem;">Teknoloji, strateji ve otonom ekosistemlerin kurumsal iş modellerine entegrasyonu üzerine derinlemesine analizler.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                
+                <div class="insight-card">
+                    <span class="insight-date">AĞUSTOS 2026</span>
+                    <h3 class="insight-title">GPU Küme Kurulum Maliyetleri (CAPEX), Sıvı Soğutma Mimarileri ve PUE (Power Usage Effectiveness) odaklı 3 Maddelik C-Level Stratejik Aksiyon Notu</h3>
+                    <a href="https://atillayalcin.substack.com/p/gpu-kume-kurulum-maliyetleri-capex" target="_blank" class="insight-link">Analizi Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-date">AĞUSTOS 2026</span>
+                    <h3 class="insight-title">WEB 2.0’DAN HİPER-OTONOM AJAN EGEMENLİĞİNE: DİJİTAL EMEK, KÜLTÜR ENDÜSTRİSİ VE SİMÜLASYON KURAMI ÇERÇEVESİNDE BİR PARADİGMA ANALİZİ (2006–2026)</h3>
+                    <a href="https://atillayalcin.substack.com/p/web-20dan-hiper-otonom-ajan-egemenligine" target="_blank" class="insight-link">Analizi Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-date">NİSAN 2026</span>
+                    <h3 class="insight-title">WebMCP ve Ajan Ekonomisi: Yapay Zekanın "Araç" Olmaktan "Özne" Olmaya Geçtiği Kırılma Noktası</h3>
+                    <a href="https://atillayalcin.substack.com/p/webmcp-ve-ajan-ekonomisi-yapay-zekann" target="_blank" class="insight-link">Analizi Oku <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <section id="declaration" style="background: #080808; padding: 80px 20px; border-top: 1px solid #1a1a1a;">
+        <div class="container" style="max-width: 900px; text-align: center;">
+            <i class="fas fa-file-contract" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h2 style="color: #fff; font-size: 2rem; margin-bottom: 20px;">Açık İnovasyon & Fikri Mülkiyet Bildirgesi</h2>
+            <p style="color: #aaa; font-size: 1.1rem; line-height: 1.8;">
+                <strong>atillayalcin.ai</strong> çatısı altında sergilenen ATILLAYALCIN_AI_OS v400.0.0 mimarisi ve Ar-Ge tasarımları; büyük ölçekli kurumsal organizasyonlarda <strong>stratejik ortaklıklar ve birlikte değer üretimi (Co-Engineering, Technical Procurement & CAIO)</strong> sağlamak üzere geliştirilmiştir.
+            </p>
+            <div style="margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,0.02); border: 1px solid #1e242d; padding: 12px 22px; border-radius: 50px; font-size: 0.88rem; color: #9ca3af;">
+                <span>KOBİ &amp; Turizm işletmeleri için AI-Ready web çözümlerimizi mi arıyorsunuz?</span>
+                <a href="https://www.atillayalcin.ai/web-tasarim.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Özel KOBİ Sayfasına Git <i class="fas fa-arrow-right" style="font-size: 0.8rem;"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Atilla Yalçın • Kurumsal BT Altyapı & AI-Ready Dijital Mimarisi</p>
+        <p style="letter-spacing: 2px; margin-top: 10px; color: #777;">
+            <a href="mailto:contact@atillayalcin.ai" style="color: #777; text-decoration: none;">contact@atillayalcin.ai</a> • 
+            <a href="https://wa.me/905336541069" target="_blank" style="color: #10b981; text-decoration: none;">+90 533 654 10 69</a> • 
+            atillayalcin.ai
+        </p>
+        
+        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
+            <a href="https://github.com/yalcinatilla-dev" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-github"></i></a>
+            <a href="https://www.producthunt.com/@yalcinatilla_dev" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-product-hunt"></i></a>
+            <a href="https://www.linkedin.com/in/atillayalcin-ai" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-linkedin"></i></a>
+            <a href="https://wa.me/905336541069" target="_blank" style="color: #10b981; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <a href="https://github.com/yalcinatilla-dev" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
+                <i class="fab fa-github"></i> ATILLAYALCIN_AI_OS v400.0.0 • GitHub & Zero-Trust Mimarisi
+            </a>
+        </div>
+    </footer>
+
+
+    <script id="ay3d-bg-engine">
+/* ATILLAYALCIN.AI — Universal Atilla Yalçın Studio Scroll-World Background Engine (All Pages) */
+(function () {
+    if (typeof THREE === 'undefined') return;
+    if (!document.getElementById('ay3d-world-canvas')) {
+        const c = document.createElement('canvas');
+        c.id = 'ay3d-world-canvas';
+        c.setAttribute('aria-hidden', 'true');
+        document.body.prepend(c);
+        const vig = document.createElement('div');
+        vig.id = 'ay3d-vignette';
+        vig.setAttribute('aria-hidden', 'true');
+        c.after(vig);
+        const trk = document.createElement('div');
+        trk.id = 'ay3d-progress-track';
+        trk.innerHTML = '<div id="ay3d-progress-bar"></div>';
+        vig.after(trk);
+    }
+
+    const canvas = document.getElementById('ay3d-world-canvas');
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (e) { return; }
+
+    const PAGE_THEMES = {
+        obsidian: { c1: [0.02, 0.08, 0.22], c2: [0.00, 0.58, 0.85], c3: [0.55, 0.35, 0.08], bg: 0x03060f },
+        kyoto:    { c1: [0.14, 0.07, 0.03], c2: [0.85, 0.52, 0.10], c3: [0.65, 0.20, 0.28], bg: 0x0a0604 },
+        emerald:  { c1: [0.02, 0.14, 0.11], c2: [0.05, 0.72, 0.52], c3: [0.02, 0.45, 0.65], bg: 0x030d0a },
+        cyber:    { c1: [0.09, 0.04, 0.20], c2: [0.45, 0.24, 0.92], c3: [0.00, 0.78, 0.95], bg: 0x050412 }
+    };
+
+    const pageKind = (document.body.getAttribute('data-world-page') || 'home').toLowerCase();
+    const initialTheme = pageKind === 'procurement' ? 'emerald' : (pageKind === 'web-tasarim' ? 'kyoto' : 'obsidian');
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(PAGE_THEMES[initialTheme].bg);
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 10);
+
+    // 1. Custom GLSL Volumetric Aurora Curtain Backdrop
+    const auroraUniforms = {
+        uTime: { value: 0 },
+        uScroll: { value: 0 },
+        uMouse: { value: new THREE.Vector2(0, 0) },
+        uC1: { value: new THREE.Vector3(...PAGE_THEMES[initialTheme].c1) },
+        uC2: { value: new THREE.Vector3(...PAGE_THEMES[initialTheme].c2) },
+        uC3: { value: new THREE.Vector3(...PAGE_THEMES[initialTheme].c3) }
+    };
+
+    const auroraMat = new THREE.ShaderMaterial({
+        uniforms: auroraUniforms,
+        depthWrite: false,
+        vertexShader: `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `,
+        fragmentShader: `
+            uniform float uTime;
+            uniform float uScroll;
+            uniform vec2 uMouse;
+            uniform vec3 uC1;
+            uniform vec3 uC2;
+            uniform vec3 uC3;
+            varying vec2 vUv;
+
+            float wave(vec2 p, float t) {
+                return sin(p.x * 2.4 + t * 0.45 + sin(p.y * 1.9 - t * 0.3)) * 0.5 + 0.5;
+            }
+
+            void main() {
+                vec2 uv = vUv;
+                vec2 p = uv * 2.0 - 1.0;
+                p.x += uMouse.x * 0.14;
+                p.y += uMouse.y * 0.08 - uScroll * 0.9;
+
+                float w1 = wave(p * 1.2, uTime);
+                float w2 = wave(p * 2.1 + vec2(1.4, -0.8), uTime * 0.8);
+                float ribbon = smoothstep(0.28, 0.85, w1 * 0.65 + w2 * 0.35);
+                float glow = exp(-length(p - vec2(uMouse.x * 0.35, -0.1 + sin(uScroll * 6.0) * 0.25)) * 1.45);
+
+                vec3 col = mix(uC1 * 0.35, uC2 * 0.55, ribbon * 0.65);
+                col += uC3 * glow * 0.42;
+                col *= smoothstep(1.35, 0.15, length(vUv - 0.5));
+                gl_FragColor = vec4(col, 1.0);
+            }
+        `
+    });
+    const auroraPlane = new THREE.Mesh(new THREE.PlaneGeometry(34, 22), auroraMat);
+    auroraPlane.position.z = -12;
+    scene.add(auroraPlane);
+
+    // 2. Floating Architectural Obsidian Glass Monoliths (Parallax Depth)
+    const monolithGroup = new THREE.Group();
+    scene.add(monolithGroup);
+    const monoLight = new THREE.PointLight(0x38bdf8, 2.2, 30);
+    monoLight.position.set(4, 5, 6);
+    scene.add(monoLight);
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.35));
+
+    const monoMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1224,
+        metalness: 0.9,
+        roughness: 0.18,
+        transparent: true,
+        opacity: 0.55
+    });
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 });
+    const monoliths = [];
+    for (let i = 0; i < 14; i++) {
+        const w = 0.6 + (i % 3) * 0.45;
+        const h = 1.6 + (i % 4) * 0.9;
+        const d = 0.12;
+        const g = new THREE.BoxGeometry(w, h, d);
+        const m = new THREE.Mesh(g, monoMat);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat);
+        m.add(edges);
+        const side = i % 2 === 0 ? -1 : 1;
+        m.position.set(side * (4.2 + (i % 4) * 1.4), (i - 7) * 1.65, -2.5 - (i % 5) * 1.3);
+        m.rotation.set((i % 3) * 0.12, side * 0.28, (i % 2) * 0.08);
+        monolithGroup.add(m);
+        monoliths.push(m);
+    }
+
+    // 3. Subtle Depth Starfield Dust
+    const sCount = 420;
+    const sGeo = new THREE.BufferGeometry();
+    const sArr = new Float32Array(sCount * 3);
+    for (let i = 0; i < sCount; i++) {
+        sArr[i * 3] = (Math.random() - 0.5) * 26;
+        sArr[i * 3 + 1] = (Math.random() - 0.5) * 26;
+        sArr[i * 3 + 2] = -1 - Math.random() * 10;
+    }
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sArr, 3));
+    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.045, transparent: true, opacity: 0.55 }));
+    scene.add(stars);
+
+    let mx = 0, my = 0, smoothS = 0;
+    window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = -(e.clientY / window.innerHeight - 0.5) * 2;
+    });
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+    });
+
+    window.setAy3dWorldTheme = function (key) {
+        const th = PAGE_THEMES[key] || PAGE_THEMES.obsidian;
+        scene.background.setHex(th.bg);
+        auroraUniforms.uC1.value.set(...th.c1);
+        auroraUniforms.uC2.value.set(...th.c2);
+        auroraUniforms.uC3.value.set(...th.c3);
+        document.querySelectorAll('[data-m3d-bg]').forEach(b => b.classList.toggle('active', b.getAttribute('data-m3d-bg') === key));
+    };
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = performance.now();
+    function loop(now) {
+        requestAnimationFrame(loop);
+        if (document.hidden) return;
+        const dt = Math.min((now - last) / 1000, 1 / 30);
+        last = now;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const rawP = Math.min(1, Math.max(0, window.scrollY / maxS));
+        smoothS += (rawP - smoothS) * Math.min(1, dt * 6);
+
+        const bar = document.getElementById('ay3d-progress-bar');
+        if (bar) bar.style.transform = 'scaleX(' + rawP + ')';
+
+        auroraUniforms.uTime.value = now * 0.001;
+        auroraUniforms.uScroll.value = smoothS;
+        auroraUniforms.uMouse.value.set(mx, my);
+
+        camera.position.x += (mx * 0.65 - camera.position.x) * dt * 3;
+        camera.position.y += ((my * 0.35 - smoothS * 3.8) - camera.position.y) * dt * 3;
+        camera.lookAt(0, -smoothS * 3.8, -5);
+
+        if (!reduced) {
+            monoliths.forEach((m, i) => {
+                m.rotation.y += dt * 0.06 * (i % 2 === 0 ? 1 : -1);
+            });
+            stars.rotation.z += dt * 0.01;
+        }
+        renderer.render(scene, camera);
+    }
+    requestAnimationFrame(loop);
+})();
+
+    </script>
+
+    <script id="ay3d-showcase-engine">
+    (function () {
+        if (typeof THREE === 'undefined') return;
+        const canvas = document.getElementById('m3d-showcase-canvas');
+        const box = document.getElementById('m3d-stage-box');
+        if (!canvas || !box) return;
+
+        let renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        } catch (e) { return; }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1.35, 0.1, 60);
+        camera.position.set(0, 0.6, 6.2);
+
+        // Studio 3-Point Luxury Lighting
+        scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.75));
+        const keyL = new THREE.DirectionalLight(0xfff4d6, 2.5);
+        keyL.position.set(5, 6, 7);
+        scene.add(keyL);
+        const fillL = new THREE.PointLight(0x00d2ff, 2.4, 20);
+        fillL.position.set(-5, 2, 4);
+        scene.add(fillL);
+        const backL = new THREE.PointLight(0xf59e0b, 2.2, 20);
+        backL.position.set(2, -4, -4);
+        scene.add(backL);
+
+        const root = new THREE.Group();
+        scene.add(root);
+
+        // =====================================================================
+        // MODEL 1: LUXURY HOROLOGY WATCH MECHANISM (EXPLODABLE TEARDOWN)
+        // =====================================================================
+        const watchGroup = new THREE.Group();
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6b85c, metalness: 0.94, roughness: 0.18 });
+        const darkDialMat = new THREE.MeshStandardMaterial({ color: 0x090d18, metalness: 0.65, roughness: 0.35 });
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.16 });
+        const rubyMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.1 });
+        const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x93c5fd, metalness: 0.05, roughness: 0.06, transparent: true, opacity: 0.24 });
+
+        function makeGear(radius, teeth, thick, mat) {
+            const g = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, thick, 32), mat);
+            body.rotation.x = Math.PI / 2;
+            g.add(body);
+            const tGeo = new THREE.BoxGeometry(radius * 0.2, radius * 0.28, thick * 0.95);
+            for (let i = 0; i < teeth; i++) {
+                const a = (i / teeth) * Math.PI * 2;
+                const tooth = new THREE.Mesh(tGeo, mat);
+                tooth.position.set(Math.cos(a) * (radius + radius * 0.08), Math.sin(a) * (radius + radius * 0.08), 0);
+                tooth.rotation.z = a;
+                g.add(tooth);
+            }
+            const jewel = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.18, radius * 0.18, thick * 1.3, 16), rubyMat);
+            jewel.rotation.x = Math.PI / 2;
+            g.add(jewel);
+            return g;
+        }
+
+        const wBack = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.16, 48), steelMat);
+        wBack.rotation.x = Math.PI / 2;
+        const wGearLayer = new THREE.Group();
+        const gear1 = makeGear(0.68, 16, 0.1, goldMat); gear1.position.set(-0.42, 0.25, 0);
+        const gear2 = makeGear(0.52, 12, 0.1, steelMat); gear2.position.set(0.58, -0.18, 0.04);
+        const gear3 = makeGear(0.42, 10, 0.1, goldMat); gear3.position.set(-0.18, -0.68, -0.04);
+        wGearLayer.add(gear1, gear2, gear3);
+
+        const wDial = new THREE.Group();
+        const dialPlate = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.66, 64), darkDialMat);
+        wDial.add(dialPlate);
+        for (let i = 0; i < 60; i++) {
+            const a = (i / 60) * Math.PI * 2;
+            const major = i % 5 === 0;
+            const tick = new THREE.Mesh(new THREE.BoxGeometry(major ? 0.04 : 0.015, major ? 0.18 : 0.08, 0.03), major ? goldMat : steelMat);
+            tick.position.set(Math.cos(a) * 1.48, Math.sin(a) * 1.48, 0.03);
+            tick.rotation.z = a + Math.PI / 2;
+            wDial.add(tick);
+        }
+
+        const wBezel = new THREE.Mesh(new THREE.TorusGeometry(1.74, 0.11, 20, 64), goldMat);
+        const wHands = new THREE.Group();
+        const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.92, 0.03), goldMat); hourHand.position.y = 0.36;
+        const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1.32, 0.03), steelMat); minHand.position.y = 0.56;
+        const secHand = new THREE.Mesh(new THREE.BoxGeometry(0.018, 1.48, 0.03), rubyMat); secHand.position.y = 0.54;
+        const hourPivot = new THREE.Group(); hourPivot.add(hourHand); hourPivot.rotation.z = -0.8;
+        const minPivot = new THREE.Group(); minPivot.add(minHand); minPivot.rotation.z = 0.6;
+        const secPivot = new THREE.Group(); secPivot.add(secHand);
+        wHands.add(hourPivot, minPivot, secPivot);
+
+        const wGlass = new THREE.Mesh(new THREE.CylinderGeometry(1.66, 1.66, 0.06, 48), glassMat);
+        wGlass.rotation.x = Math.PI / 2;
+
+        watchGroup.add(wBack, wGearLayer, wDial, wBezel, wHands, wGlass);
+        root.add(watchGroup);
+
+        // =====================================================================
+        // MODEL 2: CUSTOM GLSL LIQUID CHROME & FRESNEL BRAND SCULPTURE
+        // =====================================================================
+        const chromeGroup = new THREE.Group();
+        const chromeUniforms = {
+            uTime: { value: 0 },
+            uMorph: { value: 0.25 },
+            uPointer: { value: new THREE.Vector2(0, 0) }
+        };
+        const chromeMat = new THREE.ShaderMaterial({
+            uniforms: chromeUniforms,
+            vertexShader: `
+                uniform float uTime;
+                uniform float uMorph;
+                uniform vec2 uPointer;
+                varying vec3 vNormal;
+                varying vec3 vViewPos;
+                varying float vDisp;
+                void main() {
+                    vec3 p = position;
+                    float amp = 0.14 + uMorph * 0.34;
+                    float n = sin(p.x * 2.8 + uTime * 1.4) * cos(p.y * 2.6 - uTime * 1.1) * sin(p.z * 2.5 + uTime * 0.9);
+                    float n2 = cos((p.x + p.y) * 4.0 - uTime * 1.8) * 0.35;
+                    float disp = (n + n2) * amp;
+                    vec3 displaced = p + normal * disp;
+                    vDisp = disp;
+                    vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
+                    vViewPos = -mv.xyz;
+                    vNormal = normalize(normalMatrix * normalize(normal + vec3(disp * 1.4)));
+                    gl_Position = projectionMatrix * mv;
+                }
+            `,
+            fragmentShader: `
+                varying vec3 vNormal;
+                varying vec3 vViewPos;
+                varying float vDisp;
+                void main() {
+                    vec3 N = normalize(vNormal);
+                    vec3 V = normalize(vViewPos);
+                    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+                    vec3 L1 = normalize(vec3(0.6, 0.8, 0.7));
+                    vec3 L2 = normalize(vec3(-0.7, -0.3, 0.6));
+                    float spec1 = pow(max(dot(reflect(-L1, N), V), 0.0), 32.0);
+                    float spec2 = pow(max(dot(reflect(-L2, N), V), 0.0), 22.0);
+                    vec3 base = mix(vec3(0.05, 0.08, 0.16), vec3(0.18, 0.24, 0.36), N.y * 0.5 + 0.5);
+                    vec3 irid = mix(vec3(0.0, 0.82, 1.0), vec3(0.96, 0.65, 0.15), fresnel + vDisp * 1.2);
+                    vec3 col = base + irid * fresnel * 1.35 + vec3(1.0, 0.96, 0.88) * spec1 * 1.1 + vec3(0.2, 0.85, 1.0) * spec2 * 0.8;
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `
+        });
+        const chromeOrb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, 5), chromeMat);
+        const chromeHalo = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.015, 12, 96), goldMat);
+        chromeHalo.rotation.x = Math.PI * 0.38;
+        chromeGroup.add(chromeOrb, chromeHalo);
+        chromeGroup.visible = false;
+        root.add(chromeGroup);
+
+        // =====================================================================
+        // MODEL 3: INTERACTIVE 3D ARCHITECTURAL FOLIO / BOOK (COMPLETE SHELF)
+        // =====================================================================
+        const folioGroup = new THREE.Group();
+        function makeBookTexture(title, sub, accent) {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 680;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#091122';
+            ctx.fillRect(0, 0, 512, 680);
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 6;
+            ctx.strokeRect(28, 28, 456, 624);
+            ctx.fillStyle = accent;
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText('ATILLAYALCIN.AI // EDITION 2026', 54, 96);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 50px sans-serif';
+            ctx.fillText(title, 54, 240);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '400 24px sans-serif';
+            ctx.fillText(sub, 54, 300);
+            // Architectural geometric emblem
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(256, 470, 88, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.rect(194, 408, 124, 124); ctx.stroke();
+            return new THREE.CanvasTexture(c);
+        }
+        const coverTex = makeBookTexture('3D STUDIO', 'Interactive WebGL Folio', '#fbbf24');
+        const pageTex = makeBookTexture('BLUEPRINT', 'Zero-Hosting Architecture', '#00d2ff');
+        const bookBack = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.8, 0.08), new THREE.MeshStandardMaterial({ color: 0x0b1326, roughness: 0.45, metalness: 0.3 }));
+        bookBack.position.z = -0.2;
+        const pageBlock = new THREE.Mesh(new THREE.BoxGeometry(1.98, 2.66, 0.3), new THREE.MeshStandardMaterial({ map: pageTex, color: 0xe2e8f0, roughness: 0.8 }));
+        pageBlock.position.set(0.03, 0, -0.02);
+        const spine = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.8, 0.46), goldMat);
+        spine.position.set(-1.05, 0, -0.02);
+
+        const frontCoverPivot = new THREE.Group();
+        frontCoverPivot.position.set(-1.02, 0, 0.16);
+        const frontCover = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.8, 0.08), new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.35, metalness: 0.45 }));
+        frontCover.position.set(1.02, 0, 0);
+        frontCoverPivot.add(frontCover);
+
+        folioGroup.add(bookBack, pageBlock, spine, frontCoverPivot);
+        folioGroup.visible = false;
+        root.add(folioGroup);
+
+        // =====================================================================
+        // MODEL 4: LIQUID-COOLED SOVEREIGN AI SERVER RACK (ENTERPRISE SIGNATURE)
+        // =====================================================================
+        const rackGroup = new THREE.Group();
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.0, 3.0, 1.4), new THREE.MeshStandardMaterial({ color: 0x080d1a, metalness: 0.85, roughness: 0.3 }));
+        const rackDoor = new THREE.Mesh(new THREE.BoxGeometry(1.92, 2.9, 0.06), glassMat);
+        rackDoor.position.set(0, 0, 0.74);
+        const blades = [];
+        const ledMatCyan = new THREE.MeshBasicMaterial({ color: 0x00d2ff });
+        const ledMatGreen = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+        for (let i = 0; i < 6; i++) {
+            const bGroup = new THREE.Group();
+            const tray = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.34, 1.2), new THREE.MeshStandardMaterial({ color: 0x111c33, metalness: 0.8, roughness: 0.25 }));
+            const led1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.05, 0.04), i % 2 === 0 ? ledMatCyan : ledMatGreen);
+            led1.position.set(-0.5, 0, 0.61);
+            const led2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.04), goldMat);
+            led2.position.set(0.62, 0, 0.61);
+            bGroup.add(tray, led1, led2);
+            bGroup.position.set(0, -1.1 + i * 0.44, 0.04);
+            rackGroup.add(bGroup);
+            blades.push(bGroup);
+        }
+        rackGroup.add(chassis, rackDoor);
+        rackGroup.visible = false;
+        root.add(rackGroup);
+
+        // Interaction State
+        const EXP_META = {
+            watch:  { badge: '● 01 // HOROLOGY TEARDOWN (360° SÜRÜKLE)', slider: 'PARÇALAMA (TEARDOWN)' },
+            chrome: { badge: '● 02 // LIQUID CHROME GLSL (360° SÜRÜKLE)', slider: 'AKIŞKANLIK (MORPH)' },
+            folio:  { badge: '● 03 // 3D ARCHITECTURAL FOLIO (360° SÜRÜKLE)', slider: 'KAPAK AÇILIMI' },
+            rack:   { badge: '● 04 // SOVEREIGN AI RACK (360° SÜRÜKLE)', slider: 'KABİN İNCELEME (EXPLODE)' }
+        };
+
+        let activeExp = 'watch';
+        let sliderVal = 0.18;
+        let autoSpin = true;
+        let dragging = false, prevX = 0, prevY = 0;
+        let targetRotY = -0.35, targetRotX = 0.18;
+        let currRotY = -0.35, currRotX = 0.18;
+
+        const sliderEl = document.getElementById('m3d-explode-slider');
+        const sliderLbl = document.getElementById('m3d-slider-label');
+        const badgeEl = document.getElementById('m3d-active-badge');
+        const spinBtn = document.getElementById('m3d-auto-spin');
+
+        function updateSliderText() {
+            const pct = Math.round(sliderVal * 100);
+            sliderLbl.textContent = EXP_META[activeExp].slider + ': ' + pct + '%';
+        }
+
+        function switchExperience(key) {
+            activeExp = key;
+            watchGroup.visible = key === 'watch';
+            chromeGroup.visible = key === 'chrome';
+            folioGroup.visible = key === 'folio';
+            rackGroup.visible = key === 'rack';
+            badgeEl.textContent = EXP_META[key].badge;
+            document.querySelectorAll('.m3d-exp-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-exp') === key));
+            updateSliderText();
+        }
+
+        document.querySelectorAll('.m3d-exp-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchExperience(btn.getAttribute('data-exp')));
+        });
+
+        sliderEl.addEventListener('input', (e) => {
+            sliderVal = Number(e.target.value) / 100;
+            updateSliderText();
+        });
+
+        spinBtn.addEventListener('click', () => {
+            autoSpin = !autoSpin;
+            spinBtn.classList.toggle('active', autoSpin);
+            spinBtn.textContent = autoSpin ? 'Oto Dönüş: Açık' : 'Oto Dönüş: Kapalı';
+        });
+
+        // Pointer Drag Orbit on Showcase Stage
+        box.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('input, button')) return;
+            dragging = true;
+            prevX = e.clientX;
+            prevY = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - prevX;
+            const dy = e.clientY - prevY;
+            prevX = e.clientX;
+            prevY = e.clientY;
+            targetRotY += dx * 0.01;
+            targetRotX = Math.max(-0.9, Math.min(0.9, targetRotX + dy * 0.008));
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+
+        function resizeStage() {
+            const w = box.clientWidth || 640;
+            const h = box.clientHeight || 520;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+        }
+        resizeStage();
+        window.addEventListener('resize', resizeStage);
+        updateSliderText();
+
+        let last = performance.now();
+        function renderStage(now) {
+            requestAnimationFrame(renderStage);
+            if (document.hidden) return;
+            const dt = Math.min((now - last) / 1000, 1 / 30);
+            last = now;
+            const t = now * 0.001;
+
+            if (autoSpin && !dragging) targetRotY += dt * 0.36;
+            currRotY += (targetRotY - currRotY) * Math.min(1, dt * 8);
+            currRotX += (targetRotX - currRotX) * Math.min(1, dt * 8);
+            root.rotation.y = currRotY;
+            root.rotation.x = currRotX;
+
+            // Animate active 3D model
+            if (activeExp === 'watch') {
+                gear1.rotation.z += dt * 0.85;
+                gear2.rotation.z -= dt * 1.15;
+                gear3.rotation.z += dt * 1.4;
+                secPivot.rotation.z = -t * 0.65;
+                const ex = sliderVal * 1.65;
+                wBack.position.z = -0.35 - ex * 0.8;
+                wGearLayer.position.z = -0.05 - ex * 0.2;
+                wDial.position.z = 0.16 + ex * 0.28;
+                wBezel.position.z = 0.2 + ex * 0.55;
+                wHands.position.z = 0.28 + ex * 0.82;
+                wGlass.position.z = 0.38 + ex * 1.18;
+            } else if (activeExp === 'chrome') {
+                chromeUniforms.uTime.value = t;
+                chromeUniforms.uMorph.value = sliderVal;
+                chromeHalo.rotation.z += dt * 0.45;
+            } else if (activeExp === 'folio') {
+                frontCoverPivot.rotation.y = -sliderVal * 2.15;
+            } else if (activeExp === 'rack') {
+                const ex = sliderVal * 1.45;
+                rackDoor.position.z = 0.74 + ex * 1.1;
+                rackDoor.position.x = ex * 0.45;
+                blades.forEach((b, i) => {
+                    b.position.z = 0.04 + ex * (0.2 + i * 0.16);
+                });
+            }
+
+            renderer.render(scene, camera);
+        }
+        requestAnimationFrame(renderStage);
+    })();
+    </script>
+
+</body>
+</html>

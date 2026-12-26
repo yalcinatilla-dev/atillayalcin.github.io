@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ücretsiz AI-Ready llms.txt, Schema.org ve WhatsApp Form Üretici — atillayalcin.ai</title>
+  <meta name="description" content="İşletmeniz için ChatGPT/Gemini uyumlu llms.txt, LocalBusiness JSON-LD şeması ve akıllı WhatsApp form kodunu saniyeler içinde ücretsiz üretin (MIT Açık Kaynak)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#06080c; --surface:#11161F; --border:rgba(255,255,255,.12); --text:#F8FAFC; --mute:#94A3B8; --emerald:#00d2ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:32px 20px 64px; }
+    .wrap { max-width:1040px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+    .back { color:#00d2ff; text-decoration:none; font-size:14px; font-weight:600; }
+    h1 { margin:0 0 10px; font-size:clamp(28px,4vw,42px); line-height:1.12; }
+    .sub { color:var(--mute); margin:0 0 28px; max-width:65ch; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; }
+    .field { margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:600; color:#CBD5E1; margin-bottom:6px; }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0B0F15; color:var(--text); font-family:inherit; font-size:14px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .tab { padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:#0B0F15; color:#CBD5E1; font-family:'IBM Plex Mono',monospace; font-size:12.5px; cursor:pointer; }
+    .tab.active { background:rgba(16,185,129,.18); border-color:var(--emerald); color:#00d2ff; }
+    pre { background:#070A0F; border:1px solid var(--border); border-radius:12px; padding:16px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; white-space:pre-wrap; max-height:330px; overflow:auto; margin:0 0 14px; color:#E2E8F0; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .btn { padding:11px 18px; border-radius:999px; border:none; background:var(--emerald); color:#03150E; font-weight:700; cursor:pointer; font-size:13.5px; text-decoration:none; }
+    .btn-o { padding:10px 16px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); font-weight:600; font-size:13px; text-decoration:none; }
+    @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="/web-tasarim.html">← atillayalcin.ai / Web Tasarım Stüdyosu</a>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#00d2ff">MIT Açık Kaynak · 100% Tarayıcı İçi</span>
+    </div>
+    <h1>Ücretsiz AI-Ready <code>llms.txt</code> + <code>Schema.org</code> + WhatsApp Form Üretici</h1>
+    <p class="sub">İşletmenizin yapay zeka aramalarında (ChatGPT, Gemini) görünür olması ve sitenizden düzenli WhatsApp talepleri toplaması için 3 kritik kodu ücretsiz oluşturun.</p>
+    <div class="grid">
+      <div class="panel">
+        <div class="field"><label for="n">Firma Adı</label><input id="n" type="text" value="Boğaziçi VIP Transfer" /></div>
+        <div class="field"><label for="s">Sektör</label><select id="s"><option value="TaxiService">Turizm &amp; VIP Transfer</option><option value="Dentist">Diş &amp; Estetik Kliniği</option><option value="Hotel">Butik Otel &amp; Yat Kiralama</option><option value="RealEstateAgent">Mimarlık &amp; Lüks Gayrimenkul</option><option value="ProfessionalService">Hukuk &amp; B2B Danışmanlık</option></select></div>
+        <div class="field"><label for="c">Şehir / Bölge</label><input id="c" type="text" value="İstanbul, Türkiye" /></div>
+        <div class="field"><label for="u">Web Sitesi URL</label><input id="u" type="url" value="https://ornekfirma.com" /></div>
+        <div class="field"><label for="p">WhatsApp Numarası (905XXXXXXXXX)</label><input id="p" type="text" value="905320000000" /></div>
+        <div class="field"><label for="sv">Hizmetler (virgülle)</label><input id="sv" type="text" value="IST Havalimanı VIP Transfer, SAW Karşılama, Özel Şoförlü Araç" /></div>
+      </div>
+      <div class="panel">
+        <div class="tabs">
+          <button type="button" class="tab active" data-t="llms">llms.txt</button>
+          <button type="button" class="tab" data-t="schema">Schema.org JSON-LD</button>
+          <button type="button" class="tab" data-t="wa">WhatsApp Form HTML</button>
+        </div>
+        <pre id="out"></pre>
+        <div class="actions">
+          <button type="button" id="cp" class="btn">Kodu Kopyala</button>
+          <a class="btn-o" href="/web-tasarim.html#paketler">0 ₺ Hosting ile Tam Kurulum İstiyorum →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let tab = 'llms';
+    function render() {
+      const n = (document.getElementById('n').value || 'Firma').trim();
+      const s = document.getElementById('s').value;
+      const c = (document.getElementById('c').value || 'İstanbul').trim();
+      const u = (document.getElementById('u').value || 'https://ornekfirma.com').trim();
+      const p = (document.getElementById('p').value || '905320000000').replace(/[^0-9]/g, '');
+      const sv = (document.getElementById('sv').value || 'Hizmet 1').split(',').map(x => x.trim()).filter(Boolean);
+      let txt = '';
+      if (tab === 'llms') {
+        txt = '# ' + n + '\n\n> ' + n + ', ' + c + ' bölgesinde profesyonel hizmet sunan işletmedir.\n\n## Temel Bilgiler\n- Web: ' + u + '\n- Konum: ' + c + '\n- WhatsApp: https://wa.me/' + p + '\n\n## Hizmetler\n' + sv.map(x => '- ' + x).join('\n');
+      } else if (tab === 'schema') {
+        txt = '<script type="application/ld+json">\n' + JSON.stringify({'@context':'https://schema.org','@type':s,name:n,url:u,telephone:'+'+p,areaServed:c,description:sv.join(', ')}, null, 2) + '\n</' + 'script>';
+      } else {
+        txt = '<form id="wa-form" style="max-width:420px;display:grid;gap:10px">\n  <input id="wa-ad" placeholder="Adınız" required />\n  <select id="wa-hz">' + sv.map(x => '<option>' + x + '</option>').join('') + '</select>\n  <button type="submit">WhatsApp ile Teklif Al</button>\n</form>\n<script>document.getElementById("wa-form").onsubmit=function(e){e.preventDefault();var m="Merhaba ' + n + '\\nAd: "+document.getElementById("wa-ad").value+"\\nHizmet: "+document.getElementById("wa-hz").value;window.open("https://wa.me/' + p + '?text="+encodeURIComponent(m),"_blank");};</' + 'script>';
+      }
+      document.getElementById('out').textContent = txt;
+    }
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); tab = b.dataset.t; render();
+    });
+    ['n','s','c','u','p','sv'].forEach(id => { document.getElementById(id).oninput = render; document.getElementById(id).onchange = render; });
+    document.getElementById('cp').onclick = () => {
+      const t = document.getElementById('out').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      const btn = document.getElementById('cp'); btn.textContent = 'Kopyalandı ✓';
+      setTimeout(() => btn.textContent = 'Kodu Kopyala', 1800);
+    };
+    render();
+  </script>
+</body>
+</html>
