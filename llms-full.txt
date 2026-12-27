@@ -6,7 +6,7 @@ Atilla Yalçın brings 30+ years of business leadership and 17+ years of enterpr
 ## Core Site Map & Interactive Experiences
 - **Main Hub**: https://www.atillayalcin.ai/
 - **AI-Ready Web Packages, Comparison Matrix, 12-Frame Visual Story & FAQ**: https://www.atillayalcin.ai/web-tasarim.html
-- **Signature 3D Scene Studio (Paket 04 Interactive Prototype)**: `signature-3d.html`
+- **Signature 3D Scene Studio (Paket 04 Interactive Prototype)**: https://www.atillayalcin.ai/signature-3d.html
 - **ATILLAYALCIN_AI_OS v400.0.0 R&D Lab**: https://www.atillayalcin.ai/aios-lab.html
 - **Adversarial Procurement Twin (TCO / BoM Simulator)**: https://www.atillayalcin.ai/procurement-twin.html
 - **ATILLAYALCIN_AI_OS 3D Data Center & 10-Agent Decision Twin**: https://www.atillayalcin.ai/aios-3d-twin.html
@@ -27,7 +27,7 @@ Atilla Yalçın brings 30+ years of business leadership and 17+ years of enterpr
 - **Package 03 — B2B Otomasyon & Tahsilat (29,500 TRY Starting)**:
   - Full Package 02 stack plus **Sektörel `DESIGN.md`** (sector-tailored design token and layout system), Google Sheets / CRM lead automation, payment gateway (iyzico/PayTR) legal compliance modals, multi-language catalog (TR/EN/RU/AR), and 1-year priority support.
 - **Package 04 — Signature 3D & Editoryal Vitrin (49,500 TRY Starting)**:
-  - Full Package 03 stack plus **Özel `DESIGN.md`** (bespoke brand design system), **5 Procedural WebGL/GLSL Scenes** (real-time custom shaders with zero heavy `.glb` asset downloads, ~42 KB shader budget, 60 FPS desktop with automatic mobile GPU fallback), Dual-School editorial aesthetic (Fildişi & Obsidyen), and 10-second ambient camera loop (`signature-3d.html`).
+  - Full Package 03 stack plus **Özel `DESIGN.md`** (bespoke brand design system), **5 Procedural WebGL/GLSL Scenes** (real-time custom shaders with zero heavy `.glb` asset downloads, ~42 KB shader budget, 60 FPS desktop with automatic mobile GPU fallback), Dual-School editorial aesthetic (Fildişi & Obsidyen), and 10-second ambient camera loop. Interactive studio: https://www.atillayalcin.ai/signature-3d.html
 - **Optional Annual Management & Maintenance (5,000 TRY / Year)**:
   - Unlimited content/price updates, domain renewal tracking, and monthly Google + AI visibility audits.
 
@@ -52,3 +52,4 @@ Inquiries for enterprise partnerships, technical leadership, AIO/GEO architectur
 - WhatsApp / Direct Phone: +90 533 654 10 69 (https://wa.me/905336541069)
 - Domain: https://www.atillayalcin.ai
 - Web Packages: https://www.atillayalcin.ai/web-tasarim.html
+- Signature 3D Studio: https://www.atillayalcin.ai/signature-3d.html

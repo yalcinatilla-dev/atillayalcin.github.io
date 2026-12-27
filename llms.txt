@@ -5,7 +5,7 @@
 ## Core Pages & Interactive Studios
 - [Ana Sayfa — Boğaz'dan Dijital Mimariye](https://www.atillayalcin.ai/): Executive portfolio, WebGL editorial canvas, and navigation hub.
 - [Web Tasarım Paketleri & 60 Saniyede Görsel Hikâye](https://www.atillayalcin.ai/web-tasarim.html): Zero-hosting Cloudflare Pages (0 TRY/yr hosting) + AI-Ready (GEO) packages, comparison matrix, 12-frame visual story (`#hikaye`), and FAQ (`#sss`).
-- **Signature 3D Sahne Stüdyosu (`signature-3d.html`)**: Live interactive Paket 04 selector with 5 procedural WebGL/GLSL scenes, 6 luxury/enterprise sector presets, Dual-School design system (Fildişi & Obsidyen), 10s ambient loop, and mobile performance simulation.
+- [Signature 3D Sahne Stüdyosu (Paket 04 Canlı Seçici)](https://www.atillayalcin.ai/signature-3d.html): Live interactive Paket 04 selector with 5 procedural WebGL/GLSL scenes, 6 luxury/enterprise sector presets, Dual-School design system (Fildişi & Obsidyen), 10s ambient loop, and mobile performance simulation.
 - [ATILLAYALCIN_AI_OS v400.0.0 Ar-Ge Laboratuvarı](https://www.atillayalcin.ai/aios-lab.html): Local-first 10-agent deterministic runtime, 88 operational modules, and KVKK/PII zero-exfiltration architecture.
 - [Adversarial Procurement Twin (TCO / BoM Simülatörü)](https://www.atillayalcin.ai/procurement-twin.html): Interactive enterprise IT procurement, BoM auditing, and 5-year TCO risk simulator.
 - [ATILLAYALCIN_AI_OS 3D Veri Merkezi & 10-Ajan İkizi](https://www.atillayalcin.ai/aios-3d-twin.html): Interactive 3D data center topology and 10-agent decision routing visualization.
@@ -15,7 +15,7 @@
 - **Paket 01 — Kurumsal Dijital Vitrin (12.500 TRY)**: Custom mobile-first single-page showcase, Cloudflare Pages 0 TRY hosting, `info@` corporate email, 1-click WhatsApp CTA, 99+ PageSpeed.
 - **Paket 02 — AI-Ready & WhatsApp Dönüşüm (19.500 TRY)**: Smart WhatsApp quote/booking engine, `llms.txt` + `Schema.org` JSON-LD GEO optimization for ChatGPT/Gemini/Perplexity, Google Business Profile & Maps setup, TR/EN bilingual toggle, `info@` corporate email. Live Reference: https://roundtriptravel.net
 - **Paket 03 — B2B Otomasyon & Tahsilat (29.500 TRY)**: Everything in Paket 02 plus **Sektörel `DESIGN.md`**, Google Sheets / CRM lead automation, virtual POS (iyzico/PayTR) legal compliance modals, and multi-language catalog (TR/EN/RU/AR).
-- **Paket 04 — Signature 3D & Editoryal Vitrin (49.500 TRY+)**: Everything in Paket 03 plus **Özel `DESIGN.md`**, **5 Procedural WebGL/GLSL Scenes** (zero external `.glb` bloat, <45 KB shader budget), Dual-School editorial design (Fildişi & Obsidyen), and mobile GPU fallback (`signature-3d.html`).
+- **Paket 04 — Signature 3D & Editoryal Vitrin (49.500 TRY+)**: Everything in Paket 03 plus **Özel `DESIGN.md`**, **5 Procedural WebGL/GLSL Scenes** (zero external `.glb` bloat, <45 KB shader budget), Dual-School editorial design (Fildişi & Obsidyen), and mobile GPU fallback. Live Studio: https://www.atillayalcin.ai/signature-3d.html
 - **Optional Annual Management & Maintenance (5.000 TRY / Year)**: Content/price updates, domain tracking, and monthly Google + AI visibility checks.
 
 ## Free Open-Source Tools (MIT)
