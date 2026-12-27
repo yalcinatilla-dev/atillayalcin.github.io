@@ -6,6 +6,8 @@
 <title>Atilla Yalçın — Kurumsal BT Altyapı, ATILLAYALCIN_AI_OS v400 &amp; 3D Dijital Mimari</title>
 <meta name="description" content="30 yıllık kurumsal BT altyapı hafızası, yerel 10 ajanlık ATILLAYALCIN_AI_OS v400.0.0, TCO/BoM Procurement Twin ve sıfır hosting maliyetli AI-Ready &amp; WebGL dijital mimari.">
 <link rel="canonical" href="https://www.atillayalcin.ai/">
+<link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms.txt" title="LLM Context Protocol">
+<link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms-full.txt" title="Full Context Manifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atilla Yalçın — Boğaz'dan Dijital Mimariye · ATILLAYALCIN_AI_OS v400">
 <meta property="og:description" content="Kurumsal BT altyapısı, yerel çoklu-ajan karar sistemleri (ATILLAYALCIN_AI_OS v400) ve markalar için sıfır sunucu kiralı 3D &amp; AI-Ready web mimarisi.">
@@ -40,18 +42,11 @@
   ]
 }
 </script>
-<link rel="canonical" href="https://www.atillayalcin.ai/3d-vitrin.html">
 <meta name="theme-color" content="#F1E9DE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
-  }
-}
-</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
   :root {
     --washi: #F1E9DE;
@@ -779,7 +774,7 @@
   </footer>
 </main>
 
-<script type="module">
+<script>
 // Preloader smooth wipe
 window.addEventListener('load', () => {
   setTimeout(() => document.getElementById('preloader')?.classList.add('done'), 550);
@@ -864,33 +859,56 @@ if (!reduceMotion) {
 }
 
 async function initWebGL() {
-  const THREE = await import('three');
+  const THREE = window.THREE;
+  if (!THREE) throw new Error('Three.js CDN yüklenemedi');
   const container = document.getElementById('webgl-stage');
+  if (!container) return;
+
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+  if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
   camera.position.z = 2;
 
-  const loader = new THREE.TextureLoader();
-  const [texDay, texNight] = await Promise.all([
-    loader.loadAsync(HERO_SRC),
-    loader.loadAsync(NIGHT_SRC),
-  ]);
-  [texDay, texNight].forEach((t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.minFilter = THREE.LinearFilter;
-    t.magFilter = THREE.LinearFilter;
-  });
+  // Safe 1x1 dummy texture so shader always compiles cleanly even on file://
+  const dummyTex = new THREE.DataTexture(new Uint8Array([10, 12, 16, 255]), 1, 1);
+  dummyTex.needsUpdate = true;
 
-  // 1) Full-bleed Water-Line Ripple + Noise-Threshold Day->Night Dissolve Shader Plane
+  let texDay = dummyTex;
+  let texNight = dummyTex;
+  let hasTextures = 0.0;
+
+  // Load photographic plates over HTTP/HTTPS (file:// uses translucent procedural water + particle overlay)
+  if (window.location.protocol !== 'file:') {
+    try {
+      const loader = new THREE.TextureLoader();
+      const loadTex = (src) => new Promise((resolve, reject) => loader.load(src, resolve, undefined, reject));
+      const [dTex, nTex] = await Promise.all([loadTex(HERO_SRC), loadTex(NIGHT_SRC)]);
+      [dTex, nTex].forEach((t) => {
+        if ('colorSpace' in t && THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+        t.minFilter = THREE.LinearFilter;
+        t.magFilter = THREE.LinearFilter;
+      });
+      texDay = dTex;
+      texNight = nTex;
+      hasTextures = 1.0;
+    } catch (texErr) {
+      console.warn('WebGL texture load fallback (procedural water overlay active):', texErr);
+    }
+  }
+
+  // 1) Full-bleed Water-Line Refraction + Mouse Ripples + FBM Day->Night Dissolve Shader Plane
   const bgUniforms = {
     uTexDay: { value: texDay },
     uTexNight: { value: texNight },
+    uHasTex: { value: hasTextures },
     uTime: { value: 0 },
     uDissolve: { value: 0 },
     uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
@@ -901,6 +919,8 @@ async function initWebGL() {
 
   const bgMat = new THREE.ShaderMaterial({
     uniforms: bgUniforms,
+    transparent: true,
+    depthTest: false,
     depthWrite: false,
     vertexShader: `
       varying vec2 vUv;
@@ -912,6 +932,7 @@ async function initWebGL() {
     fragmentShader: `
       uniform sampler2D uTexDay;
       uniform sampler2D uTexNight;
+      uniform float uHasTex;
       uniform float uTime;
       uniform float uDissolve;
       uniform vec2 uRes;
@@ -958,47 +979,56 @@ async function initWebGL() {
       void main() {
         vec2 uv = coverUv(vUv);
 
-        // Bosphorus water-line mask (lower 42% of frame)
-        float waterMask = smoothstep(0.46, 0.24, vUv.y);
-        float wave1 = sin(uv.y * 58.0 - uTime * 1.85 + sin(uv.x * 14.0 + uTime * 0.7)) * 0.0026;
-        float wave2 = cos(uv.x * 32.0 + uTime * 1.15) * 0.0014;
+        // Bosphorus water-line mask (lower 44% of frame)
+        float waterMask = smoothstep(0.48, 0.22, vUv.y);
+        float wave1 = sin(uv.y * 54.0 - uTime * 1.9 + sin(uv.x * 14.0 + uTime * 0.75)) * 0.0042;
+        float wave2 = cos(uv.x * 30.0 + uTime * 1.2) * 0.0022;
 
         // Mouse-reactive concentric shader wave
         vec2 aspectFix = vec2(uRes.x / max(1.0, uRes.y), 1.0);
         float mDist = length((vUv - uMouse) * aspectFix);
-        float mRipple = sin(mDist * 34.0 - uTime * 4.8) * exp(-mDist * 5.2) * (0.0038 + uMouseVel * 0.012);
+        float mRipple = sin(mDist * 34.0 - uTime * 4.8) * exp(-mDist * 4.6) * (0.0055 + uMouseVel * 0.016);
 
-        vec2 rippleUv = uv + vec2((wave1 + wave2) * waterMask + mRipple, mRipple * 0.55);
-        rippleUv = clamp(rippleUv, vec2(0.002), vec2(0.998));
-
-        vec3 colDay = texture2D(uTexDay, rippleUv).rgb;
-        vec3 colNight = texture2D(uTexNight, rippleUv).rgb;
-
-        // Subtle warm editorial grade on daylight plate + golden shimmer on water
-        colDay *= vec3(1.02, 0.99, 0.96);
-        float shimmer = pow(max(0.0, sin(uv.x * 46.0 + uTime * 1.4) * cos(uv.y * 60.0 - uTime * 2.1)), 6.0);
-        colDay += vec3(0.92, 0.86, 0.78) * shimmer * waterMask * 0.07;
-        colNight += vec3(1.0, 0.72, 0.34) * shimmer * waterMask * 0.11;
-
-        // Organic FBM Noise-Threshold Day -> Night Dissolve
+        float shimmer = pow(max(0.0, sin(uv.x * 46.0 + uTime * 1.45) * cos(uv.y * 62.0 - uTime * 2.15)), 5.0);
         float n = fbm(vUv * 4.2 + vec2(0.0, uTime * 0.03));
         float threshold = mix(-0.18, 1.18, uDissolve);
         float edge = smoothstep(threshold - 0.14, threshold + 0.14, n);
-        vec3 col = mix(colNight, colDay, edge);
-
-        // Glowing warm amber ember rim right along the dissolve frontier
         float rim = (1.0 - abs(edge * 2.0 - 1.0)) * smoothstep(0.02, 0.12, uDissolve) * smoothstep(0.98, 0.88, uDissolve);
-        col += vec3(0.95, 0.62, 0.24) * rim * 0.55;
 
-        // Subtle vignette for editorial typography legibility
-        float vig = smoothstep(0.92, 0.28, length(vUv - 0.5));
-        col *= mix(0.68, 1.0, vig);
+        if (uHasTex > 0.5) {
+          vec2 rippleUv = uv + vec2((wave1 + wave2) * waterMask + mRipple, mRipple * 0.55);
+          rippleUv = clamp(rippleUv, vec2(0.002), vec2(0.998));
 
-        gl_FragColor = vec4(col, 1.0);
+          vec3 colDay = texture2D(uTexDay, rippleUv).rgb;
+          vec3 colNight = texture2D(uTexNight, rippleUv).rgb;
+
+          colDay *= vec3(1.02, 0.99, 0.96);
+          colDay += vec3(0.95, 0.89, 0.80) * shimmer * waterMask * 0.14;
+          colNight += vec3(1.0, 0.72, 0.34) * shimmer * waterMask * 0.18;
+
+          vec3 col = mix(colNight, colDay, edge);
+          col += vec3(0.95, 0.62, 0.24) * rim * 0.58;
+
+          float vig = smoothstep(0.94, 0.28, length(vUv - 0.5));
+          col *= mix(0.70, 1.0, vig);
+          gl_FragColor = vec4(col, 1.0);
+        } else {
+          // Procedural translucent caustic water refraction + mouse ripple overlay (file:// mode)
+          float caustic = smoothstep(0.28, 0.88, fbm(vec2(uv.x * 9.0 + uTime * 0.18, uv.y * 18.0 - uTime * 0.32)));
+          float rippleRing = abs(sin(mDist * 30.0 - uTime * 4.6)) * exp(-mDist * 4.2) * (0.28 + uMouseVel * 0.65);
+          vec3 waterCol = mix(vec3(0.92, 0.87, 0.78), vec3(0.98, 0.72, 0.34), uDissolve);
+          vec3 overlayCol = waterCol * (shimmer * 0.55 + caustic * 0.28) * waterMask;
+          overlayCol += waterCol * rippleRing * 0.35;
+          overlayCol += vec3(0.95, 0.62, 0.24) * rim * 0.65;
+          float overlayAlpha = clamp(waterMask * (shimmer * 0.26 + caustic * 0.16) + rippleRing * 0.22 + rim * 0.45, 0.0, 0.72);
+          gl_FragColor = vec4(overlayCol, overlayAlpha);
+        }
       }
     `,
   });
-  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat));
+  const bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+  bgMesh.renderOrder = 0;
+  scene.add(bgMesh);
 
   // 2) 380 Drifting, Cursor-Scattering Curl-Noise Particles (Day Ivory Mist -> Night Rising Amber Embers)
   const COUNT = 380;
@@ -1016,11 +1046,11 @@ async function initWebGL() {
   for (let i = 0; i < COUNT; i++) {
     pos[i * 3] = (rnd() * 2 - 1);
     pos[i * 3 + 1] = (rnd() * 2 - 1);
-    pos[i * 3 + 2] = 0.2;
+    pos[i * 3 + 2] = 0.0;
     vel[i * 2] = 0;
     vel[i * 2 + 1] = 0;
     seed[i] = rnd();
-    size[i] = 2.4 + rnd() * 5.2;
+    size[i] = 3.0 + rnd() * 5.6;
   }
 
   const pGeo = new THREE.BufferGeometry();
@@ -1037,6 +1067,7 @@ async function initWebGL() {
   const pMat = new THREE.ShaderMaterial({
     uniforms: pUniforms,
     transparent: true,
+    depthTest: false,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     vertexShader: `
@@ -1061,15 +1092,16 @@ async function initWebGL() {
         vec2 c = gl_PointCoord - 0.5;
         float d = length(c);
         float soft = smoothstep(0.5, 0.06, d);
-        vec3 dayCol = mix(vec3(0.96, 0.91, 0.85), vec3(0.88, 0.78, 0.70), vSeed);
+        vec3 dayCol = mix(vec3(0.98, 0.94, 0.88), vec3(0.92, 0.82, 0.72), vSeed);
         vec3 emberCol = mix(vec3(0.98, 0.62, 0.22), vec3(1.0, 0.86, 0.52), vSeed);
         vec3 col = mix(dayCol, emberCol, uDissolve);
-        float alpha = soft * vTwinkle * mix(0.46, 0.78, uDissolve);
+        float alpha = soft * vTwinkle * mix(0.58, 0.88, uDissolve);
         gl_FragColor = vec4(col, alpha);
       }
     `,
   });
   const particles = new THREE.Points(pGeo, pMat);
+  particles.renderOrder = 2;
   scene.add(particles);
 
   // Mouse tracking for both water waves and particle scattering
@@ -1091,13 +1123,14 @@ async function initWebGL() {
     pUniforms.uDpr.value = Math.min(window.devicePixelRatio || 1, 2);
   });
 
-  const timer = new THREE.Timer();
-  timer.connect(document);
+  let startMs = performance.now();
+  let prevMs = startMs;
 
-  renderer.setAnimationLoop(() => {
-    timer.update();
-    const dt = Math.min(0.05, timer.getDelta());
-    const t = timer.getElapsed();
+  function animate(nowMs) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, Math.max(0.001, (nowMs - prevMs) * 0.001));
+    prevMs = nowMs;
+    const t = (nowMs - startMs) * 0.001;
 
     // Smooth dissolve & mouse velocity
     dissolveSmooth = THREE.MathUtils.damp(dissolveSmooth, dissolveTarget, 5.2, dt);
@@ -1153,7 +1186,8 @@ async function initWebGL() {
     pGeo.attributes.position.needsUpdate = true;
 
     renderer.render(scene, camera);
-  });
+  }
+  requestAnimationFrame(animate);
 }
 </script>
 </body>

@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="tr" data-school="fildisi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signature 3D Sahne Stüdyosu — Paket 04 | Atilla Yalçın</title>
+  <meta name="description" content="Paket 04 Signature 3D &amp; Editoryal Vitrin canlı sahne seçici: 6 üst segment sektör için 5 hafif GLSL/WebGL sahnesi, Fildişi ve Obsidyen tasarım ekolleri, 10 sn ambient döngü ve mobil performans simülasyonu.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Signature 3D Sahne Stüdyosu — Paket 04 | Atilla Yalçın">
+  <meta property="og:description" content="5 prosedürel WebGL/GLSL sahnesi, çift tasarım ekolü (Fildişi &amp; Obsidyen), 0 ₺ Cloudflare Pages altyapısı ve akıllı WhatsApp rezervasyon motorunu canlı test edin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Paket 04 — Signature 3D & Editoryal Vitrin",
+    "description": "6 üst segment sektör için 5 prosedürel WebGL/GLSL sahne varyantı, Fildişi ve Obsidyen tasarım ekolleri, 10 sn ambient vitrin döngüsü, 0 ₺ Cloudflare Pages hosting ve AI-Ready (llms.txt + Schema.org) mimari.",
+    "provider": {
+      "@type": "Person",
+      "name": "Atilla Yalçın",
+      "url": "https://www.atillayalcin.ai/",
+      "telephone": "+905336541069",
+      "email": "contact@atillayalcin.ai"
+    },
+    "areaServed": "Beyoğlu / İstanbul, Türkiye",
+    "offers": {
+      "@type": "Offer",
+      "name": "Paket 04 — Signature 3D & Editoryal Vitrin",
+      "price": "49500",
+      "priceCurrency": "TRY"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Atelier Style Base Tokens (Ekol 01: Fildişi & Sıcak Editoryal) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Semantic & Focus */
+      --positive: #196b4d;
+      --positive-bg: #e3f1eb;
+      --warning: #8c590c;
+      --warning-bg: #f6ecdb;
+      --focus: #111111;
+
+      /* Stage & Shader Palette Tokens (Ekol 01) */
+      --stage-bg: #181c20;
+      --stage-fg: #fafaf8;
+      --stage-muted: #c8c1b6;
+      --stage-accent: #c9a97c;
+      --stage-accent-alt: #6e8da6;
+      --stage-border: #3a3630;
+      --stage-scrim: rgba(17, 17, 17, 0.72);
+      --stage-scrim-light: rgba(250, 250, 248, 0.14);
+
+      /* Ekol 02: Obsidyen Tokens */
+      --obs-background: #0b0f14;
+      --obs-surface-low: #111821;
+      --obs-surface: #161f2b;
+      --obs-surface-high: #1d2837;
+      --obs-on-surface: #f1f5f9;
+      --obs-on-surface-variant: #a6b4c6;
+      --obs-outline: #384659;
+      --obs-outline-variant: #1f2a38;
+      --obs-primary: #00d2ff;
+      --obs-on-primary: #06121a;
+      --obs-primary-container: #132c3d;
+      --obs-on-primary-container: #e0f7ff;
+      --obs-secondary: #38bdf8;
+      --obs-tertiary: #f59e0b;
+      --obs-error: #f87171;
+      --obs-on-error: #0b0f14;
+      --obs-positive: #10b981;
+      --obs-positive-bg: #0c2c24;
+      --obs-warning: #fbbf24;
+      --obs-warning-bg: #2c220b;
+      --obs-focus: #00d2ff;
+      --obs-stage-bg: #06090d;
+      --obs-stage-fg: #f1f5f9;
+      --obs-stage-muted: #94a3b8;
+      --obs-stage-accent: #00d2ff;
+      --obs-stage-accent-alt: #10b981;
+      --obs-stage-border: #253344;
+      --obs-stage-scrim: rgba(6, 9, 13, 0.8);
+      --obs-stage-scrim-light: rgba(0, 210, 255, 0.12);
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', Georgia, serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.2em;
+
+      /* Tool Type Scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.55rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-school="obsidyen"] {
+      color-scheme: dark;
+      --background: var(--obs-background);
+      --surface-container-low: var(--obs-surface-low);
+      --surface-container: var(--obs-surface);
+      --surface-container-high: var(--obs-surface-high);
+      --on-surface: var(--obs-on-surface);
+      --on-surface-variant: var(--obs-on-surface-variant);
+      --outline: var(--obs-outline);
+      --outline-variant: var(--obs-outline-variant);
+      --primary: var(--obs-primary);
+      --on-primary: var(--obs-on-primary);
+      --primary-container: var(--obs-primary-container);
+      --on-primary-container: var(--obs-on-primary-container);
+      --secondary: var(--obs-secondary);
+      --tertiary: var(--obs-tertiary);
+      --error: var(--obs-error);
+      --on-error: var(--obs-on-error);
+      --positive: var(--obs-positive);
+      --positive-bg: var(--obs-positive-bg);
+      --warning: var(--obs-warning);
+      --warning-bg: var(--obs-warning-bg);
+      --focus: var(--obs-focus);
+      --stage-bg: var(--obs-stage-bg);
+      --stage-fg: var(--obs-stage-fg);
+      --stage-muted: var(--obs-stage-muted);
+      --stage-accent: var(--obs-stage-accent);
+      --stage-accent-alt: var(--obs-stage-accent-alt);
+      --stage-border: var(--obs-stage-border);
+      --stage-scrim: var(--obs-stage-scrim);
+      --stage-scrim-light: var(--obs-stage-scrim-light);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    a { color: inherit; text-decoration: none; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Site Breadcrumb Bar */
+    .site-topnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-stone);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .site-topnav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .site-topnav a:hover {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Typography */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      font-optical-sizing: auto;
+    }
+    .display em { font-style: italic; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .section-title em { font-style: italic; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* School Switcher */
+    .school-switch {
+      display: inline-flex;
+      border: var(--rule-ink);
+      background-color: transparent;
+    }
+
+    .school-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .school-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .school-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .swatch-dot--fildisi { background-color: var(--surface-container); }
+    .swatch-dot--obsidyen { background-color: var(--obs-background); }
+
+    /* Hero Intro */
+    .intro-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .intro-lede {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-weight: 300;
+    }
+
+    .intro-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .ruled-stat {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+
+    .ruled-stat .stat-val {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .ruled-stat .stat-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Main Studio Workbench */
+    .studio-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .viewport-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Live 3D Stage */
+    .stage-frame {
+      position: relative;
+      background-color: var(--stage-bg);
+      color: var(--stage-fg);
+      border: 1px solid var(--stage-border);
+      min-height: 460px;
+      height: 500px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .static-fallback-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-long) var(--ease-out);
+      background:
+        radial-gradient(circle at 72% 28%, var(--stage-scrim-light) 0%, transparent 55%),
+        linear-gradient(155deg, var(--stage-bg) 0%, var(--surface-container-high) 140%);
+    }
+
+    .stage-frame.is-low-power .static-fallback-layer {
+      opacity: 1;
+    }
+
+    .stage-frame.is-low-power .stage-canvas {
+      opacity: 0.12;
+      cursor: default;
+    }
+
+    .stage-hud-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      background-color: var(--stage-scrim);
+      color: var(--stage-fg);
+      border: 1px solid var(--stage-border);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      pointer-events: auto;
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--positive);
+      display: inline-block;
+    }
+
+    .hud-dot.is-paused {
+      background-color: var(--warning);
+    }
+
+    .stage-center-caption {
+      position: relative;
+      z-index: 2;
+      padding: 0 var(--space-lg);
+      pointer-events: none;
+      max-width: 52ch;
+    }
+
+    .stage-scene-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--stage-accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .stage-scene-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.08;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--stage-fg);
+    }
+
+    .stage-scene-desc {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--body-size);
+      color: var(--stage-muted);
+      max-width: 44ch;
+    }
+
+    /* 10s Ambient Loop Bar inside stage bottom */
+    .ambient-bar {
+      position: relative;
+      z-index: 2;
+      background-color: var(--stage-scrim);
+      border-top: 1px solid var(--stage-border);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .ambient-toggle-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--stage-border);
+      background-color: transparent;
+      color: var(--stage-fg);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .ambient-toggle-btn:hover {
+      background-color: var(--stage-scrim-light);
+    }
+
+    .ambient-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .ambient-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--stage-muted);
+    }
+
+    .ambient-progress-rail {
+      width: 100%;
+      height: 6px;
+      background-color: var(--stage-border);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .ambient-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--stage-accent);
+      transition: width 80ms linear;
+    }
+
+    .stage-caption-note {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* 5 Scene Selector Grid (Signature 3D Catalog Strip) */
+    .scene-catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scene-card {
+      text-align: left;
+      padding: var(--space-md);
+      border: var(--rule-stone);
+      border-top: var(--rule-ink);
+      background-color: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .scene-card:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .scene-card[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      box-shadow: inset 0 3px 0 var(--primary);
+    }
+
+    .scene-card-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .scene-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .scene-card-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Right Control Panel */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+    }
+
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .sector-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: var(--rule-stone);
+      background-color: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .sector-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .sector-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .sector-btn[aria-pressed="true"] .sector-schema {
+      color: var(--on-primary);
+      opacity: 0.82;
+    }
+
+    .sector-name {
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .sector-schema {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Atmosphere Slider + Numeric Sync */
+    .atmo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .atmo-readout {
+      font-family: var(--font-mono);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 76px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .num-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: transparent;
+      border: none;
+      border-bottom: var(--rule-ink);
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: var(--rule-stone);
+      background-color: transparent;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .preset-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      font-weight: 500;
+    }
+
+    /* Performance Simulator */
+    .perf-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .perf-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: var(--rule-stone);
+      background-color: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .perf-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .perf-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+
+    .perf-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .perf-tile {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-xs);
+    }
+
+    .perf-tile .perf-val {
+      font-family: var(--font-mono);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .autopause-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Hover Matrix Section (DESIGN.md Layer Inspector) */
+    .matrix-section {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .matrix-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .matrix-row {
+      width: 100%;
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      border-top: var(--rule-stone);
+      padding: var(--space-md) var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 56px;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .matrix-row:last-child {
+      border-bottom: var(--rule-stone);
+    }
+
+    .matrix-row:hover,
+    .matrix-row:focus-visible {
+      background-color: var(--surface-container-low);
+    }
+
+    .matrix-row[aria-selected="true"] {
+      background-color: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .matrix-idx {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .matrix-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .matrix-arrow {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+    }
+
+    .matrix-inspector {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .inspector-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+    }
+
+    @container (max-width: 420px) {
+      .inspector-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-plate {
+      background-color: var(--stage-bg);
+      color: var(--stage-fg);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 0;
+      border-left: 2px solid var(--stage-accent);
+    }
+
+    /* Smart WhatsApp Reservation Engine */
+    .whatsapp-section {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .wa-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .wa-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-input,
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: var(--rule-stone);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .field-select option {
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+    }
+
+    .summary-item-label {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .summary-item-val {
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .wa-output-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .wa-message-box {
+      background-color: var(--background);
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .wa-route-plate {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--rule-ink);
+      background-color: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .inline-status {
+      min-height: 1.5rem;
+      font-size: var(--label-size);
+      font-family: var(--font-mono);
+      color: var(--positive);
+    }
+
+    /* Saved Shortlist */
+    .shortlist-section {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .shortlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .shortlist-card {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .shortlist-empty {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .site-footer a:hover {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 980px) {
+      .intro-band,
+      .studio-workbench,
+      .matrix-grid,
+      .wa-workbench {
+        grid-template-columns: 1fr;
+      }
+      .stage-frame {
+        height: 440px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .masthead-controls {
+        justify-content: flex-start;
+      }
+      .intro-kpi-row,
+      .sector-grid,
+      .perf-switch,
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .stage-frame {
+        min-height: 360px;
+        height: 380px;
+      }
+      .ambient-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Site Breadcrumb Navigation -->
+    <nav class="site-topnav" aria-label="Site Gezinme">
+      <div class="site-topnav-links">
+        <a href="web-tasarim.html#paketler">← Web Tasarım Paketleri</a>
+        <a href="index.html">atillayalcin.ai Ana Sayfa</a>
+      </div>
+      <div class="site-topnav-links">
+        <a href="https://wa.me/905336541069" target="_blank" rel="noopener noreferrer">WhatsApp: +90 533 654 10 69 ↗</a>
+      </div>
+    </nav>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="brand-block">
+        <span class="brand-wordmark">ATILLA YALÇIN · SIGNATURE 3D SAHNE STÜDYOSU</span>
+        <span class="label">Paket 04 · 49.500 ₺+ · Prosedürel WebGL/GLSL Sahne Seçici · 0 ₺ Cloudflare Edge</span>
+      </div>
+      <div class="masthead-controls">
+        <div class="school-switch" role="group" aria-label="Tasarım Ekolü Seçimi">
+          <button type="button" id="btn-school-fildisi" class="school-btn" aria-pressed="true" onclick="setSchool('fildisi')">
+            <span class="swatch-dot swatch-dot--fildisi" aria-hidden="true"></span>
+            Ekol 01 · Fildişi
+          </button>
+          <button type="button" id="btn-school-obsidyen" class="school-btn" aria-pressed="false" onclick="setSchool('obsidyen')">
+            <span class="swatch-dot swatch-dot--obsidyen" aria-hidden="true"></span>
+            Ekol 02 · Obsidyen
+          </button>
+        </div>
+        <button type="button" id="btn-reset-studio" class="btn-secondary" onclick="handleResetStudio(this)">
+          Varsayılana Dön
+        </button>
+      </div>
+    </header>
+
+    <!-- Editorial Title & Key Metrics -->
+    <section class="intro-band" aria-labelledby="studio-heading">
+      <div>
+        <h1 id="studio-heading" class="display">Markanız için <em>prosedürel</em> 3D vitrin kurgusu.</h1>
+        <p class="intro-lede">
+          Bu interaktif çalışma masası; 6 üst segment sektör için 5 hafif GLSL sahnesini, iki tasarım ekolünü, 10 saniyelik ambient kamera döngüsünü ve mobil performans korumasını canlı olarak test etmenizi sağlar.
+        </p>
+      </div>
+      <div class="intro-kpi-row">
+        <div class="ruled-stat">
+          <div class="label">Teslim Süresi</div>
+          <div class="stat-val">5–7 Gün</div>
+          <div class="stat-note">Özel DESIGN.md + 3D</div>
+        </div>
+        <div class="ruled-stat">
+          <div class="label">Yıllık Sunucu</div>
+          <div class="stat-val">0 ₺ / Yıl</div>
+          <div class="stat-note">Cloudflare Pages Edge</div>
+        </div>
+        <div class="ruled-stat">
+          <div class="label">Sahne Bütçesi</div>
+          <div class="stat-val">42 KB</div>
+          <div class="stat-note">Sıfır Harici .glb Dosyası</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <main class="studio-workbench" aria-label="3D Sahne Seçici ve Parametre Stüdyosu">
+      <!-- Left: Live WebGL / GLSL Viewport + 5 Scene Variants -->
+      <div class="viewport-column">
+        <div id="stage-frame" class="stage-frame">
+          <canvas id="webgl-canvas" class="stage-canvas" aria-label="Etkileşimli 3D WebGL Sahne Önizlemesi"></canvas>
+          <div class="static-fallback-layer" aria-hidden="true"></div>
+
+          <div class="stage-hud-top">
+            <div class="hud-pill">
+              <span id="hud-status-dot" class="hud-dot" aria-hidden="true"></span>
+              <span id="hud-scene-code">01 / BOĞAZ KIRILMASI · 41.02°N 28.97°E</span>
+            </div>
+            <div class="hud-pill">
+              <span id="hud-fps-readout">60 FPS · GPU AKTİF · 380 PARÇACIK</span>
+            </div>
+          </div>
+
+          <div class="stage-center-caption">
+            <div id="stage-kicker" class="stage-scene-kicker">GLSL SU KIRILMASI · FBM CURL-NOISE</div>
+            <h2 id="stage-title" class="stage-scene-title">Boğaz Kırılması</h2>
+            <p id="stage-desc" class="stage-scene-desc">Fareyi suyun üzerinde gezdirerek kırılma halkalarını ve 380 curl-noise deniz sisi parçacığını yönlendirin.</p>
+          </div>
+
+          <!-- 10-second Ambient Loop Controller -->
+          <div class="ambient-bar">
+            <button type="button" id="btn-ambient-play" class="ambient-toggle-btn" onclick="toggleAmbientPlay()" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <span id="ambient-btn-label">10s Akış</span>
+            </button>
+            <div class="ambient-track-wrap">
+              <div class="ambient-meta">
+                <span id="ambient-chapter">01 · Gündüz Akışı &amp; Kırılma Açısı</span>
+                <span id="ambient-clock">00:00 / 00:10</span>
+              </div>
+              <div id="ambient-rail" class="ambient-progress-rail" role="slider" tabindex="0" aria-label="10 Saniye Ambient Döngü Zaman Çizgisi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" onclick="scrubAmbient(event)" onkeydown="handleAmbientKey(event)">
+                <div id="ambient-fill" class="ambient-progress-fill"></div>
+              </div>
+            </div>
+            <span id="ambient-engine-tag" class="mono label">WebGL2</span>
+          </div>
+        </div>
+
+        <div class="stage-caption-note">
+          <span>Etkileşim: Fare veya dokunma ile su kırılması ve paralaks kamera kontrolü</span>
+          <span id="stage-autopause-badge" class="mono">IntersectionObserver: Sahne Görünür (Render Aktif)</span>
+        </div>
+
+        <!-- 5 Procedural Scene Variants -->
+        <div>
+          <div class="scene-catalog-header">
+            <h2 class="subhead">01 / Beş Prosedürel WebGL / GLSL Sahne Varyantı</h2>
+            <span class="label">Signature 3D Katalog Seçkisi</span>
+          </div>
+          <div id="scene-grid" class="scene-grid" role="group" aria-label="3D Sahne Varyantları">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Studio Parameter Controls -->
+      <aside class="controls-column" aria-label="Sahne ve Performans Kontrolleri">
+        <!-- Sector Selector -->
+        <div class="control-block">
+          <span class="label">02 / Üst Segment Sektör &amp; Schema Profili</span>
+          <div id="sector-grid" class="sector-grid" role="group" aria-label="Sektör Seçimi">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Atmosphere / Day-to-Night Light Control -->
+        <div class="control-block">
+          <div class="atmo-header">
+            <label for="slider-atmosphere" class="label">03 / Atmosfer &amp; Işık Geçişi</label>
+            <span id="atmo-time-badge" class="atmo-readout">17:42 · İSTANBUL</span>
+          </div>
+          <div class="slider-row">
+            <input type="range" id="slider-atmosphere" class="range-input" min="0" max="100" value="35" oninput="syncAtmoFromSlider(this.value)">
+            <input type="number" id="input-atmosphere" class="num-input" min="0" max="100" value="35" aria-label="Atmosfer Gece Yüzdesi" oninput="syncAtmoFromNumber(this.value)">
+          </div>
+          <div class="preset-row" role="group" aria-label="Atmosfer Hızlı Önayarları">
+            <button type="button" class="preset-btn" data-atmo="10" onclick="applyAtmoPreset(10)">Sabah %10</button>
+            <button type="button" class="preset-btn" data-atmo="35" onclick="applyAtmoPreset(35)">17:42 Geçiş %35</button>
+            <button type="button" class="preset-btn" data-atmo="70" onclick="applyAtmoPreset(70)">Alacakaranlık %70</button>
+            <button type="button" class="preset-btn" data-atmo="100" onclick="applyAtmoPreset(100)">Boğaz Gecesi %100</button>
+          </div>
+        </div>
+
+        <!-- Performance Simulator -->
+        <div class="control-block">
+          <span class="label">04 / Masaüstü WebGL vs Mobil Performans Simülasyonu</span>
+          <div class="perf-switch" role="group" aria-label="Performans Profili">
+            <button type="button" id="btn-perf-desktop" class="perf-btn" aria-pressed="true" onclick="setPerfMode('desktop')">
+              <span class="sector-name">Masaüstü WebGL</span>
+              <span class="sector-schema">60 FPS · Prosedürel GLSL</span>
+            </button>
+            <button type="button" id="btn-perf-mobile" class="perf-btn" aria-pressed="false" onclick="setPerfMode('mobile')">
+              <span class="sector-name">Düşük Güçlü Mobil</span>
+              <span class="sector-schema">Statik Gradyan · 98+ Skor</span>
+            </button>
+          </div>
+
+          <div class="perf-metrics-grid">
+            <div class="perf-tile">
+              <div class="label">Anlık Kare Hızı</div>
+              <div id="metric-fps" class="perf-val">60 FPS</div>
+            </div>
+            <div class="perf-tile">
+              <div class="label">GPU Draw Call</div>
+              <div id="metric-draws" class="perf-val">2 Çağrı</div>
+            </div>
+            <div class="perf-tile">
+              <div class="label">Lighthouse Skoru</div>
+              <div id="metric-lighthouse" class="perf-val">96 / 100</div>
+            </div>
+            <div class="perf-tile">
+              <div class="label">İlk Boyama (FCP)</div>
+              <div id="metric-fcp" class="perf-val">0.6 sn</div>
+            </div>
+          </div>
+
+          <div class="autopause-note">
+            <span>Sayfa aşağı kaydırıldığında render döngüsü otomatik durur.</span>
+            <button type="button" id="btn-sim-scroll-pause" class="preset-btn" aria-pressed="false" onclick="toggleSimulatedScrollPause()">
+              Kaydırma Duraklat
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Interactive Hover Matrix & DESIGN.md Inspector -->
+    <section class="matrix-section" aria-labelledby="matrix-heading">
+      <div class="scene-catalog-header">
+        <div>
+          <span class="label">Paket 04 Mimari Katmanları</span>
+          <h2 id="matrix-heading" class="section-title">10 sn ambient vitrin &amp; <em>interaktif</em> hover matrisi.</h2>
+        </div>
+        <span class="label">Üzerine gelin, odaklanın veya dokunun</span>
+      </div>
+
+      <div class="matrix-grid">
+        <div id="matrix-list" class="matrix-list" role="tablist" aria-label="Mimari Katman Matrisi">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="matrix-inspector" class="matrix-inspector" role="tabpanel">
+          <div class="label" id="inspector-kicker">KATMAN 01 · GPU-KORUMALI PROSEDÜREL HERO</div>
+          <h3 id="inspector-title" class="section-title">Tek Hafif Shader, Sıfır Model Şişkinliği</h3>
+          <p id="inspector-desc" style="margin:0; color: var(--on-surface-variant);">
+            Ağır 3B dosya indirmeleri yerine matematiksel GLSL shader katmanı ve IntersectionObserver koruması ile sayfa hızını bozmadan derinlik üretir.
+          </p>
+          <div class="inspector-specs">
+            <div>
+              <div class="label">Performans Bütçesi</div>
+              <div id="inspector-budget" class="mono">42 KB · 2 Draw Call</div>
+            </div>
+            <div>
+              <div class="label">Aktif Sektör Uyumu</div>
+              <div id="inspector-schema" class="mono">Hotel + LocalBusiness</div>
+            </div>
+          </div>
+          <pre id="inspector-code" class="code-plate">uniform float uNightMix;
+uniform vec2 uMouse;
+// Aktif sahne parametreleri canlı güncellenir</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart WhatsApp Engine (Paket 04 Reservation Packager) -->
+    <section class="whatsapp-section" aria-labelledby="wa-heading">
+      <div class="scene-catalog-header">
+        <div>
+          <span class="label">Akıllı WhatsApp Rezervasyon Motoru</span>
+          <h2 id="wa-heading" class="section-title">Seçilen sahne ve ekolü <em>rezervasyon</em> talebine dönüştürün.</h2>
+        </div>
+        <span class="mono label">Hedef Hat: wa.me/905336541069</span>
+      </div>
+
+      <div class="wa-workbench">
+        <div class="wa-form">
+          <div class="field-group">
+            <label for="input-brand-name" class="label">İşletme / Marka Adınız</label>
+            <input type="text" id="input-brand-name" class="field-input" value="Villa Bosphorus Butik Otel" oninput="updateWhatsAppOutput()">
+          </div>
+
+          <div class="field-group">
+            <label for="select-lang" class="label">Hedef Müşteri Dili (Çoklu Dil Dahil)</label>
+            <select id="select-lang" class="field-select" onchange="updateWhatsAppOutput()">
+              <option value="TR / EN / RU / AR + Özel">Çoklu Dil (TR / EN / RU / AR + Özel)</option>
+              <option value="Türkçe &amp; İngilizce (TR / EN)">Çift Dil (TR / EN)</option>
+              <option value="Türkçe, İngilizce &amp; Arapça">TR / EN / AR (Sağlık &amp; Lüks Turizm)</option>
+              <option value="Türkçe, İngilizce &amp; Rusça">TR / EN / RU (Otel &amp; Yat)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="input-custom-note" class="label">Öncelikli Proje Hedefi (İsteğe Bağlı)</label>
+            <input type="text" id="input-custom-note" class="field-input" value="Doğrudan rezervasyon artışı ve ChatGPT/Gemini öneri görünürlüğü" oninput="updateWhatsAppOutput()">
+          </div>
+
+          <div class="summary-strip" aria-label="Aktif Stüdyo Özeti">
+            <div>
+              <div class="summary-item-label">Seçili Sahne</div>
+              <div id="sum-scene" class="summary-item-val">01 · Boğaz Kırılması</div>
+            </div>
+            <div>
+              <div class="summary-item-label">Tasarım Ekolü</div>
+              <div id="sum-school" class="summary-item-val">Ekol 01 · Fildişi</div>
+            </div>
+            <div>
+              <div class="summary-item-label">Hedef Sektör</div>
+              <div id="sum-sector" class="summary-item-val">Butik Otel &amp; Konaklama</div>
+            </div>
+            <div>
+              <div class="summary-item-label">Atmosfer &amp; Mod</div>
+              <div id="sum-atmo" class="summary-item-val">%35 · Masaüstü WebGL</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-secondary" onclick="saveCurrentToShortlist()">
+              Kısa Listeye Ekle
+            </button>
+          </div>
+        </div>
+
+        <div class="wa-output-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="label">WhatsApp Hattına Düşecek Canlı Signature Talebi</span>
+            <span class="mono label">49.500 ₺+ · VIP Destek</span>
+          </div>
+
+          <pre id="wa-message-preview" class="wa-message-box"></pre>
+
+          <div class="wa-route-plate">
+            <span>Hedef WhatsApp: wa.me/905336541069 (+90 533 654 10 69)</span>
+            <span id="wa-char-count">0 karakter</span>
+          </div>
+
+          <div class="action-row">
+            <a id="btn-open-wa" href="https://wa.me/905336541069" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              WhatsApp’tan Gönder ↗
+            </a>
+            <button type="button" id="btn-copy-wa" class="btn-secondary" onclick="copyWhatsAppMessage()">
+              Mesajı Kopyala
+            </button>
+            <button type="button" id="btn-copy-link" class="btn-secondary" onclick="copyWhatsAppDeepLink()">
+              wa.me Bağlantısını Kopyala
+            </button>
+            <button type="button" class="btn-secondary" onclick="downloadBriefSpec()">
+              Özeti İndir (.txt)
+            </button>
+          </div>
+
+          <div id="wa-feedback" class="inline-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Saved Shortlist for Decision Makers -->
+      <div class="shortlist-section">
+        <div class="scene-catalog-header">
+          <h3 class="subhead">Karar Verici Kısa Listesi (Kaydedilen Kombinasyonlar)</h3>
+          <span id="shortlist-count" class="label">0 Kayıt</span>
+        </div>
+        <div id="shortlist-container" class="shortlist-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Atilla Yalçın — Kurumsal BT Altyapı, AI_OS v400 &amp; Signature 3D Dijital Mimari · Beyoğlu / İstanbul</span>
+      <span>
+        <a href="web-tasarim.html#top">Web Tasarım Paketleri</a> ·
+        <a href="index.html">atillayalcin.ai</a> ·
+        <a href="https://wa.me/905336541069" target="_blank" rel="noopener noreferrer">wa.me/905336541069</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODELS (Using template literals for safe Turkish apostrophes)
+    // =========================================================================
+    const STORAGE_KEY = `atillayalcin_signature3d_studio_v1`;
+    const WA_BASE_URL = `https://wa.me/905336541069`;
+
+    const SCENES = [
+      {
+        id: `bogaz-kirilmasi`,
+        num: `01`,
+        name: `Boğaz Kırılması`,
+        kicker: `GLSL SU KIRILMASI · 380 CURL-NOISE PARÇACIK`,
+        shortMeta: `Su kırılması & deniz sisi`,
+        desc: `Fareyi suyun üzerinde gezdirerek kırılma halkalarını ve 380 curl-noise deniz sisi parçacığını yönlendirin.`,
+        coords: `41.02°N 28.97°E · EMİNÖNÜ — GALATA`,
+        budget: `42 KB · 2 Draw Call`,
+        idealFor: `Butik Otel, Lüks Yat, Mimari Vitrin`
+      },
+      {
+        id: `gece-rotasi`,
+        num: `02`,
+        name: `Gece Rotası`,
+        kicker: `PROSEDÜREL IŞIK ŞERİDİ · ROTASYONEL DERİNLİK`,
+        shortMeta: `Akışkan rota & altın izler`,
+        desc: `Havalimanı VIP transfer ve denizcilik rotaları için derinlik boyunca akan prosedürel ışık şeritleri ve durak düğümleri.`,
+        coords: `IST → BOĞAZİÇİ → BODRUM`,
+        budget: `38 KB · 2 Draw Call`,
+        idealFor: `Turizm / VIP Transfer, Lüks Yat`
+      },
+      {
+        id: `gunduzden-geceye`,
+        num: `03`,
+        name: `Gündüzden Geceye`,
+        kicker: `FBM GÜRÜLTÜ-EŞİKLİ GLSL DISSOLVE · 17:42`,
+        shortMeta: `FBM dissolve & kor kıvılcımı`,
+        desc: `Atmosfer sürgüsüyle gündüz karesini altın Boğaz gecesine eriten FBM shader ve yükselen kor kıvılcımları.`,
+        coords: `17:42 ALTIN SAAT · İSTANBUL`,
+        budget: `44 KB · 2 Draw Call`,
+        idealFor: `Butik Otel, Lüks Gayrimenkul, Restoran`
+      },
+      {
+        id: `saf-kristal`,
+        num: `04`,
+        name: `Saf Kristal / İpek`,
+        kicker: `FRESNEL CAM YANSIMASI · DİNGİN İPEK DALGASI`,
+        shortMeta: `Klinik saflık & cam kırılması`,
+        desc: `Diş ve estetik klinikleri ile mimarlık ofisleri için yüksek anahtarlı Fresnel ışık kırılması ve pürüzsüz ipek akışı.`,
+        coords: `NİŞANTAŞI · BEŞİKTAŞ · LEVENT`,
+        budget: `36 KB · 1 Draw Call`,
+        idealFor: `Diş & Estetik Kliniği, Mimarlık`
+      },
+      {
+        id: `siber-telemetri`,
+        num: `05`,
+        name: `Siber Telemetri`,
+        kicker: `ATILLAYALCIN_AI_OS v400 · 10 AJANLIK KAFES`,
+        shortMeta: `Kurumsal ağ & sıfır-sızma`,
+        desc: `Hukuk, B2B danışmanlık ve kurumsal teknoloji markaları için egemen veri halkaları ve 10 düğümlü telemetri matrisi.`,
+        coords: `SOVEREIGN EDGE · 0 ₺ HOSTİNG`,
+        budget: `40 KB · 2 Draw Call`,
+        idealFor: `Hukuk & B2B Danışmanlık, Kurumsal BT`
+      }
+    ];
+
+    const SECTORS = [
+      {
+        id: `butik-otel`,
+        name: `Butik Otel & Konaklama`,
+        schema: `Hotel + LodgingBusiness`,
+        recommendedScene: `bogaz-kirilmasi`,
+        recommendedSchool: `fildisi`,
+        chapters: [`01 · Boğaz Terası Gün Doğumu`, `02 · Süit & Editoryal Doku`, `03 · Altın Gece Rezervasyonu`]
+      },
+      {
+        id: `luks-yat`,
+        name: `Lüks Yat & Denizcilik`,
+        schema: `BoatTrip + LocalBusiness`,
+        recommendedScene: `gunduzden-geceye`,
+        recommendedSchool: `fildisi`,
+        chapters: [`01 · Güverte & Açık Deniz Işığı`, `02 · Rota & Kaptanlık Detayı`, `03 · Gece Demirleme Parıltısı`]
+      },
+      {
+        id: `vip-transfer`,
+        name: `Turizm & VIP Transfer`,
+        schema: `TaxiService + TravelAgency`,
+        recommendedScene: `gece-rotasi`,
+        recommendedSchool: `obsidyen`,
+        chapters: [`01 · IST / SAW Karşılama Hattı`, `02 · Mercedes Vito Filo Odak`, `03 · 4 Dilde WhatsApp Rota`]
+      },
+      {
+        id: `mimarlik`,
+        name: `Mimarlık & Lüks Gayrimenkul`,
+        schema: `ArchitectureFirm + RealEstate`,
+        recommendedScene: `bogaz-kirilmasi`,
+        recommendedSchool: `fildisi`,
+        chapters: [`01 · Cephe & Taş Malzeme`, `02 · Mekânsal Işık Eşiği`, `03 · Yatırımcı Sunum Vitrini`]
+      },
+      {
+        id: `klinik`,
+        name: `Diş & Estetik Kliniği`,
+        schema: `Dentist + MedicalClinic`,
+        recommendedScene: `saf-kristal`,
+        recommendedSchool: `fildisi`,
+        chapters: [`01 · Steril Kristal Karşılama`, `02 · Sağlık Turizmi Güven Hattı`, `03 · Çok Dilli Randevu Akışı`]
+      },
+      {
+        id: `hukuk-b2b`,
+        name: `Hukuk & B2B Danışmanlık`,
+        schema: `LegalService + ProfessionalService`,
+        recommendedScene: `siber-telemetri`,
+        recommendedSchool: `obsidyen`,
+        chapters: [`01 · Kurumsal Otorite Girişi`, `02 · TCO / Karar Matrisi`, `03 · Gizli Müvekkil Hattı`]
+      }
+    ];
+
+    const MATRIX_LAYERS = [
+      {
+        id: `layer-hero`,
+        num: `01`,
+        name: `GPU-Korumalı Prosedürel Hero`,
+        kicker: `KATMAN 01 · GPU-KORUMALI PROSEDÜREL HERO`,
+        title: `Tek Hafif Shader, Sıfır Model Şişkinliği`,
+        desc: `Büyük boyutlu 3B dosya (.glb/.gltf) yüklemek yerine yalnızca ~40 KB matematiksel GLSL shader çalışır. Düşük güçlü mobil cihazlarda otomatik olarak statik gradyana düşer ve 95+ Lighthouse skorunu korur.`,
+        budget: `36–44 KB · Max 1.5x DPR`,
+        snippet: `// GPU Koruması & IntersectionObserver\nconst observer = new IntersectionObserver(entries => {\n  isSceneVisible = entries[0].isIntersecting;\n});\n// Görünürlük dışındayken render döngüsü 0 CPU tüketir.`
+      },
+      {
+        id: `layer-ambient`,
+        num: `02`,
+        name: `10 Sn Ambient Vitrin & Kamera Sekansı`,
+        kicker: `KATMAN 02 · 10 SN AMBİENT VİTRİN DÖNGÜSÜ`,
+        title: `Otomatik Işık Nefesi ve 3 Perdeli Kamera Akışı`,
+        desc: `Ağır MP4 video dosyaları barındırmadan 10 saniyelik sinematik ışık ve kamera salınımı üretir. Ziyaretçi ilk 3 saniyede markanın atmosferini hisseder; fare hareketiyle sahneyi doğrudan yönlendirir.`,
+        budget: `0 KB Video Dosyası · 10.0s Döngü`,
+        snippet: `// 10 Saniyelik Ambient Sekans\nfloat cycle = mod(uTime, 10.0) / 10.0;\nfloat breath = sin(cycle * 6.28318) * 0.5 + 0.5;\n// Kamera paralaksı + atmosfer ışık geçişi`
+      },
+      {
+        id: `layer-whatsapp`,
+        num: `03`,
+        name: `Akıllı Rota & WhatsApp Dönüşüm Motoru`,
+        kicker: `KATMAN 03 · AKILLI WHATSAPP DÖNÜŞÜM MOTORU`,
+        title: `Ziyaretçiyi Yapılandırılmış Satış Talebine Çevirir`,
+        desc: `Klasik "Merhaba" butonu yerine ziyaretçinin seçtiği sahne, dil, sektör ve tarih parametrelerini tek düzenli mesaja dönüştürerek doğrudan WhatsApp hattınıza iletir; isteğe bağlı Google Sheets CRM kaydı tutar.`,
+        budget: `TR / EN / RU / AR · iyzico/PayTR Uyumlu`,
+        snippet: `// Akıllı WhatsApp Paketleme\nSektör: Turizm & VIP Transfer\nDil: Çoklu Dil (TR / EN / RU / AR)\nCRM Kaydı: Otomatik Google Sheets Satırı`
+      },
+      {
+        id: `layer-aiready`,
+        num: `04`,
+        name: `AI-Ready (llms.txt + Schema.org + 0 ₺ Edge)`,
+        kicker: `KATMAN 04 · AI-READY & ÖMÜR BOYU 0 ₺ HOSTİNG`,
+        title: `Google, ChatGPT ve Gemini Aracılarında Doğrudan Önerilme`,
+        desc: `Sektörünüze özel JSON-LD Schema.org grafiği ve llms.txt yapay zeka kimlik dosyası ile yayınlanır. Cloudflare Pages altyapısı sayesinde yıllık sunucu veya SSL kirası 0 ₺ olarak kalır.`,
+        budget: `0 ₺ / Yıl Hosting · FCP 0.6s`,
+        snippet: `// llms.txt & Schema.org Kimlik Katmanı\n"@context": "https://schema.org",\n"@type": "Hotel | BoatTrip | TaxiService",\n"hosting": "Cloudflare Pages (0 TL/Yil)"`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      school: `fildisi`,
+      sceneId: `bogaz-kirilmasi`,
+      sectorId: `butik-otel`,
+      atmosphere: 35,
+      perfMode: `desktop`,
+      ambientPlaying: true,
+      ambientTime: 0,
+      activeMatrixId: `layer-hero`,
+      brandName: `Villa Bosphorus Butik Otel`,
+      lang: `TR / EN / RU / AR + Özel`,
+      customNote: `Doğrudan rezervasyon artışı ve ChatGPT/Gemini öneri görünürlüğü`,
+      shortlist: []
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+    let simulatedScrollPause = false;
+    let isViewportVisible = true;
+    let prefersReducedMotion = false;
+
+    // WebGL / Canvas variables
+    let renderer = null;
+    let threeScene = null;
+    let threeCamera = null;
+    let shaderMaterial = null;
+    let pointsSystem = null;
+    let particlePositions = null;
+    let particleSeeds = null;
+    let useThreeJS = false;
+    let animFrameId = null;
+    let lastTimestamp = 0;
+    let fpsCounterFrames = 0;
+    let fpsCounterTime = 0;
+    let measuredFps = 60;
+    const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
+    const PARTICLE_COUNT = 380;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (localStorage)
+    // =========================================================================
+    function loadPersistedState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.shortlist)) {
+              appState.shortlist = [];
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback silently to defaults
+      }
+    }
+
+    function persistState() {
+      try {
+        const payload = {
+          school: appState.school,
+          sceneId: appState.sceneId,
+          sectorId: appState.sectorId,
+          atmosphere: appState.atmosphere,
+          perfMode: appState.perfMode,
+          ambientPlaying: appState.ambientPlaying,
+          activeMatrixId: appState.activeMatrixId,
+          brandName: appState.brandName,
+          lang: appState.lang,
+          customNote: appState.customNote,
+          shortlist: appState.shortlist
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    // =========================================================================
+    // COLOR TOKEN BRIDGE FOR WEBGL SHADERS
+    // =========================================================================
+    function hexToVec3(hexStr) {
+      const clean = (hexStr || `#111111`).trim().replace(`#`, ``);
+      if (clean.length === 3) {
+        const r = parseInt(clean[0] + clean[0], 16) / 255;
+        const g = parseInt(clean[1] + clean[1], 16) / 255;
+        const b = parseInt(clean[2] + clean[2], 16) / 255;
+        return [r, g, b];
+      }
+      if (clean.length >= 6) {
+        const r = parseInt(clean.slice(0, 2), 16) / 255;
+        const g = parseInt(clean.slice(2, 4), 16) / 255;
+        const b = parseInt(clean.slice(4, 6), 16) / 255;
+        return [r, g, b];
+      }
+      return [0.1, 0.12, 0.15];
+    }
+
+    function readStageColors() {
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue(`--stage-bg`).trim() || `#181c20`;
+      const accent = styles.getPropertyValue(`--stage-accent`).trim() || `#c9a97c`;
+      const accentAlt = styles.getPropertyValue(`--stage-accent-alt`).trim() || `#6e8da6`;
+      const fg = styles.getPropertyValue(`--stage-fg`).trim() || `#fafaf8`;
+      return {
+        bgHex: bg,
+        accentHex: accent,
+        altHex: accentAlt,
+        fgHex: fg,
+        bg: hexToVec3(bg),
+        accent: hexToVec3(accent),
+        alt: hexToVec3(accentAlt),
+        fg: hexToVec3(fg)
+      };
+    }
+
+    // =========================================================================
+    // GLSL SHADERS (5 Distinct Procedural Modes)
+    // =========================================================================
+    const VERTEX_SHADER = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position, 1.0);
+      }
+    `;
+
+    const FRAGMENT_SHADER = `
+      precision highp float;
+      varying vec2 vUv;
+
+      uniform float uTime;
+      uniform float uNightMix;
+      uniform float uAmbientPhase;
+      uniform vec2 uMouse;
+      uniform vec2 uResolution;
+      uniform int uSceneIndex;
+      uniform vec3 uBgColor;
+      uniform vec3 uAccentColor;
+      uniform vec3 uAltColor;
+      uniform vec3 uFgColor;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.05;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        float aspect = uResolution.x / max(uResolution.y, 1.0);
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+        vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
+        float distMouse = length(p - m);
+        float t = uTime * 0.45 + sin(uAmbientPhase * 6.28318) * 0.35;
+
+        vec3 col = uBgColor;
+
+        if (uSceneIndex == 0) {
+          // 01: Boğaz Kırılması (Water Refraction + Ripple)
+          float ripple = sin(distMouse * 22.0 - uTime * 3.2) * exp(-distMouse * 3.4);
+          vec2 warp = p + vec2(ripple * 0.045, ripple * 0.03);
+          float w1 = fbm(warp * 3.2 + vec2(t * 0.4, -t * 0.25));
+          float w2 = fbm(warp * 6.0 - vec2(t * 0.3, t * 0.35) + w1);
+          float caustic = smoothstep(0.45, 0.85, w2);
+          float horizon = smoothstep(-0.35, 0.45, p.y);
+          vec3 dayWater = mix(uBgColor * 1.15, uAltColor * 0.85, horizon * 0.6 + w1 * 0.35);
+          vec3 nightWater = mix(uBgColor * 0.65, uAccentColor * 0.72, caustic * 0.55);
+          col = mix(dayWater, nightWater, uNightMix);
+          col += uAccentColor * (caustic * 0.32 + max(ripple, 0.0) * 0.42);
+        } else if (uSceneIndex == 1) {
+          // 02: Gece Rotası (Sweeping Light Ribbons)
+          vec3 base = mix(uBgColor * 1.2, uBgColor * 0.55, uNightMix);
+          col = base;
+          for (int i = 0; i < 4; i++) {
+            float fi = float(i);
+            float yWave = sin(p.x * (2.0 + fi * 0.55) + t * (0.9 + fi * 0.25) + m.x * 2.2) * (0.16 + fi * 0.04);
+            float d = abs(p.y - yWave + (fi - 1.5) * 0.12);
+            float ribbon = smoothstep(0.035, 0.002, d);
+            vec3 tint = mix(uAltColor, uAccentColor, fi / 3.0);
+            col += tint * ribbon * (0.45 + 0.4 * uNightMix);
+          }
+          float cursorGlow = exp(-distMouse * 4.5);
+          col += uAccentColor * cursorGlow * 0.28;
+        } else if (uSceneIndex == 2) {
+          // 03: Gündüzden Geceye (FBM Noise-Threshold Dissolve)
+          float n = fbm(p * 3.4 + vec2(t * 0.18, t * 0.12) + m * 0.25);
+          float threshold = mix(-0.15, 1.15, uNightMix);
+          float mask = smoothstep(threshold - 0.09, threshold + 0.09, n);
+          float edge = smoothstep(0.07, 0.0, abs(n - threshold));
+          vec3 dayTone = mix(uFgColor * 0.35, uAltColor * 0.9, uv.y * 0.8 + n * 0.25);
+          vec3 nightTone = mix(uBgColor * 0.55, uBgColor * 1.15, n * 0.5);
+          col = mix(nightTone, dayTone, mask);
+          col += uAccentColor * edge * 1.15;
+          col += uAccentColor * exp(-distMouse * 4.0) * 0.22;
+        } else if (uSceneIndex == 3) {
+          // 04: Saf Kristal / İpek (Silk Domain Warping + Fresnel)
+          vec2 q = vec2(fbm(p * 2.2 + t * 0.2), fbm(p * 2.2 + vec2(5.2, 1.3) - t * 0.15));
+          vec2 r = vec2(fbm(p * 2.8 + 2.0 * q + m * 0.4), fbm(p * 2.8 + 2.0 * q - t * 0.1));
+          float f = fbm(p * 2.5 + r);
+          float fresnel = pow(1.0 - clamp(abs(p.y * 0.9 + (f - 0.5) * 0.6), 0.0, 1.0), 2.5);
+          vec3 silkLight = mix(uAltColor * 0.75, uFgColor * 0.42, f);
+          vec3 silkNight = mix(uBgColor * 0.7, uAccentColor * 0.52, f);
+          col = mix(silkLight, silkNight, uNightMix);
+          col += uFgColor * fresnel * 0.22;
+          col += uAccentColor * exp(-distMouse * 5.0) * 0.2;
+        } else {
+          // 05: Siber Telemetri (Concentric Rings & Sovereign Grid)
+          float r = length(p - m * 0.15);
+          float rings = smoothstep(0.015, 0.002, abs(fract(r * 5.5 - t * 0.3) - 0.5) - 0.46);
+          vec2 grid = abs(fract(p * 7.0 - 0.5) - 0.5) / 0.04;
+          float gridLine = 1.0 - min(min(grid.x, grid.y), 1.0);
+          float sweep = smoothstep(0.04, 0.0, abs(atan(p.y, p.x) - mod(t * 1.4, 6.28318) + 3.14159));
+          col = mix(uBgColor * 1.05, uBgColor * 0.6, uNightMix);
+          col += uAltColor * gridLine * 0.16;
+          col += uAccentColor * rings * (0.38 + 0.35 * uNightMix);
+          col += uAccentColor * sweep * 0.25;
+        }
+
+        // Subtle vignette for architectural depth
+        float vig = smoothstep(1.25, 0.25, length(p * 0.85));
+        col *= mix(0.76, 1.04, vig);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    // =========================================================================
+    // RENDER ENGINE (Three.js WebGL + Graceful Canvas 2D Fallback)
+    // =========================================================================
+    function getSceneIndex(id) {
+      const idx = SCENES.findIndex(s => s.id === id);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function initRenderEngine() {
+      const canvas = document.getElementById(`webgl-canvas`);
+      const frame = document.getElementById(`stage-frame`);
+      if (!canvas || !frame) return;
+
+      const engineTag = document.getElementById(`ambient-engine-tag`);
+
+      if (typeof THREE !== `undefined`) {
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            powerPreference: `high-performance`
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setSize(frame.clientWidth, frame.clientHeight, false);
+
+          threeScene = new THREE.Scene();
+          threeCamera = new THREE.PerspectiveCamera(45, frame.clientWidth / Math.max(frame.clientHeight, 1), 0.1, 100);
+          threeCamera.position.z = 3.2;
+
+          const colors = readStageColors();
+          shaderMaterial = new THREE.ShaderMaterial({
+            vertexShader: VERTEX_SHADER,
+            fragmentShader: FRAGMENT_SHADER,
+            depthWrite: false,
+            uniforms: {
+              uTime: { value: 0 },
+              uNightMix: { value: appState.atmosphere / 100 },
+              uAmbientPhase: { value: 0 },
+              uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+              uResolution: { value: new THREE.Vector2(frame.clientWidth, frame.clientHeight) },
+              uSceneIndex: { value: getSceneIndex(appState.sceneId) },
+              uBgColor: { value: new THREE.Vector3(colors.bg[0], colors.bg[1], colors.bg[2]) },
+              uAccentColor: { value: new THREE.Vector3(colors.accent[0], colors.accent[1], colors.accent[2]) },
+              uAltColor: { value: new THREE.Vector3(colors.alt[0], colors.alt[1], colors.alt[2]) },
+              uFgColor: { value: new THREE.Vector3(colors.fg[0], colors.fg[1], colors.fg[2]) }
+            }
+          });
+
+          const quadGeo = new THREE.PlaneGeometry(2, 2);
+          const quadMesh = new THREE.Mesh(quadGeo, shaderMaterial);
+          threeScene.add(quadMesh);
+
+          // 380 Curl-Noise Particles
+          const pGeo = new THREE.BufferGeometry();
+          particlePositions = new Float32Array(PARTICLE_COUNT * 3);
+          particleSeeds = new Float32Array(PARTICLE_COUNT * 2);
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particlePositions[i * 3] = (Math.random() - 0.5) * 4.4;
+            particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 2.6;
+            particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 1.4;
+            particleSeeds[i * 2] = Math.random() * 6.283;
+            particleSeeds[i * 2 + 1] = 0.4 + Math.random() * 0.8;
+          }
+          pGeo.setAttribute(`position`, new THREE.BufferAttribute(particlePositions, 3));
+
+          const pMat = new THREE.PointsMaterial({
+            color: new THREE.Color(colors.accentHex),
+            size: 0.032,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          });
+          pointsSystem = new THREE.Points(pGeo, pMat);
+          threeScene.add(pointsSystem);
+
+          useThreeJS = true;
+          if (engineTag) engineTag.textContent = `WebGL2 · GLSL`;
+        } catch (err) {
+          useThreeJS = false;
+        }
+      }
+
+      if (!useThreeJS) {
+        canvas.width = frame.clientWidth;
+        canvas.height = frame.clientHeight;
+        if (engineTag) engineTag.textContent = `Canvas2D Fallback`;
+      }
+
+      canvas.addEventListener(`pointermove`, function (ev) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          pointer.targetX = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+          pointer.targetY = Math.max(0, Math.min(1, 1 - (ev.clientY - rect.top) / rect.height));
+        }
+      });
+
+      window.addEventListener(`resize`, handleStageResize);
+
+      if (typeof IntersectionObserver !== `undefined`) {
+        const io = new IntersectionObserver(function (entries) {
+          if (entries && entries[0]) {
+            isViewportVisible = entries[0].isIntersecting;
+            updateAutoPauseStatus();
+          }
+        }, { threshold: 0.1 });
+        io.observe(frame);
+      }
+
+      cancelAnimationFrame(animFrameId);
+      lastTimestamp = performance.now();
+      animFrameId = requestAnimationFrame(renderLoop);
+    }
+
+    function handleStageResize() {
+      const frame = document.getElementById(`stage-frame`);
+      const canvas = document.getElementById(`webgl-canvas`);
+      if (!frame || !canvas) return;
+      const w = frame.clientWidth;
+      const h = Math.max(frame.clientHeight, 1);
+
+      if (useThreeJS && renderer && threeCamera && shaderMaterial) {
+        renderer.setSize(w, h, false);
+        threeCamera.aspect = w / h;
+        threeCamera.updateProjectionMatrix();
+        shaderMaterial.uniforms.uResolution.value.set(w, h);
+      } else {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    }
+
+    function syncShaderTheme() {
+      const colors = readStageColors();
+      if (useThreeJS && shaderMaterial && pointsSystem) {
+        shaderMaterial.uniforms.uBgColor.value.set(colors.bg[0], colors.bg[1], colors.bg[2]);
+        shaderMaterial.uniforms.uAccentColor.value.set(colors.accent[0], colors.accent[1], colors.accent[2]);
+        shaderMaterial.uniforms.uAltColor.value.set(colors.alt[0], colors.alt[1], colors.alt[2]);
+        shaderMaterial.uniforms.uFgColor.value.set(colors.fg[0], colors.fg[1], colors.fg[2]);
+        pointsSystem.material.color.set(colors.accentHex);
+      }
+    }
+
+    function renderFallback2D(timeSec) {
+      const canvas = document.getElementById(`webgl-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const colors = readStageColors();
+      const night = appState.atmosphere / 100;
+      const sceneIdx = getSceneIndex(appState.sceneId);
+
+      ctx.fillStyle = colors.bgHex;
+      ctx.fillRect(0, 0, w, h);
+
+      const grad = ctx.createRadialGradient(
+        w * pointer.x,
+        h * (1 - pointer.y),
+        12,
+        w * 0.5,
+        h * 0.5,
+        Math.max(w, h) * 0.75
+      );
+      grad.addColorStop(0, colors.accentHex);
+      grad.addColorStop(0.55, colors.altHex);
+      grad.addColorStop(1, colors.bgHex);
+      ctx.globalAlpha = 0.25 + night * 0.25;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = colors.accentHex;
+      ctx.lineWidth = 1.2;
+      for (let r = 0; r < 5; r++) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 18) {
+          const norm = x / Math.max(w, 1);
+          const yOffset = Math.sin(norm * (4 + sceneIdx) + timeSec * 1.4 + r * 0.8) * (24 + r * 8);
+          const py = h * 0.52 + (r - 2) * 26 + yOffset;
+          if (x === 0) ctx.moveTo(x, py);
+          else ctx.lineTo(x, py);
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = colors.fgHex;
+      ctx.globalAlpha = 0.65;
+      for (let i = 0; i < 90; i++) {
+        const px = ((i * 97 + timeSec * 18 * (1 + (i % 3) * 0.3)) % w + w) % w;
+        const dir = night > 0.5 ? -1 : 1;
+        const py = ((i * 53 + dir * timeSec * 14) % h + h) % h;
+        ctx.fillRect(px, py, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function renderLoop(now) {
+      const dt = Math.min((now - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = now;
+
+      const isActiveRender = appState.perfMode === `desktop` && isViewportVisible && !simulatedScrollPause && !prefersReducedMotion;
+
+      if (appState.ambientPlaying && isActiveRender) {
+        appState.ambientTime = (appState.ambientTime + dt) % 10;
+        updateAmbientTimelineUI();
+      }
+
+      if (isActiveRender) {
+        pointer.x += (pointer.targetX - pointer.x) * 0.08;
+        pointer.y += (pointer.targetY - pointer.y) * 0.08;
+
+        const tSec = now * 0.001;
+
+        if (useThreeJS && renderer && threeScene && threeCamera && shaderMaterial && pointsSystem) {
+          shaderMaterial.uniforms.uTime.value = tSec;
+          shaderMaterial.uniforms.uNightMix.value = appState.atmosphere / 100;
+          shaderMaterial.uniforms.uAmbientPhase.value = appState.ambientTime / 10;
+          shaderMaterial.uniforms.uMouse.value.set(pointer.x, pointer.y);
+          shaderMaterial.uniforms.uSceneIndex.value = getSceneIndex(appState.sceneId);
+
+          const ambientAngle = (appState.ambientTime / 10) * Math.PI * 2;
+          threeCamera.position.x = (pointer.x - 0.5) * 0.35 + Math.sin(ambientAngle) * 0.12;
+          threeCamera.position.y = (pointer.y - 0.5) * 0.22 + Math.cos(ambientAngle) * 0.08;
+          threeCamera.lookAt(0, 0, 0);
+
+          const posAttr = pointsSystem.geometry.attributes.position;
+          const nightFactor = appState.atmosphere / 100;
+          const verticalDrift = nightFactor > 0.5 ? 0.38 : -0.22;
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const idx = i * 3;
+            const seed = particleSeeds[i * 2];
+            const speed = particleSeeds[i * 2 + 1];
+            particlePositions[idx] += Math.sin(tSec * 0.7 + seed) * dt * 0.18 * speed;
+            particlePositions[idx + 1] += verticalDrift * dt * speed;
+            if (particlePositions[idx + 1] > 1.35) particlePositions[idx + 1] = -1.35;
+            if (particlePositions[idx + 1] < -1.35) particlePositions[idx + 1] = 1.35;
+          }
+          posAttr.needsUpdate = true;
+
+          renderer.render(threeScene, threeCamera);
+        } else {
+          renderFallback2D(tSec);
+        }
+
+        fpsCounterFrames++;
+        fpsCounterTime += dt;
+        if (fpsCounterTime >= 0.6) {
+          measuredFps = Math.min(60, Math.round(fpsCounterFrames / fpsCounterTime));
+          fpsCounterFrames = 0;
+          fpsCounterTime = 0;
+          const fpsEl = document.getElementById(`hud-fps-readout`);
+          const mFpsEl = document.getElementById(`metric-fps`);
+          if (fpsEl) fpsEl.textContent = `${measuredFps} FPS · GPU AKTİF · 380 PARÇACIK`;
+          if (mFpsEl) mFpsEl.textContent = `${measuredFps} FPS`;
+        }
+      }
+
+      animFrameId = requestAnimationFrame(renderLoop);
+    }
+
+    // =========================================================================
+    // UI RENDERERS & INTERACTION HANDLERS
+    // =========================================================================
+    function renderSceneCards() {
+      const container = document.getElementById(`scene-grid`);
+      if (!container) return;
+
+      container.innerHTML = SCENES.map(function (sc) {
+        const isSelected = sc.id === appState.sceneId;
+        return `<button type="button" class="scene-card" aria-pressed="${isSelected}" onclick="selectScene('${sc.id}')">
+          <span class="scene-card-num">${sc.num} · ${sc.budget}</span>
+          <span class="scene-card-title">${sc.name}</span>
+          <span class="scene-card-meta">${sc.shortMeta}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderSectorButtons() {
+      const container = document.getElementById(`sector-grid`);
+      if (!container) return;
+
+      container.innerHTML = SECTORS.map(function (sec) {
+        const isSelected = sec.id === appState.sectorId;
+        return `<button type="button" class="sector-btn" aria-pressed="${isSelected}" onclick="selectSector('${sec.id}')">
+          <span class="sector-name">${sec.name}</span>
+          <span class="sector-schema">${sec.schema}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderMatrixRows() {
+      const container = document.getElementById(`matrix-list`);
+      if (!container) return;
+
+      container.innerHTML = MATRIX_LAYERS.map(function (layer) {
+        const isSel = layer.id === appState.activeMatrixId;
+        return `<button type="button" class="matrix-row" role="tab" aria-selected="${isSel}"
+          onmouseenter="inspectMatrixLayer('${layer.id}')"
+          onfocus="inspectMatrixLayer('${layer.id}')"
+          onclick="inspectMatrixLayer('${layer.id}')">
+          <span class="matrix-idx">${layer.num}</span>
+          <span class="matrix-name">${layer.name}</span>
+          <span class="matrix-arrow" aria-hidden="true">→</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function inspectMatrixLayer(layerId) {
+      appState.activeMatrixId = layerId;
+      renderMatrixRows();
+
+      const layer = MATRIX_LAYERS.find(function (l) { return l.id === layerId; }) || MATRIX_LAYERS[0];
+      const sector = SECTORS.find(function (s) { return s.id === appState.sectorId; }) || SECTORS[0];
+      const scene = SCENES.find(function (sc) { return sc.id === appState.sceneId; }) || SCENES[0];
+
+      const elKicker = document.getElementById(`inspector-kicker`);
+      const elTitle = document.getElementById(`inspector-title`);
+      const elDesc = document.getElementById(`inspector-desc`);
+      const elBudget = document.getElementById(`inspector-budget`);
+      const elSchema = document.getElementById(`inspector-schema`);
+      const elCode = document.getElementById(`inspector-code`);
+
+      if (elKicker) elKicker.textContent = layer.kicker;
+      if (elTitle) elTitle.textContent = layer.title;
+      if (elDesc) elDesc.textContent = layer.desc;
+      if (elBudget) elBudget.textContent = layer.budget;
+      if (elSchema) elSchema.textContent = sector.schema;
+      if (elCode) {
+        elCode.textContent = `${layer.snippet}\n\n// Canlı Stüdyo Durumu\nSahne: ${scene.num} ${scene.name} | Gece: %${appState.atmosphere}`;
+      }
+      persistState();
+    }
+
+    function setSchool(schoolId) {
+      appState.school = schoolId === `obsidyen` ? `obsidyen` : `fildisi`;
+      document.documentElement.setAttribute(`data-school`, appState.school);
+
+      const btnF = document.getElementById(`btn-school-fildisi`);
+      const btnO = document.getElementById(`btn-school-obsidyen`);
+      if (btnF) btnF.setAttribute(`aria-pressed`, String(appState.school === `fildisi`));
+      if (btnO) btnO.setAttribute(`aria-pressed`, String(appState.school === `obsidyen`));
+
+      syncShaderTheme();
+      updateWhatsAppOutput();
+      persistState();
+    }
+
+    function selectScene(sceneId) {
+      appState.sceneId = sceneId;
+      renderSceneCards();
+      updateStageOverlay();
+      inspectMatrixLayer(appState.activeMatrixId);
+      updateWhatsAppOutput();
+      persistState();
+    }
+
+    function selectSector(sectorId) {
+      appState.sectorId = sectorId;
+      const sector = SECTORS.find(function (s) { return s.id === sectorId; });
+      if (sector) {
+        appState.sceneId = sector.recommendedScene;
+        setSchool(sector.recommendedSchool);
+      }
+      renderSectorButtons();
+      renderSceneCards();
+      updateStageOverlay();
+      updateAmbientTimelineUI();
+      inspectMatrixLayer(appState.activeMatrixId);
+      updateWhatsAppOutput();
+      persistState();
+    }
+
+    function updateStageOverlay() {
+      const scene = SCENES.find(function (s) { return s.id === appState.sceneId; }) || SCENES[0];
+      const codeEl = document.getElementById(`hud-scene-code`);
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const descEl = document.getElementById(`stage-desc`);
+
+      if (codeEl) codeEl.textContent = `${scene.num} / ${scene.name.toUpperCase()} · ${scene.coords}`;
+      if (kickerEl) kickerEl.textContent = scene.kicker;
+      if (titleEl) titleEl.textContent = scene.name;
+      if (descEl) descEl.textContent = scene.desc;
+    }
+
+    function syncAtmoFromSlider(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.atmosphere = clamped;
+      const numEl = document.getElementById(`input-atmosphere`);
+      if (numEl) numEl.value = clamped;
+      applyAtmosphereVisuals();
+      persistState();
+    }
+
+    function syncAtmoFromNumber(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.atmosphere = clamped;
+      const sliderEl = document.getElementById(`slider-atmosphere`);
+      if (sliderEl) sliderEl.value = clamped;
+      applyAtmosphereVisuals();
+      persistState();
+    }
+
+    function applyAtmoPreset(pct) {
+      appState.atmosphere = pct;
+      const sliderEl = document.getElementById(`slider-atmosphere`);
+      const numEl = document.getElementById(`input-atmosphere`);
+      if (sliderEl) sliderEl.value = pct;
+      if (numEl) numEl.value = pct;
+      applyAtmosphereVisuals();
+      persistState();
+    }
+
+    function applyAtmosphereVisuals() {
+      const pct = appState.atmosphere;
+      const timeBadge = document.getElementById(`atmo-time-badge`);
+      if (timeBadge) {
+        let labelTime = `17:42 · İSTANBUL`;
+        if (pct <= 20) labelTime = `09:15 · GÜNDÜZ AKIŞI`;
+        else if (pct <= 50) labelTime = `17:42 · ALTIN GEÇİŞ`;
+        else if (pct <= 85) labelTime = `19:55 · ALACAKARANLIK`;
+        else labelTime = `22:45 · BOĞAZ GECESİ`;
+        timeBadge.textContent = `${labelTime} (%${pct})`;
+      }
+
+      const presets = document.querySelectorAll(`.preset-btn[data-atmo]`);
+      presets.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, String(Number(btn.dataset.atmo) === pct));
+      });
+
+      inspectMatrixLayer(appState.activeMatrixId);
+      updateWhatsAppOutput();
+    }
+
+    function setPerfMode(mode) {
+      appState.perfMode = mode === `mobile` ? `mobile` : `desktop`;
+      const btnD = document.getElementById(`btn-perf-desktop`);
+      const btnM = document.getElementById(`btn-perf-mobile`);
+      const frame = document.getElementById(`stage-frame`);
+
+      if (btnD) btnD.setAttribute(`aria-pressed`, String(appState.perfMode === `desktop`));
+      if (btnM) btnM.setAttribute(`aria-pressed`, String(appState.perfMode === `mobile`));
+      if (frame) {
+        if (appState.perfMode === `mobile`) frame.classList.add(`is-low-power`);
+        else frame.classList.remove(`is-low-power`);
+      }
+
+      updatePerformanceMetrics();
+      updateWhatsAppOutput();
+      persistState();
+    }
+
+    function toggleSimulatedScrollPause() {
+      simulatedScrollPause = !simulatedScrollPause;
+      const btn = document.getElementById(`btn-sim-scroll-pause`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, String(simulatedScrollPause));
+        btn.textContent = simulatedScrollPause ? `Sahneye Dön` : `Kaydırma Duraklat`;
+      }
+      updateAutoPauseStatus();
+      updatePerformanceMetrics();
+    }
+
+    function updateAutoPauseStatus() {
+      const badge = document.getElementById(`stage-autopause-badge`);
+      const dot = document.getElementById(`hud-status-dot`);
+      const paused = !isViewportVisible || simulatedScrollPause || appState.perfMode === `mobile`;
+      if (badge) {
+        if (appState.perfMode === `mobile`) {
+          badge.textContent = `Düşük Güçlü Mobil: Statik Gradyan Devrede`;
+        } else if (simulatedScrollPause || !isViewportVisible) {
+          badge.textContent = `IntersectionObserver: Render Duraklatıldı (%0 GPU)`;
+        } else {
+          badge.textContent = `IntersectionObserver: Sahne Görünür (Render Aktif)`;
+        }
+      }
+      if (dot) {
+        if (paused) dot.classList.add(`is-paused`);
+        else dot.classList.remove(`is-paused`);
+      }
+    }
+
+    function updatePerformanceMetrics() {
+      const isMobile = appState.perfMode === `mobile`;
+      const isPaused = isMobile || simulatedScrollPause;
+      const elFps = document.getElementById(`metric-fps`);
+      const elDraws = document.getElementById(`metric-draws`);
+      const elLh = document.getElementById(`metric-lighthouse`);
+      const elFcp = document.getElementById(`metric-fcp`);
+      const hudFps = document.getElementById(`hud-fps-readout`);
+
+      if (isPaused) {
+        if (elFps) elFps.textContent = `0 FPS (Statik)`;
+        if (elDraws) elDraws.textContent = `0 Çağrı`;
+        if (elLh) elLh.textContent = isMobile ? `99 / 100` : `96 / 100`;
+        if (elFcp) elFcp.textContent = `0.4 sn`;
+        if (hudFps) hudFps.textContent = isMobile ? `0 FPS · STATİK GRADYAN · LIGHTHOUSE 99` : `0 FPS · GÖRÜNÜM DIŞI DURAKLATILDI`;
+      } else {
+        if (elFps) elFps.textContent = `${measuredFps} FPS`;
+        if (elDraws) elDraws.textContent = `2 Çağrı`;
+        if (elLh) elLh.textContent = `96 / 100`;
+        if (elFcp) elFcp.textContent = `0.6 sn`;
+        if (hudFps) hudFps.textContent = `${measuredFps} FPS · GPU AKTİF · 380 PARÇACIK`;
+      }
+      updateAutoPauseStatus();
+    }
+
+    function toggleAmbientPlay() {
+      appState.ambientPlaying = !appState.ambientPlaying;
+      const btn = document.getElementById(`btn-ambient-play`);
+      const lbl = document.getElementById(`ambient-btn-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(appState.ambientPlaying));
+      if (lbl) lbl.textContent = appState.ambientPlaying ? `10s Akış` : `Duraklatıldı`;
+      persistState();
+    }
+
+    function scrubAmbient(ev) {
+      const rail = document.getElementById(`ambient-rail`);
+      if (!rail) return;
+      const rect = rail.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(rect.width, 1)));
+      appState.ambientTime = ratio * 10;
+      updateAmbientTimelineUI();
+    }
+
+    function handleAmbientKey(ev) {
+      if (ev.key === `ArrowRight`) {
+        appState.ambientTime = Math.min(10, appState.ambientTime + 0.5);
+        updateAmbientTimelineUI();
+      } else if (ev.key === `ArrowLeft`) {
+        appState.ambientTime = Math.max(0, appState.ambientTime - 0.5);
+        updateAmbientTimelineUI();
+      }
+    }
+
+    function updateAmbientTimelineUI() {
+      const fill = document.getElementById(`ambient-fill`);
+      const clock = document.getElementById(`ambient-clock`);
+      const chapterEl = document.getElementById(`ambient-chapter`);
+      const rail = document.getElementById(`ambient-rail`);
+
+      const t = appState.ambientTime;
+      const pct = (t / 10) * 100;
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+      if (rail) rail.setAttribute(`aria-valuenow`, t.toFixed(1));
+
+      const secFormatted = Math.floor(t).toString().padStart(2, `0`);
+      if (clock) clock.textContent = `00:${secFormatted} / 00:10`;
+
+      const sector = SECTORS.find(function (s) { return s.id === appState.sectorId; }) || SECTORS[0];
+      let chIdx = 0;
+      if (t >= 3.3 && t < 6.6) chIdx = 1;
+      else if (t >= 6.6) chIdx = 2;
+      if (chapterEl) chapterEl.textContent = sector.chapters[chIdx] || sector.chapters[0];
+    }
+
+    function buildWhatsAppPayload() {
+      const brandEl = document.getElementById(`input-brand-name`);
+      const langEl = document.getElementById(`select-lang`);
+      const noteEl = document.getElementById(`input-custom-note`);
+
+      if (brandEl) appState.brandName = brandEl.value;
+      if (langEl) appState.lang = langEl.value;
+      if (noteEl) appState.customNote = noteEl.value;
+
+      const scene = SCENES.find(function (s) { return s.id === appState.sceneId; }) || SCENES[0];
+      const sector = SECTORS.find(function (s) { return s.id === appState.sectorId; }) || SECTORS[0];
+      const schoolLabel = appState.school === `obsidyen`
+        ? `Ekol 02 · Obsidyen & Prosedürel 3D`
+        : `Ekol 01 · Fildişi & Sıcak Editoryal`;
+      const perfLabel = appState.perfMode === `mobile`
+        ? `Düşük Güçlü Mobil Koruma (Statik Gradyan)`
+        : `Masaüstü WebGL (60 FPS · GPU Korumalı)`;
+      const brandText = (appState.brandName || `Belirtilmedi`).trim();
+      const noteText = (appState.customNote || `Standart Signature kurulum`).trim();
+
+      return `Merhaba Atilla Bey,
+
+Paket 04 (Signature 3D & Editoryal Vitrin — 49.500 ₺+) için rezervasyon ve ön görüşme talep ediyorum.
+
+• Marka / İşletme: ${brandText}
+• Sektör & Schema: ${sector.name} (${sector.schema})
+• Seçili 3D Sahne: ${scene.num} — ${scene.name}
+• Tasarım Ekolü: ${schoolLabel}
+• Atmosfer & Işık Geçişi: %${appState.atmosphere} Gece Yoğunluğu
+• Performans Profili: ${perfLabel}
+• Dil Kapsamı: ${appState.lang}
+• Hedef Altyapı: 0 ₺ Cloudflare Pages + llms.txt + 10 sn Ambient Vitrin
+• Öncelikli Not: ${noteText}
+
+Signature 3D prototip ve teslim takvimi (5–7 iş günü) hakkında görüşebilir miyiz?`;
+    }
+
+    function updateWhatsAppOutput() {
+      const scene = SCENES.find(function (s) { return s.id === appState.sceneId; }) || SCENES[0];
+      const sector = SECTORS.find(function (s) { return s.id === appState.sectorId; }) || SECTORS[0];
+      const schoolShort = appState.school === `obsidyen` ? `Ekol 02 · Obsidyen` : `Ekol 01 · Fildişi`;
+      const perfShort = appState.perfMode === `mobile` ? `Mobil Statik` : `Masaüstü WebGL`;
+
+      const sumScene = document.getElementById(`sum-scene`);
+      const sumSchool = document.getElementById(`sum-school`);
+      const sumSector = document.getElementById(`sum-sector`);
+      const sumAtmo = document.getElementById(`sum-atmo`);
+
+      if (sumScene) sumScene.textContent = `${scene.num} · ${scene.name}`;
+      if (sumSchool) sumSchool.textContent = schoolShort;
+      if (sumSector) sumSector.textContent = sector.name;
+      if (sumAtmo) sumAtmo.textContent = `%${appState.atmosphere} · ${perfShort}`;
+
+      const msg = buildWhatsAppPayload();
+      const previewEl = document.getElementById(`wa-message-preview`);
+      const countEl = document.getElementById(`wa-char-count`);
+      const openBtn = document.getElementById(`btn-open-wa`);
+      if (previewEl) previewEl.textContent = msg;
+      if (countEl) countEl.textContent = `${msg.length} karakter`;
+      if (openBtn) openBtn.href = WA_BASE_URL + `?text=` + encodeURIComponent(msg);
+
+      persistState();
+    }
+
+    function setFeedback(text) {
+      const el = document.getElementById(`wa-feedback`);
+      if (el) el.textContent = text;
+    }
+
+    function copyTextSafely(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          setFeedback(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `absolute`;
+      ta.style.left = `-9999px`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        setFeedback(successMsg);
+      } catch (e) {
+        setFeedback(`Panoya kopyalanamadı; metni seçip manuel kopyalayabilirsiniz.`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyWhatsAppMessage() {
+      const msg = buildWhatsAppPayload();
+      copyTextSafely(msg, `Rezervasyon mesajı kopyalandı. wa.me/905336541069 hattına yapıştırabilirsiniz.`);
+    }
+
+    function copyWhatsAppDeepLink() {
+      const msg = buildWhatsAppPayload();
+      const deepLink = WA_BASE_URL + `?text=` + encodeURIComponent(msg);
+      copyTextSafely(deepLink, `wa.me/905336541069 hazır bağlantısı panoya kopyalandı.`);
+    }
+
+    function downloadBriefSpec() {
+      const msg = buildWhatsAppPayload();
+      const filename = `signature-3d-rezervasyon-${appState.sceneId}.txt`;
+      const blob = new Blob([msg], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setFeedback(`${filename} indirildi.`);
+    }
+
+    function saveCurrentToShortlist() {
+      const scene = SCENES.find(function (s) { return s.id === appState.sceneId; }) || SCENES[0];
+      const sector = SECTORS.find(function (s) { return s.id === appState.sectorId; }) || SECTORS[0];
+      const item = {
+        uid: Date.now().toString(36),
+        brandName: (appState.brandName || `Signature Marka`).trim(),
+        sceneId: scene.id,
+        sceneName: `${scene.num} · ${scene.name}`,
+        school: appState.school,
+        sectorId: sector.id,
+        sectorName: sector.name,
+        atmosphere: appState.atmosphere,
+        perfMode: appState.perfMode
+      };
+      appState.shortlist.unshift(item);
+      if (appState.shortlist.length > 6) {
+        appState.shortlist = appState.shortlist.slice(0, 6);
+      }
+      renderShortlist();
+      persistState();
+      setFeedback(`"${item.sceneName}" kombinasyonu kısa listeye eklendi.`);
+    }
+
+    function loadShortlistItem(uid) {
+      const found = appState.shortlist.find(function (x) { return x.uid === uid; });
+      if (!found) return;
+      appState.sceneId = found.sceneId;
+      appState.sectorId = found.sectorId;
+      appState.atmosphere = found.atmosphere;
+      appState.brandName = found.brandName;
+
+      const brandEl = document.getElementById(`input-brand-name`);
+      const sliderEl = document.getElementById(`slider-atmosphere`);
+      const numEl = document.getElementById(`input-atmosphere`);
+      if (brandEl) brandEl.value = found.brandName;
+      if (sliderEl) sliderEl.value = found.atmosphere;
+      if (numEl) numEl.value = found.atmosphere;
+
+      setSchool(found.school);
+      setPerfMode(found.perfMode);
+      renderSectorButtons();
+      renderSceneCards();
+      updateStageOverlay();
+      applyAtmosphereVisuals();
+      updateAmbientTimelineUI();
+      updateWhatsAppOutput();
+      setFeedback(`"${found.brandName}" konfigürasyonu stüdyoya yüklendi.`);
+    }
+
+    function removeShortlistItem(uid) {
+      appState.shortlist = appState.shortlist.filter(function (x) { return x.uid !== uid; });
+      renderShortlist();
+      persistState();
+    }
+
+    function renderShortlist() {
+      const container = document.getElementById(`shortlist-container`);
+      const countEl = document.getElementById(`shortlist-count`);
+      if (!container) return;
+
+      if (countEl) countEl.textContent = `${appState.shortlist.length} Kayıt`;
+
+      if (appState.shortlist.length === 0) {
+        container.innerHTML = `<div class="shortlist-empty">Henüz kayıtlı kombinasyon yok. Yukarıdaki sahne, ekol ve sektör seçimlerini karşılaştırmak için “Kısa Listeye Ekle” butonunu kullanın.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.shortlist.map(function (item) {
+        const schoolLabel = item.school === `obsidyen` ? `Ekol 02 · Obsidyen` : `Ekol 01 · Fildişi`;
+        return `<div class="shortlist-card">
+          <div class="label">${schoolLabel} · %${item.atmosphere} Gece</div>
+          <div class="subhead">${item.brandName}</div>
+          <div style="color:var(--on-surface-variant); font-size:var(--label-size);">
+            ${item.sceneName} · ${item.sectorName}
+          </div>
+          <div class="action-row" style="margin-top:var(--space-xs);">
+            <button type="button" class="preset-btn" onclick="loadShortlistItem('${item.uid}')">Stüdyoya Yükle</button>
+            <button type="button" class="preset-btn" onclick="removeShortlistItem('${item.uid}')">Sil</button>
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    function handleResetStudio(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Onayla: Sıfırla`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Varsayılana Dön`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Varsayılana Dön`;
+
+      const keptShortlist = appState.shortlist;
+      appState = Object.assign({}, DEFAULT_STATE, { shortlist: keptShortlist });
+
+      const brandEl = document.getElementById(`input-brand-name`);
+      const langEl = document.getElementById(`select-lang`);
+      const noteEl = document.getElementById(`input-custom-note`);
+      const sliderEl = document.getElementById(`slider-atmosphere`);
+      const numEl = document.getElementById(`input-atmosphere`);
+
+      if (brandEl) brandEl.value = appState.brandName;
+      if (langEl) langEl.value = appState.lang;
+      if (noteEl) noteEl.value = appState.customNote;
+      if (sliderEl) sliderEl.value = appState.atmosphere;
+      if (numEl) numEl.value = appState.atmosphere;
+
+      setSchool(appState.school);
+      setPerfMode(appState.perfMode);
+      renderSectorButtons();
+      renderSceneCards();
+      updateStageOverlay();
+      applyAtmosphereVisuals();
+      updateAmbientTimelineUI();
+      inspectMatrixLayer(appState.activeMatrixId);
+      updateWhatsAppOutput();
+      setFeedback(`Stüdyo parametreleri varsayılan kurguya döndürüldü.`);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    function initStudio() {
+      prefersReducedMotion = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      loadPersistedState();
+
+      const brandEl = document.getElementById(`input-brand-name`);
+      const langEl = document.getElementById(`select-lang`);
+      const noteEl = document.getElementById(`input-custom-note`);
+      const sliderEl = document.getElementById(`slider-atmosphere`);
+      const numEl = document.getElementById(`input-atmosphere`);
+      const playBtn = document.getElementById(`btn-ambient-play`);
+      const playLbl = document.getElementById(`ambient-btn-label`);
+
+      if (brandEl) brandEl.value = appState.brandName;
+      if (langEl) langEl.value = appState.lang;
+      if (noteEl) noteEl.value = appState.customNote;
+      if (sliderEl) sliderEl.value = appState.atmosphere;
+      if (numEl) numEl.value = appState.atmosphere;
+      if (playBtn) playBtn.setAttribute(`aria-pressed`, String(appState.ambientPlaying));
+      if (playLbl) playLbl.textContent = appState.ambientPlaying ? `10s Akış` : `Duraklatıldı`;
+
+      document.documentElement.setAttribute(`data-school`, appState.school);
+      const btnF = document.getElementById(`btn-school-fildisi`);
+      const btnO = document.getElementById(`btn-school-obsidyen`);
+      if (btnF) btnF.setAttribute(`aria-pressed`, String(appState.school === `fildisi`));
+      if (btnO) btnO.setAttribute(`aria-pressed`, String(appState.school === `obsidyen`));
+
+      renderSceneCards();
+      renderSectorButtons();
+      renderMatrixRows();
+      renderShortlist();
+      updateStageOverlay();
+      applyAtmosphereVisuals();
+      updateAmbientTimelineUI();
+      setPerfMode(appState.perfMode);
+      inspectMatrixLayer(appState.activeMatrixId);
+      updateWhatsAppOutput();
+
+      initRenderEngine();
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initStudio);
+    } else {
+      initStudio();
+    }
+  </script>
+</body>
+</html>

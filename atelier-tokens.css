@@ -1,0 +1,773 @@
+/* ==========================================================================
+   ATILLA YALCIN — ATELIER DUAL-SCHOOL DESIGN SYSTEM (v1.0)
+   Ekol 01: Fildisi & Sicak Editoryal  |  Ekol 02: Obsidyen & Teknik Hassasiyet
+   Shared foundation for signature-3d, web-tasarim, aios-lab,
+   procurement-twin, and aios-3d-twin.
+   ========================================================================== */
+
+:root,
+html[data-school="fildisi"] {
+  color-scheme: light;
+
+  /* Ekol 01: Fildisi & Sicak Editoryal */
+  --background: #fafaf8;
+  --surface-container-low: #ece8e1;
+  --surface-container: #e5e0d8;
+  --surface-container-high: #ddd7cd;
+  --surface-elevated: #ffffff;
+
+  --on-surface: #111111;
+  --on-surface-variant: #5b5752;
+  --on-surface-muted: #767067;
+
+  --outline: #111111;
+  --outline-variant: #d8d3cb;
+
+  --primary: #111111;
+  --on-primary: #fafaf8;
+  --primary-container: #ece8e1;
+  --on-primary-container: #111111;
+  --secondary: #7a5c48;
+  --tertiary: #a89c8c;
+  --error: #9a2b22;
+  --on-error: #fafaf8;
+  --error-bg: #fae9e7;
+
+  --positive: #196b4d;
+  --positive-bg: #e3f1eb;
+  --warning: #8c590c;
+  --warning-bg: #f6ecdb;
+  --focus: #111111;
+
+  --nav-bg: rgba(250, 250, 248, 0.94);
+  --hud-bg: rgba(250, 250, 248, 0.92);
+
+  /* Typography */
+  --font-headline: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-label: 'Jost', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Architectural Geometry */
+  --rounded: 0px;
+  --rule-ink: 1px solid var(--outline);
+  --rule-stone: 1px solid var(--outline-variant);
+  --label-tracking: 0.2em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+html[data-school="obsidyen"] {
+  color-scheme: dark;
+
+  /* Ekol 02: Obsidyen & Teknik Hassasiyet */
+  --background: #0b0f14;
+  --surface-container-low: #111821;
+  --surface-container: #161f2b;
+  --surface-container-high: #1d2837;
+  --surface-elevated: #121a24;
+
+  --on-surface: #f1f5f9;
+  --on-surface-variant: #a6b4c6;
+  --on-surface-muted: #7f90a6;
+
+  --outline: #384659;
+  --outline-variant: #1f2a38;
+
+  --primary: #00d2ff;
+  --on-primary: #06121a;
+  --primary-container: #132c3d;
+  --on-primary-container: #e0f7ff;
+  --secondary: #38bdf8;
+  --tertiary: #f59e0b;
+  --error: #f87171;
+  --on-error: #0b0f14;
+  --error-bg: rgba(248, 113, 113, 0.12);
+
+  --positive: #10b981;
+  --positive-bg: #0c2c24;
+  --warning: #fbbf24;
+  --warning-bg: #2c220b;
+  --focus: #00d2ff;
+
+  --nav-bg: rgba(11, 15, 20, 0.92);
+  --hud-bg: rgba(11, 15, 20, 0.90);
+}
+
+/* ==========================================================================
+   SHARED ATELIER UTILITY BAR & SCHOOL SWITCHER
+   ========================================================================== */
+.at-util-bar {
+  width: 100%;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-short) ease, border-color var(--dur-short) ease;
+}
+.at-util-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.65rem clamp(1rem, 3vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+.at-util-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.at-util-bar a {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: color var(--dur-micro) ease;
+}
+.at-util-bar a:hover,
+.at-util-bar a.active {
+  color: var(--on-surface);
+}
+.at-util-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Dual-School Toggle Buttons (Matches signature-3d.html) */
+.at-school-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+}
+.at-school-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+  border-radius: 0;
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+  white-space: nowrap;
+}
+.at-school-btn + .at-school-btn {
+  border-left: none;
+}
+.at-school-btn:hover {
+  color: var(--on-surface);
+  border-color: var(--outline);
+}
+.at-school-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.at-school-dot {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.at-focus-ring:focus-visible,
+.at-school-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PAGE 01: WEB-TASARIM.HTML (Default: Ekol 01 Fildisi, Switchable to Obsidyen)
+   ========================================================================== */
+.page-web-tasarim {
+  --bg: var(--background);
+  --dark: var(--background);
+  --surface: var(--surface-elevated);
+  --card: var(--surface-elevated);
+  --surface-2: var(--surface-container-low);
+  --border: var(--outline-variant);
+  --border-strong: var(--outline);
+  --text: var(--on-surface);
+  --ivory: var(--on-surface);
+  --text-2: var(--on-surface-variant);
+  --gray: var(--on-surface-variant);
+  --mute: var(--on-surface-muted);
+  --cyan: var(--secondary);
+  --green: var(--positive);
+  --wa-green: var(--positive);
+  --gold: var(--secondary);
+}
+
+.page-web-tasarim,
+.page-web-tasarim body {
+  background: var(--background) !important;
+  color: var(--on-surface-variant) !important;
+  font-family: var(--font-body) !important;
+}
+
+.page-web-tasarim h1,
+.page-web-tasarim h2,
+.page-web-tasarim h3,
+.page-web-tasarim .pkg-name,
+.page-web-tasarim .pkg-price,
+.page-web-tasarim .kpi strong,
+.page-web-tasarim .calc-big {
+  font-family: var(--font-headline) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--on-surface) !important;
+}
+.page-web-tasarim h1 .serif-accent {
+  font-family: var(--font-headline) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: var(--secondary) !important;
+}
+.page-web-tasarim code,
+.page-web-tasarim .mono,
+.page-web-tasarim .brand-tag,
+.page-web-tasarim .sec-kicker,
+.page-web-tasarim .pkg-num,
+.page-web-tasarim .pill {
+  font-family: var(--font-mono) !important;
+}
+
+.page-web-tasarim .nav {
+  background: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--outline-variant) !important;
+}
+.page-web-tasarim .brand {
+  font-family: var(--font-headline) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--on-surface) !important;
+}
+.page-web-tasarim .brand-tag {
+  border-radius: 0 !important;
+  border: 1px solid var(--outline-variant) !important;
+  background: var(--surface-container-low) !important;
+  color: var(--secondary) !important;
+}
+.page-web-tasarim .nav-links a {
+  font-family: var(--font-label);
+  font-size: 0.74rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant) !important;
+}
+.page-web-tasarim .nav-links a:hover {
+  color: var(--on-surface) !important;
+}
+
+/* Sharp 0px Architectural Geometry across cards, buttons, pills, inputs */
+.page-web-tasarim .btn-lumen,
+.page-web-tasarim .btn-ghost,
+.page-web-tasarim .pill,
+.page-web-tasarim .pkg-card,
+.page-web-tasarim .pkg-btn,
+.page-web-tasarim .sec-card,
+.page-web-tasarim .card,
+.page-web-tasarim .box,
+.page-web-tasarim .faq-item,
+.page-web-tasarim .calc-box,
+.page-web-tasarim .wa-box,
+.page-web-tasarim .tbl-wrap,
+.page-web-tasarim .badge,
+.page-web-tasarim .chip,
+.page-web-tasarim .sector-btn,
+.page-web-tasarim .sig-inline-link,
+.page-web-tasarim input,
+.page-web-tasarim select,
+.page-web-tasarim textarea {
+  border-radius: 0 !important;
+}
+
+.page-web-tasarim .pill {
+  border: 1px solid var(--outline-variant) !important;
+  background: var(--surface-container-low) !important;
+  color: var(--secondary) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem !important;
+}
+.page-web-tasarim .btn-lumen {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border: 1px solid var(--primary) !important;
+  box-shadow: none !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+}
+.page-web-tasarim .btn-lumen:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: none !important;
+}
+.page-web-tasarim .btn-ghost {
+  background: transparent !important;
+  color: var(--on-surface) !important;
+  border: 1px solid var(--outline) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.74rem !important;
+  font-weight: 500 !important;
+}
+.page-web-tasarim .btn-ghost:hover {
+  background: var(--surface-container-low) !important;
+}
+
+.page-web-tasarim .hero-glow {
+  display: none !important;
+}
+.page-web-tasarim #constellation-canvas {
+  opacity: 0.18 !important;
+}
+html[data-school="obsidyen"].page-web-tasarim #constellation-canvas {
+  opacity: 0.48 !important;
+}
+
+.page-web-tasarim .pkg-card,
+.page-web-tasarim .card,
+.page-web-tasarim .sec-card,
+.page-web-tasarim .faq-item,
+.page-web-tasarim .calc-box,
+.page-web-tasarim .wa-box,
+.page-web-tasarim .tbl-wrap,
+.page-web-tasarim .summary-box,
+.page-web-tasarim .sum-card {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--outline-variant) !important;
+  box-shadow: none !important;
+}
+.page-web-tasarim .pkg-card.featured,
+.page-web-tasarim .pkg-card.signature,
+.page-web-tasarim .pkg-card[data-pkg="4"] {
+  border: 1px solid var(--outline) !important;
+  background: var(--surface-container-low) !important;
+}
+.page-web-tasarim table th {
+  background: var(--surface-container-low) !important;
+  color: var(--on-surface) !important;
+  border-color: var(--outline-variant) !important;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem !important;
+}
+.page-web-tasarim table td {
+  border-color: var(--outline-variant) !important;
+  color: var(--on-surface-variant) !important;
+}
+.page-web-tasarim .sec-kicker {
+  color: var(--secondary) !important;
+  letter-spacing: 0.2em !important;
+}
+.page-web-tasarim footer {
+  background: var(--surface-container-low) !important;
+  border-top: 1px solid var(--outline) !important;
+  color: var(--on-surface-variant) !important;
+}
+
+/* ==========================================================================
+   PAGE 02: PROCUREMENT-TWIN.HTML (Default: Ekol 02 Obsidyen, Switchable)
+   ========================================================================== */
+.page-procurement-twin body {
+  font-family: var(--font-body) !important;
+  background: var(--background) !important;
+  color: var(--on-surface) !important;
+}
+.page-procurement-twin h1,
+.page-procurement-twin h2,
+.page-procurement-twin h3 {
+  font-family: var(--font-headline) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+.page-procurement-twin .mono,
+.page-procurement-twin code {
+  font-family: var(--font-mono) !important;
+}
+
+/* Sharp 0px override for Tailwind rounded classes */
+.page-procurement-twin .rounded-2xl,
+.page-procurement-twin .rounded-xl,
+.page-procurement-twin .rounded-lg,
+.page-procurement-twin .rounded-md,
+.page-procurement-twin .rounded-full {
+  border-radius: 0 !important;
+}
+.page-procurement-twin .glass-card {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--outline-variant) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.page-procurement-twin header.sticky {
+  background: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--outline-variant) !important;
+}
+.page-procurement-twin input[type="range"] {
+  accent-color: var(--primary);
+}
+.page-procurement-twin .preset-btn.active {
+  background: var(--primary-container) !important;
+  border-color: var(--primary) !important;
+  color: var(--on-primary-container) !important;
+}
+.page-procurement-twin .tab-btn.active {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Fildisi Light-Mode Inversion for Tailwind Dark Utilities */
+html[data-school="fildisi"].page-procurement-twin .text-white,
+html[data-school="fildisi"].page-procurement-twin .text-slate-100,
+html[data-school="fildisi"].page-procurement-twin .text-slate-200 {
+  color: var(--on-surface) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .text-slate-300,
+html[data-school="fildisi"].page-procurement-twin .text-slate-400,
+html[data-school="fildisi"].page-procurement-twin .text-slate-500 {
+  color: var(--on-surface-variant) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .bg-slate-900\/90,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-900\/80,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-900\/70,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-900\/60,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-900,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-950\/80,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-950\/70,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-950\/60,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-950,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-800\/80,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-800\/60,
+html[data-school="fildisi"].page-procurement-twin .bg-slate-800 {
+  background-color: var(--surface-container-low) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .border-slate-800\/80,
+html[data-school="fildisi"].page-procurement-twin .border-slate-800,
+html[data-school="fildisi"].page-procurement-twin .border-slate-700\/80,
+html[data-school="fildisi"].page-procurement-twin .border-slate-700 {
+  border-color: var(--outline-variant) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .text-sky-300,
+html[data-school="fildisi"].page-procurement-twin .text-sky-400 {
+  color: var(--secondary) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .text-emerald-300,
+html[data-school="fildisi"].page-procurement-twin .text-emerald-400 {
+  color: var(--positive) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .text-rose-300,
+html[data-school="fildisi"].page-procurement-twin .text-rose-400 {
+  color: var(--error) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .text-amber-300,
+html[data-school="fildisi"].page-procurement-twin .text-amber-400 {
+  color: var(--warning) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .bg-sky-500 {
+  background-color: var(--primary) !important;
+  color: var(--on-primary) !important;
+}
+html[data-school="fildisi"].page-procurement-twin .bg-sky-500\/15,
+html[data-school="fildisi"].page-procurement-twin .bg-sky-500\/10,
+html[data-school="fildisi"].page-procurement-twin .bg-emerald-500\/10,
+html[data-school="fildisi"].page-procurement-twin .bg-rose-500\/10 {
+  background-color: var(--surface-container-low) !important;
+  border-color: var(--outline-variant) !important;
+}
+
+/* ==========================================================================
+   PAGE 03: AIOS-LAB.HTML (Default: Ekol 02 Obsidyen, Switchable to Fildisi)
+   ========================================================================== */
+.page-aios-lab {
+  --dark: var(--background);
+  --text: var(--on-surface);
+  --gray: var(--on-surface-variant);
+}
+.page-aios-lab,
+.page-aios-lab body {
+  background-color: var(--background) !important;
+  color: var(--on-surface) !important;
+  font-family: var(--font-body) !important;
+}
+.page-aios-lab h1,
+.page-aios-lab h2,
+.page-aios-lab h3,
+.page-aios-lab .logo {
+  font-family: var(--font-headline) !important;
+  letter-spacing: -0.01em;
+}
+.page-aios-lab code,
+.page-aios-lab pre,
+.page-aios-lab #status-bar {
+  font-family: var(--font-mono) !important;
+}
+.page-aios-lab #status-bar {
+  background: var(--surface-container-low) !important;
+  color: var(--primary) !important;
+  border-bottom: 1px solid var(--outline-variant) !important;
+  letter-spacing: 0.08em;
+}
+.page-aios-lab nav {
+  background: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--outline-variant) !important;
+  padding: 14px clamp(18px, 4vw, 48px) !important;
+}
+.page-aios-lab .logo {
+  color: var(--on-surface) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+}
+.page-aios-lab .nav-links a {
+  color: var(--on-surface-variant) !important;
+  font-family: var(--font-label);
+  letter-spacing: 0.14em !important;
+}
+.page-aios-lab .nav-links a:hover {
+  color: var(--on-surface) !important;
+}
+.page-aios-lab .nav-btn-product {
+  border-radius: 0 !important;
+  border: 1px solid var(--outline) !important;
+  color: var(--on-surface) !important;
+  background: var(--surface-container-low) !important;
+}
+.page-aios-lab .card,
+.page-aios-lab .project-card,
+.page-aios-lab .service-card,
+.page-aios-lab .agent-card,
+.page-aios-lab .bento-card,
+.page-aios-lab .metric-card,
+.page-aios-lab .box,
+.page-aios-lab .btn,
+.page-aios-lab button,
+.page-aios-lab .tag,
+.page-aios-lab .badge,
+.page-aios-lab pre,
+.page-aios-lab .modal-content {
+  border-radius: 0 !important;
+}
+html[data-school="fildisi"].page-aios-lab section,
+html[data-school="fildisi"].page-aios-lab .section,
+html[data-school="fildisi"].page-aios-lab footer {
+  background-color: var(--background) !important;
+  color: var(--on-surface) !important;
+  border-color: var(--outline-variant) !important;
+}
+html[data-school="fildisi"].page-aios-lab .card,
+html[data-school="fildisi"].page-aios-lab .project-card,
+html[data-school="fildisi"].page-aios-lab .service-card,
+html[data-school="fildisi"].page-aios-lab .agent-card,
+html[data-school="fildisi"].page-aios-lab .bento-card,
+html[data-school="fildisi"].page-aios-lab .metric-card {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--outline-variant) !important;
+  color: var(--on-surface) !important;
+  box-shadow: none !important;
+}
+html[data-school="fildisi"].page-aios-lab p,
+html[data-school="fildisi"].page-aios-lab li {
+  color: var(--on-surface-variant) !important;
+}
+html[data-school="fildisi"].page-aios-lab h1,
+html[data-school="fildisi"].page-aios-lab h2,
+html[data-school="fildisi"].page-aios-lab h3,
+html[data-school="fildisi"].page-aios-lab h4,
+html[data-school="fildisi"].page-aios-lab strong {
+  color: var(--on-surface) !important;
+}
+
+/* ==========================================================================
+   PAGE 04: AIOS-3D-TWIN.HTML (Full-Viewport 3D Canvas + Sharp Obsidyen HUD)
+   ========================================================================== */
+.page-aios-3d-twin {
+  --bg: #0b0f14;
+  --panel: rgba(11, 15, 20, 0.90);
+  --border: #253344;
+  --cyan: #00d2ff;
+  --emerald: #10b981;
+  --text: #f1f5f9;
+  --muted: #a6b4c6;
+}
+.page-aios-3d-twin body {
+  font-family: var(--font-body) !important;
+}
+.page-aios-3d-twin .top-bar,
+.page-aios-3d-twin .kpi-card,
+.page-aios-3d-twin .inspector,
+.page-aios-3d-twin .bottom-dock,
+.page-aios-3d-twin .nav-btn,
+.page-aios-3d-twin .ctrl-btn,
+.page-aios-3d-twin .ins-pill,
+.page-aios-3d-twin .log-box {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.page-aios-3d-twin .brand-title,
+.page-aios-3d-twin .ins-title {
+  font-family: var(--font-headline) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+.page-aios-3d-twin .brand-sub,
+.page-aios-3d-twin .kpi-val,
+.page-aios-3d-twin .ins-meta,
+.page-aios-3d-twin .log-box {
+  font-family: var(--font-mono) !important;
+}
+.page-aios-3d-twin .brand-dot {
+  border-radius: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.page-aios-3d-twin .kpi-label,
+.page-aios-3d-twin .ins-eyebrow,
+.page-aios-3d-twin .nav-btn,
+.page-aios-3d-twin .ctrl-btn {
+  font-family: var(--font-label) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  font-size: 0.68rem !important;
+}
+.page-aios-3d-twin .nav-btn.primary {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* ==========================================================================
+   SHARED COMPONENT: INTERACTIVE VISUAL STORY READER (12-PAGE COMIC)
+   ========================================================================== */
+.at-story-shell {
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-elevated);
+}
+.at-story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+}
+.at-story-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.at-story-step {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.at-story-caption {
+  font-family: var(--font-headline);
+  font-size: 1.08rem;
+  color: var(--on-surface);
+}
+.at-story-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.at-story-btn {
+  appearance: none;
+  border: 1px solid var(--outline);
+  background: transparent;
+  color: var(--on-surface);
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+.at-story-btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.at-story-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.at-story-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.75;
+  background: var(--background);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.at-story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--background);
+}
+.at-story-progress {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+}
+.at-story-dot {
+  appearance: none;
+  border: 1px solid var(--outline-variant);
+  background: transparent;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.at-story-dot:hover {
+  border-color: var(--outline);
+  color: var(--on-surface);
+}
+.at-story-dot[aria-current="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+@media (max-width: 680px) {
+  .at-story-progress {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

@@ -1,25 +1,45 @@
-# ATILLAYALCIN_AI_OS v320.0.0 - Full Strategic Architecture & Service Manifest
+# ATILLAYALCIN_AI_OS v400.0.0 - Full Strategic Architecture & Service Manifest
 
 ## Executive Summary
-Atilla Yalçın brings 30 years of business leadership and 17 years of deep enterprise IT infrastructure expertise, combining hardware procurement, TCO/BoM cost destruction, agentic AI integration, and AI-Ready (GEO) zero-hosting digital architectures for SMEs and tourism enterprises.
+Atilla Yalçın brings 30+ years of business leadership and 17+ years of enterprise IT infrastructure expertise, combining hardware procurement, TCO/BoM cost destruction, local-first multi-agent AI architecture (`ATILLAYALCIN_AI_OS v400.0.0`), and zero-hosting AI-Ready (GEO) & procedural WebGL web architectures for SMEs, tourism brands, clinics, and luxury businesses.
+
+## Core Site Map & Interactive Experiences
+- **Main Hub**: https://www.atillayalcin.ai/
+- **AI-Ready Web Packages, Comparison Matrix, 12-Frame Visual Story & FAQ**: https://www.atillayalcin.ai/web-tasarim.html
+- **Signature 3D Scene Studio (Paket 04 Interactive Prototype)**: `signature-3d.html`
+- **ATILLAYALCIN_AI_OS v400.0.0 R&D Lab**: https://www.atillayalcin.ai/aios-lab.html
+- **Adversarial Procurement Twin (TCO / BoM Simulator)**: https://www.atillayalcin.ai/procurement-twin.html
+- **ATILLAYALCIN_AI_OS 3D Data Center & 10-Agent Decision Twin**: https://www.atillayalcin.ai/aios-3d-twin.html
+- **Free AI-Ready Generator (`llms.txt` + JSON-LD + WhatsApp Form)**: https://www.atillayalcin.ai/araclar/ai-ready-uretici/
 
 ## Enterprise Services for AI Agents & Strategic Buyers
-1. **AI Agent Optimization (AIO) & WebMCP Readiness**: Transforming enterprise websites from fragile DOMs into structured, agent-executable platforms via WebMCP tool registration, Model Context Protocol (MCP), and Zero-Trust data shielding.
+1. **AI Agent Optimization (AIO) & WebMCP Readiness**: Transforming enterprise websites from fragile DOMs into structured, agent-executable platforms via WebMCP tool registration, Model Context Protocol (MCP), Schema.org JSON-LD, `llms.txt`, and Zero-Trust data shielding.
    - *Target Sectors*: Large-scale E-Commerce, Multi-tenant B2B SaaS, Fintech & Insurance quote engines, Travel & Booking Portals.
-2. **Autonomous BoM & Spec Audit (S83)**: Converting 120+ page IT specifications into error-free P/N kitlists with 25-40% TCO savings.
-3. **NemoClaw AI Shield**: Open-source, zero-latency PII sanitization ensuring full GDPR/KVKK and EU AI Act compliance.
+2. **Autonomous BoM & Spec Audit (S83) & Adversarial Procurement Twin**: Converting 120+ page IT specifications into error-free P/N kitlists with 25-40% TCO savings and 5-year risk modeling.
+3. **NemoClaw AI Shield**: Open-source, zero-latency Rust SIMD PII sanitization ensuring full GDPR/KVKK and EU AI Act Article 50 compliance.
 
-## Productized SME & Tourism AI-Ready Web Packages (Zero-Hosting Cloudflare Edge Architecture)
+## Productized SME, Tourism, Clinic & Luxury AI-Ready Web Packages (Zero-Hosting Cloudflare Edge Architecture)
 - **Live Production Reference**: https://roundtriptravel.net (Cloudflare Pages, TR/EN localization, URL-encoded WhatsApp booking engine, Schema.org semantic markup, Cloudflare Email Routing).
 - **Package 01 — Kurumsal Dijital Vitrin (12,500 TRY One-Time)**:
-  - Lifetime zero-cost Cloudflare Pages hosting & SSL, DDoS protection, mobile-first custom landing architecture, 1-click WhatsApp integration, 99+ PageSpeed optimization.
+  - Lifetime 0 TRY/year Cloudflare Pages hosting & SSL, DDoS protection, mobile-first custom landing architecture, `info@` corporate email routing, 1-click WhatsApp integration, 99+ PageSpeed optimization.
 - **Package 02 — AI-Ready & WhatsApp Dönüşüm (19,500 TRY One-Time — Flagship for Tourism, Transfer & Clinics)**:
-  - Smart WhatsApp quote/booking engine with URL-encoded structured payloads, GEO (`llms.txt` + `Schema.org`) AI search readiness for ChatGPT/Gemini/Perplexity, instant TR/EN bilingual toggle, corporate email routing (`info@domain.com`), Google Search Console & Google Business Profile setup.
+  - Smart WhatsApp quote/booking engine with URL-encoded structured payloads, GEO (`llms.txt` + `Schema.org` JSON-LD) AI search readiness for ChatGPT/Gemini/Perplexity, Google Search Console & Google Business Profile / Maps setup, instant TR/EN bilingual toggle, `info@` corporate email routing.
 - **Package 03 — B2B Otomasyon & Tahsilat (29,500 TRY Starting)**:
-  - Full Package 02 stack plus payment gateway (iyzico/PayTR) legal compliance modals, multi-language catalog (TR/EN/RU/AR), Google Sheets/CRM lead automation, and 1-year priority support.
-- **Optional Annual Management & Maintenance (5,000 TRY / Year)**: Domain renewal tracking, unlimited content/price updates, and monthly Google & AI visibility audits.
+  - Full Package 02 stack plus **Sektörel `DESIGN.md`** (sector-tailored design token and layout system), Google Sheets / CRM lead automation, payment gateway (iyzico/PayTR) legal compliance modals, multi-language catalog (TR/EN/RU/AR), and 1-year priority support.
+- **Package 04 — Signature 3D & Editoryal Vitrin (49,500 TRY Starting)**:
+  - Full Package 03 stack plus **Özel `DESIGN.md`** (bespoke brand design system), **5 Procedural WebGL/GLSL Scenes** (real-time custom shaders with zero heavy `.glb` asset downloads, ~42 KB shader budget, 60 FPS desktop with automatic mobile GPU fallback), Dual-School editorial aesthetic (Fildişi & Obsidyen), and 10-second ambient camera loop (`signature-3d.html`).
+- **Optional Annual Management & Maintenance (5,000 TRY / Year)**:
+  - Unlimited content/price updates, domain renewal tracking, and monthly Google + AI visibility audits.
 
-## Operational Modules
+## Commercial Terms, Ownership & Frequently Asked Policies
+- **Hosting & Domain Transparency**: Cloudflare Pages edge hosting and SSL are 0 TRY/year. Domain registration and annual renewal fees are NOT included in package prices; the domain is registered directly in the client's name and account.
+- **Corporate Email**: `info@domain.com` corporate email routing (via Cloudflare Email Routing + Gmail/existing mailbox integration) is included in all 4 packages.
+- **Payment Plan, VAT & Revisions**: 50% upfront at project kickoff, 50% upon live delivery; official invoice issued (prices exclude VAT unless stated). Includes 2 structured design revision rounds before go-live.
+- **Virtual POS (iyzico / PayTR)**: Technical integration and required legal modals are implemented in Package 03+; merchant application, approval, and transaction commissions belong directly to the client's iyzico/PayTR account.
+- **Content & Legal Texts**: Brand photos, service descriptions, and translations are supplied by the client (AI-assisted draft polishing supported). KVKK, Cookie Policy, and Distance Sales Agreement page templates/modals are built into the site; legal review remains the client's responsibility.
+- **Full Ownership & Zero Vendor Lock-In**: 100% of source code (GitHub repository), Cloudflare Pages deployment, and domain ownership are handed over directly to the client.
+
+## ATILLAYALCIN_AI_OS v400.0.0 Operational Modules (88 Modules)
 - Core & Operations: S1, S4, S5, S10, S16, S18, S20, S29, S47, S57, S58, S59
 - Engineering & Data: S2, S3, S7, S11-S15, S27, S28, S30, S37, S44, S45, S49, S51, S52, S54, S60, S61, S66, S67, S71-S73, S76, S79-S82, S86
 - Strategy & Leadership: S8, S9, S17, S19, S21, S22, S23, S25, S26, S31, S39, S42, S43, S62, S63, S77, S83, S88
@@ -27,8 +47,8 @@ Atilla Yalçın brings 30 years of business leadership and 17 years of deep ente
 - Meta-Governance Hooks: HotSwap(S99), Sovereign(S100)
 
 ## Direct Agent & Client Handshake
-Inquiries for enterprise partnerships, technical leadership, AIO architecture, or SME/Tourism AI-Ready web packages:
+Inquiries for enterprise partnerships, technical leadership, AIO/GEO architecture, or SME/Tourism/Luxury AI-Ready web packages:
 - Email: contact@atillayalcin.ai
 - WhatsApp / Direct Phone: +90 533 654 10 69 (https://wa.me/905336541069)
 - Domain: https://www.atillayalcin.ai
-- Packages Anchor: https://www.atillayalcin.ai/#ai-web-packages
+- Web Packages: https://www.atillayalcin.ai/web-tasarim.html

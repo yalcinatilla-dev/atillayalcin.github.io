@@ -1,25 +1,34 @@
 # atillayalcin.ai - Sovereign Strategic Intelligence, AI Infrastructure & GEO Web Architecture
 
-> Atilla Yalçın | Enterprise IT Infrastructure, AI Agent Optimization (AIO / GEO), Zero-Hosting Cloudflare Edge Web Packages for SMEs & Tourism, TCO/BoM Decision Architecture, and Custom WebGL Editorial Experiences.
+> Atilla Yalçın | Enterprise IT Infrastructure (30+ Years), ATILLAYALCIN_AI_OS v400.0.0, AI Agent Optimization (AIO / GEO), Zero-Hosting Cloudflare Edge Web Packages for SMEs & Tourism, TCO/BoM Decision Architecture, and Custom Procedural WebGL Editorial Experiences.
 
-## Autonomous Agent & WebMCP Routing
-- **Enterprise AI Agent Optimization (AIO) & Semantic Readiness**: E-Ticaret, B2B SaaS, Sigorta/Finans ve Rezervasyon portalları için WebMCP, MCP, Schema.org ve llms.txt entegrasyonu.
-- **SME, Tourism, Clinic & Luxury AI-Ready Digital Packages (Zero-Hosting Architecture)**:
-  - **Paket 01 - Kurumsal Dijital Vitrin (12.500 TRY)**: Ömür boyu ücretsiz Cloudflare Pages hosting & SSL, DDoS koruması, hızlı WhatsApp yönlendirmesi.
-  - **Paket 02 - AI-Ready & WhatsApp Dönüşüm (19.500 TRY)**: Akıllı WhatsApp rezervasyon/teklif motoru, `llms.txt` & `Schema.org` GEO optimizasyonu, TR/EN çift dil, `info@` kurumsal e-posta kurulumu. Canlı Referans: https://roundtriptravel.net
-  - **Paket 03 - B2B Otomasyon & Tahsilat (29.500 TRY)**: Sanal POS (iyzico/PayTR) yasal uyumluluk modalları, çoklu dil kataloğu ve CRM/Google Sheets otomasyonu.
-  - **Paket 04 - Signature 3D & WebGL Dijital Vitrin (49.500 TRY+)**: Özel GLSL shader, sinematik WebGL sahne, editoryal tipografi ve tam GEO/AI-Ready mimari.
-- **Free Open-Source Tools (MIT)**:
-  - [AI-Ready llms.txt, LocalBusiness JSON-LD & WhatsApp Form Üretici](https://www.atillayalcin.ai/araclar/ai-ready-uretici/): İşletmelerin tek tıkla kendi `llms.txt`, JSON-LD ve WhatsApp form kodunu üretebileceği ücretsiz araç.
-  - [3D Boğaz & Dijital Mimari Vitrini](https://www.atillayalcin.ai/3d-vitrin.html): Orijinal İstanbul fotoğrafları ve özel GLSL Gündüz→Gece geçişli WebGL deneyimi.
-- **Direct Contact & Priority Intake**:
-  - Email: contact@atillayalcin.ai
-  - WhatsApp / Phone: +90 533 654 10 69 (https://wa.me/905336541069)
-  - WebMCP Tools: `get_enterprise_ai_capabilities`, `request_aio_consultation`
+## Core Pages & Interactive Studios
+- [Ana Sayfa — Boğaz'dan Dijital Mimariye](https://www.atillayalcin.ai/): Executive portfolio, WebGL editorial canvas, and navigation hub.
+- [Web Tasarım Paketleri & 60 Saniyede Görsel Hikâye](https://www.atillayalcin.ai/web-tasarim.html): Zero-hosting Cloudflare Pages (0 TRY/yr hosting) + AI-Ready (GEO) packages, comparison matrix, 12-frame visual story (`#hikaye`), and FAQ (`#sss`).
+- **Signature 3D Sahne Stüdyosu (`signature-3d.html`)**: Live interactive Paket 04 selector with 5 procedural WebGL/GLSL scenes, 6 luxury/enterprise sector presets, Dual-School design system (Fildişi & Obsidyen), 10s ambient loop, and mobile performance simulation.
+- [ATILLAYALCIN_AI_OS v400.0.0 Ar-Ge Laboratuvarı](https://www.atillayalcin.ai/aios-lab.html): Local-first 10-agent deterministic runtime, 88 operational modules, and KVKK/PII zero-exfiltration architecture.
+- [Adversarial Procurement Twin (TCO / BoM Simülatörü)](https://www.atillayalcin.ai/procurement-twin.html): Interactive enterprise IT procurement, BoM auditing, and 5-year TCO risk simulator.
+- [ATILLAYALCIN_AI_OS 3D Veri Merkezi & 10-Ajan İkizi](https://www.atillayalcin.ai/aios-3d-twin.html): Interactive 3D data center topology and 10-agent decision routing visualization.
 
-## Architecture & Repositories
-- [ATILLAYALCIN_AI_OS v400.0.0](https://www.atillayalcin.ai/#aios-engine): Local-first 10-agent decision operating system with deterministic KVKK/PII masking and TCO/BoM auditing.
-- [NemoClaw AI Shield](https://github.com/yalcinatilla-dev/nemoclaw-in-a-box): Rust-based SIMD PII Sanitization & EU AI Act Article 50 compliance.
-- [Live GEO & Tourism Reference](https://roundtriptravel.net): Zero-hosting Cloudflare Pages + WhatsApp conversion architecture.
+## Productized SME, Tourism, Clinic & Luxury Web Packages (Zero-Hosting Cloudflare Pages)
+- **Shared Foundation (All 4 Packages)**: Lifetime 0 TRY/yr Cloudflare Pages hosting & SSL, DDoS protection, `info@` corporate email routing included, full source code & GitHub/Cloudflare account ownership transferred to client (zero vendor lock-in). *Note: Domain registration/renewal fee is not included in package prices and is registered directly in the client's name.*
+- **Paket 01 — Kurumsal Dijital Vitrin (12.500 TRY)**: Custom mobile-first single-page showcase, Cloudflare Pages 0 TRY hosting, `info@` corporate email, 1-click WhatsApp CTA, 99+ PageSpeed.
+- **Paket 02 — AI-Ready & WhatsApp Dönüşüm (19.500 TRY)**: Smart WhatsApp quote/booking engine, `llms.txt` + `Schema.org` JSON-LD GEO optimization for ChatGPT/Gemini/Perplexity, Google Business Profile & Maps setup, TR/EN bilingual toggle, `info@` corporate email. Live Reference: https://roundtriptravel.net
+- **Paket 03 — B2B Otomasyon & Tahsilat (29.500 TRY)**: Everything in Paket 02 plus **Sektörel `DESIGN.md`**, Google Sheets / CRM lead automation, virtual POS (iyzico/PayTR) legal compliance modals, and multi-language catalog (TR/EN/RU/AR).
+- **Paket 04 — Signature 3D & Editoryal Vitrin (49.500 TRY+)**: Everything in Paket 03 plus **Özel `DESIGN.md`**, **5 Procedural WebGL/GLSL Scenes** (zero external `.glb` bloat, <45 KB shader budget), Dual-School editorial design (Fildişi & Obsidyen), and mobile GPU fallback (`signature-3d.html`).
+- **Optional Annual Management & Maintenance (5.000 TRY / Year)**: Content/price updates, domain tracking, and monthly Google + AI visibility checks.
+
+## Free Open-Source Tools (MIT)
+- [AI-Ready llms.txt, LocalBusiness JSON-LD & WhatsApp Form Üretici](https://www.atillayalcin.ai/araclar/ai-ready-uretici/): Free browser tool generating ready-to-paste `llms.txt`, JSON-LD, and WhatsApp booking forms for SMEs.
+
+## Enterprise AI & Repositories
+- **Enterprise AI Agent Optimization (AIO) & WebMCP**: WebMCP, MCP, Schema.org, and `llms.txt` readiness for E-Commerce, B2B SaaS, Fintech/Insurance, and Travel portals.
+- [NemoClaw AI Shield](https://github.com/yalcinatilla-dev/nemoclaw-in-a-box): Rust-based SIMD PII sanitization & KVKK / EU AI Act Article 50 compliance.
 - [Executive Articles & Analyses](https://substack.com/@atillayalcin): Enterprise GenAI, HPC infrastructure, and Sovereign Intelligence.
-- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Comprehensive background, 88-module matrix (S1-S88), and full architectural text.
+- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Complete ATILLAYALCIN_AI_OS v400.0.0 architecture, 88-module matrix (S1–S88), package terms, and FAQ digest.
+
+## Direct Contact & Priority Intake
+- Email: contact@atillayalcin.ai
+- WhatsApp / Phone: +90 533 654 10 69 (https://wa.me/905336541069)
+- Location: Beyoğlu, İstanbul, Türkiye
+- WebMCP Tools: `get_enterprise_ai_capabilities`, `request_aio_consultation`

@@ -1,9 +1,31 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="page-procurement-twin" data-school="obsidyen" data-default-school="obsidyen" data-page-key="procurement-twin">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adversarial Procurement Twin — ATILLAYALCIN_AI_OS v400.0.0</title>
+  <meta name="description" content="Kurumsal BT satın alma, 5 yıllık TCO/BoM maliyet optimizasyonu ve tedarikçi risk analizi için ATILLAYALCIN_AI_OS v400.0.0 interaktif karar simülatörü." />
+  <link rel="canonical" href="https://www.atillayalcin.ai/procurement-twin.html" />
+  <link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms.txt" title="LLM Context Protocol" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Adversarial Procurement Twin — ATILLAYALCIN_AI_OS v400.0.0",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.atillayalcin.ai/procurement-twin.html",
+    "description": "Kurumsal BT altyapı satın alma, BoM denetimi ve 5 yıllık TCO risk simülatörü.",
+    "author": {
+      "@type": "Person",
+      "name": "Atilla Yalçın",
+      "url": "https://www.atillayalcin.ai/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -44,6 +66,8 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
   </style>
+  <link rel="stylesheet" href="atelier-tokens.css" />
+  <script src="atelier-school.js"></script>
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
   <!-- Top Bar -->
@@ -71,6 +95,10 @@
           <i data-lucide="lock" class="h-3.5 w-3.5"></i>
           <span>%100 Tarayıcı İçi • Tier-0 Sıfır Veri Çıkışı</span>
         </span>
+        <div class="at-school-group" role="group" aria-label="Tasarım Ekolü">
+          <button type="button" class="at-school-btn" data-set-school="fildisi" aria-pressed="false"><span class="at-school-dot"></span>Fildişi</button>
+          <button type="button" class="at-school-btn" data-set-school="obsidyen" aria-pressed="true"><span class="at-school-dot"></span>Obsidyen</button>
+        </div>
         <button id="langToggle" type="button" class="rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-sky-400 hover:text-white mono">
           EN
         </button>
@@ -860,6 +888,10 @@
         return;
       }
 
+      const isLight = document.documentElement.getAttribute("data-school") === "fildisi";
+      const tickColor = isLight ? "#5b5752" : "#94a3b8";
+      const legendColor = isLight ? "#111111" : "#cbd5e1";
+      const gridColor = isLight ? "rgba(17, 17, 17, 0.08)" : "rgba(148, 163, 184, 0.08)";
       const ctx = $("tcoChart").getContext("2d");
       tcoChart = new Chart(ctx, {
         type: "bar",
@@ -869,18 +901,18 @@
             {
               label: t.chartVendor,
               data: vendorData,
-              backgroundColor: "rgba(244, 63, 94, 0.78)",
-              borderColor: "#fb7185",
+              backgroundColor: isLight ? "rgba(154, 43, 34, 0.82)" : "rgba(244, 63, 94, 0.78)",
+              borderColor: isLight ? "#9a2b22" : "#fb7185",
               borderWidth: 1,
-              borderRadius: 6
+              borderRadius: 0
             },
             {
               label: t.chartOptimized,
               data: optData,
-              backgroundColor: "rgba(16, 185, 129, 0.78)",
-              borderColor: "#34d399",
+              backgroundColor: isLight ? "rgba(25, 107, 77, 0.82)" : "rgba(16, 185, 129, 0.78)",
+              borderColor: isLight ? "#196b4d" : "#34d399",
               borderWidth: 1,
-              borderRadius: 6
+              borderRadius: 0
             }
           ]
         },
@@ -889,7 +921,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: {
-              labels: { color: "#cbd5e1", font: { size: 12 } }
+              labels: { color: legendColor, font: { size: 12 } }
             },
             tooltip: {
               callbacks: {
@@ -899,18 +931,30 @@
           },
           scales: {
             x: {
-              ticks: { color: "#94a3b8" },
-              grid: { color: "rgba(148, 163, 184, 0.08)" }
+              ticks: { color: tickColor },
+              grid: { color: gridColor }
             },
             y: {
               ticks: {
-                color: "#94a3b8",
+                color: tickColor,
                 callback: (v) => "$" + Math.round(v / 1000) + "K"
               },
-              grid: { color: "rgba(148, 163, 184, 0.08)" }
+              grid: { color: gridColor }
             }
           }
         }
+      });
+      window.addEventListener("atelier:schoolchange", function (ev) {
+        if (!tcoChart) return;
+        const light = ev.detail && ev.detail.school === "fildisi";
+        tcoChart.options.plugins.legend.labels.color = light ? "#111111" : "#cbd5e1";
+        tcoChart.options.scales.x.ticks.color = light ? "#5b5752" : "#94a3b8";
+        tcoChart.options.scales.y.ticks.color = light ? "#5b5752" : "#94a3b8";
+        tcoChart.options.scales.x.grid.color = light ? "rgba(17, 17, 17, 0.08)" : "rgba(148, 163, 184, 0.08)";
+        tcoChart.options.scales.y.grid.color = light ? "rgba(17, 17, 17, 0.08)" : "rgba(148, 163, 184, 0.08)";
+        tcoChart.data.datasets[0].backgroundColor = light ? "rgba(154, 43, 34, 0.82)" : "rgba(244, 63, 94, 0.78)";
+        tcoChart.data.datasets[1].backgroundColor = light ? "rgba(25, 107, 77, 0.82)" : "rgba(16, 185, 129, 0.78)";
+        tcoChart.update();
       });
     }
 
