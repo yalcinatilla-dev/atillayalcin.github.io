@@ -45,14 +45,15 @@
 <meta name="theme-color" content="#F1E9DE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --washi: #F1E9DE;
     --sand: #E9D4BD;
     --ink: #241B15;
-    --ink-muted: rgba(36, 27, 21, 0.62);
+    --ink-muted: rgba(36, 27, 21, 0.78);
     --ink-hair: rgba(36, 27, 21, 0.14);
     --night: #0A0C10;
     --night-text: #F4ECE1;
@@ -697,7 +698,7 @@
       </div>
       <div class="gallery-track" id="gallery-track">
         <article class="ed-card centered">
-          <div class="ed-img-box"><img src="assets/galeri-eminonu.webp" alt="Eminönü güvercin kanatları — ATILLAYALCIN_AI_OS v400" loading="eager"></div>
+          <div class="ed-img-box"><img src="assets/galeri-eminonu.webp" alt="Eminönü güvercin kanatları — ATILLAYALCIN_AI_OS v400" width="1080" height="720" loading="lazy" decoding="async"></div>
           <div>
             <div class="ed-num">01</div>
             <div class="ed-tag">Yerel Karar Mimarisi · v400.0.0</div>
@@ -708,7 +709,7 @@
         </article>
 
         <article class="ed-card">
-          <div class="ed-img-box"><img src="assets/galeri-galata.webp" alt="Galata üzerinde martı — Procurement Twin" loading="eager"></div>
+          <div class="ed-img-box"><img src="assets/galeri-galata.webp" alt="Galata üzerinde martı — Procurement Twin" width="983" height="654" loading="lazy" decoding="async"></div>
           <div>
             <div class="ed-num">02</div>
             <div class="ed-tag">TCO / BoM Dijital İkizi</div>
@@ -719,7 +720,7 @@
         </article>
 
         <article class="ed-card">
-          <div class="ed-img-box"><img src="assets/galeri-kopru.webp" alt="Boğaz Köprüsü gece — Web Tasarım ve 3D Vitrin" loading="eager"></div>
+          <div class="ed-img-box"><img src="assets/galeri-kopru.webp" alt="Boğaz Köprüsü gece — Web Tasarım ve 3D Vitrin" width="1080" height="720" loading="lazy" decoding="async"></div>
           <div>
             <div class="ed-num">03</div>
             <div class="ed-tag">Sıfır Hosting &amp; AI-Ready Web</div>
@@ -798,25 +799,40 @@ const fbNight = document.getElementById('fallback-bg-night');
 let dissolveTarget = 0;
 let dissolveSmooth = 0;
 
+let scrollTicking = false;
+function scheduleLayoutScroll() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    scrollTicking = false;
+    updateLayoutScroll();
+  });
+}
+
 function updateLayoutScroll() {
+  // Batch all DOM reads first to prevent forced synchronous reflow
   const vh = window.innerHeight || 1;
   const vw = window.innerWidth || 1;
-
-  // Nav ink switch when over Washi Paper sections
   const mRect = manifestoEl.getBoundingClientRect();
   const gRect = galleryWrap.getBoundingClientRect();
+  const gHeight = galleryWrap.offsetHeight;
+  const trackScrollW = galleryTrack.scrollWidth;
+  const nRect = nightfallEl.getBoundingClientRect();
+  const nHeight = nightfallEl.offsetHeight;
+  const cardRects = cards.map((card) => card.getBoundingClientRect());
+
+  // Batch all DOM writes after reads
   const onWashi = mRect.top < 64 && gRect.bottom > 64;
   topNav.classList.toggle('on-washi', onWashi);
 
-  // Pinned Horizontal 3-Card Gallery + Inner Parallax + Outlined Numeral Fill
-  const gScrollable = Math.max(1, galleryWrap.offsetHeight - vh);
+  const gScrollable = Math.max(1, gHeight - vh);
   const gProg = Math.max(0, Math.min(1, -gRect.top / gScrollable));
-  const maxShift = Math.max(0, galleryTrack.scrollWidth - vw + 48);
+  const maxShift = Math.max(0, trackScrollW - vw + 48);
   galleryTrack.style.transform = `translate3d(${-gProg * maxShift}px, 0, 0)`;
 
   const centerX = vw * 0.5;
-  cards.forEach((card) => {
-    const r = card.getBoundingClientRect();
+  cards.forEach((card, i) => {
+    const r = cardRects[i];
     const cardCenter = r.left + r.width * 0.5;
     const dist = Math.abs(cardCenter - centerX) / vw;
     card.classList.toggle('centered', dist < 0.28);
@@ -827,9 +843,7 @@ function updateLayoutScroll() {
     }
   });
 
-  // Day -> Night GLSL Dissolve Progress
-  const nRect = nightfallEl.getBoundingClientRect();
-  const nScrollable = Math.max(1, nightfallEl.offsetHeight - vh);
+  const nScrollable = Math.max(1, nHeight - vh);
   const nProg = Math.max(0, Math.min(1, -nRect.top / nScrollable));
   dissolveTarget = nProg;
 
@@ -837,7 +851,6 @@ function updateLayoutScroll() {
   if (dissolvePct) dissolvePct.textContent = `${Math.round(nProg * 100)}%`;
   if (fbNight) fbNight.style.opacity = String(nProg);
 
-  // Live timecode interpolation: 17:42 -> 21:18
   const startMin = 17 * 60 + 42;
   const endMin = 21 * 60 + 18;
   const curMin = Math.round(startMin + (endMin - startMin) * nProg);
@@ -846,16 +859,40 @@ function updateLayoutScroll() {
   if (tcClock) tcClock.textContent = `${hh}:${mm} · İSTANBUL`;
 }
 
-window.addEventListener('scroll', updateLayoutScroll, { passive: true });
-window.addEventListener('resize', updateLayoutScroll, { passive: true });
-updateLayoutScroll();
+window.addEventListener('scroll', scheduleLayoutScroll, { passive: true });
+window.addEventListener('resize', scheduleLayoutScroll, { passive: true });
+requestAnimationFrame(updateLayoutScroll);
 
-// Three.js WebGL Layer: Water-Line Ripples + Mouse Waves + Noise-Threshold Day->Night Dissolve + 380 Curl-Noise Particles
+// Three.js WebGL Layer: lazy-loaded only on non-mobile devices after load so mobile TBT stays ~0 ms
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion) {
-  initWebGL().catch((err) => {
-    console.warn('WebGL fallback active:', err);
+const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+const shouldBootWebGL = !reduceMotion && !isCoarsePointer && window.innerWidth >= 900;
+
+function loadThreeScript() {
+  return new Promise((resolve, reject) => {
+    if (window.THREE) return resolve(window.THREE);
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+    s.async = true;
+    s.onload = () => resolve(window.THREE);
+    s.onerror = reject;
+    document.head.appendChild(s);
   });
+}
+
+if (shouldBootWebGL) {
+  const boot = () => {
+    loadThreeScript()
+      .then(() => initWebGL())
+      .catch((err) => console.warn('WebGL fallback active:', err));
+  };
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(boot, { timeout: 2000 });
+    } else {
+      setTimeout(boot, 600);
+    }
+  }, { once: true });
 }
 
 async function initWebGL() {
