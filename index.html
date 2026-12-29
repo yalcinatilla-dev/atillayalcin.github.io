@@ -863,10 +863,24 @@ window.addEventListener('scroll', scheduleLayoutScroll, { passive: true });
 window.addEventListener('resize', scheduleLayoutScroll, { passive: true });
 requestAnimationFrame(updateLayoutScroll);
 
-// Three.js WebGL Layer: lazy-loaded only on non-mobile devices after load so mobile TBT stays ~0 ms
-const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-const shouldBootWebGL = !reduceMotion && !isCoarsePointer && window.innerWidth >= 900;
+// Three.js WebGL Layer: lazy-loaded only on hardware-accelerated desktop GPUs after load
+function hasHardwareWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    const opts = { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' };
+    const gl = c.getContext('webgl2', opts) || c.getContext('webgl', opts);
+    if (!gl) return false;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg) {
+      const r = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+      if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(r)) return false;
+    }
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
 
 function loadThreeScript() {
   return new Promise((resolve, reject) => {
@@ -880,20 +894,21 @@ function loadThreeScript() {
   });
 }
 
-if (shouldBootWebGL) {
+window.addEventListener('load', () => {
   const boot = () => {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (reduceMotion || isCoarsePointer || window.innerWidth < 900 || !hasHardwareWebGL()) return;
     loadThreeScript()
       .then(() => initWebGL())
       .catch((err) => console.warn('WebGL fallback active:', err));
   };
-  window.addEventListener('load', () => {
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(boot, { timeout: 2000 });
-    } else {
-      setTimeout(boot, 600);
-    }
-  }, { once: true });
-}
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(boot, { timeout: 2000 });
+  } else {
+    setTimeout(boot, 600);
+  }
+}, { once: true });
 
 async function initWebGL() {
   const THREE = window.THREE;
@@ -901,7 +916,7 @@ async function initWebGL() {
   const container = document.getElementById('webgl-stage');
   if (!container) return;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.setClearColor(0x000000, 0);
