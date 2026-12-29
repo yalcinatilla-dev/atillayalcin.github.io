@@ -10,7 +10,9 @@
   <link rel="alternate" type="text/plain" href="https://www.atillayalcin.ai/llms-full.txt" title="Full Context Manifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" /></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -366,7 +368,7 @@
     }
   </style>
   <link rel="stylesheet" href="atelier-tokens.css" />
-  <script src="atelier-school.js"></script>
+  <script src="atelier-school.js" defer></script>
 </head>
 <body>
   <div class="at-util-bar" role="region" aria-label="Atölye Ekol Seçici">
@@ -401,6 +403,7 @@
     </div>
   </nav>
 
+  <main>
   <header id="top" class="hero">
     <canvas id="constellation-canvas" aria-hidden="true"></canvas>
     <div class="hero-glow" aria-hidden="true"></div>
@@ -647,11 +650,11 @@
       </div>
 
       <div class="sector-tabs" role="tablist" aria-label="Sektör seçimi">
-        <button type="button" class="sector-tab active" data-sector="vip">01 · Turizm &amp; VIP Transfer</button>
-        <button type="button" class="sector-tab" data-sector="klinik">02 · Diş &amp; Estetik Klinik</button>
-        <button type="button" class="sector-tab" data-sector="yat">03 · Butik Otel &amp; Yat</button>
-        <button type="button" class="sector-tab" data-sector="mimarlik">04 · Mimarlık &amp; Gayrimenkul</button>
-        <button type="button" class="sector-tab" data-sector="b2b">05 · Hukuk &amp; B2B Danışmanlık</button>
+        <button type="button" role="tab" aria-selected="true" class="sector-tab active" data-sector="vip">01 · Turizm &amp; VIP Transfer</button>
+        <button type="button" role="tab" aria-selected="false" class="sector-tab" data-sector="klinik">02 · Diş &amp; Estetik Klinik</button>
+        <button type="button" role="tab" aria-selected="false" class="sector-tab" data-sector="yat">03 · Butik Otel &amp; Yat</button>
+        <button type="button" role="tab" aria-selected="false" class="sector-tab" data-sector="mimarlik">04 · Mimarlık &amp; Gayrimenkul</button>
+        <button type="button" role="tab" aria-selected="false" class="sector-tab" data-sector="b2b">05 · Hukuk &amp; B2B Danışmanlık</button>
       </div>
 
       <div class="showcase-grid">
@@ -787,10 +790,10 @@
         </div>
 
         <div class="panel">
-          <div class="code-tabs" role="tablist">
-            <button type="button" class="code-tab active" data-ctab="llms">llms.txt</button>
-            <button type="button" class="code-tab" data-ctab="schema">Schema.org JSON-LD</button>
-            <button type="button" class="code-tab" data-ctab="waform">WhatsApp Form HTML</button>
+          <div class="code-tabs" role="tablist" aria-label="Üretilen kod sekmeleri">
+            <button type="button" role="tab" aria-selected="true" class="code-tab active" data-ctab="llms">llms.txt</button>
+            <button type="button" role="tab" aria-selected="false" class="code-tab" data-ctab="schema">Schema.org JSON-LD</button>
+            <button type="button" role="tab" aria-selected="false" class="code-tab" data-ctab="waform">WhatsApp Form HTML</button>
           </div>
           <pre id="gen-output" class="code-output"></pre>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
@@ -822,7 +825,7 @@
           </div>
         </div>
         <div class="at-story-stage" id="story-stage">
-          <img class="at-story-img" id="story-img" src="assets/hikaye/sayfa-01.webp" alt="Sunucusuz 3D Sitelerin Yapay Zeka Sırrı — Kare 01" loading="lazy" decoding="async" />
+          <img class="at-story-img" id="story-img" src="assets/hikaye/sayfa-01.webp" alt="Sunucusuz 3D Sitelerin Yapay Zeka Sırrı — Kare 01" width="1440" height="780" loading="lazy" decoding="async" />
         </div>
         <div class="at-story-progress" id="story-dots" role="tablist" aria-label="Hikâye Kareleri"></div>
       </div>
@@ -859,6 +862,8 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'at-story-dot';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
         b.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
         b.setAttribute('aria-label', 'Kare ' + (i + 1));
         b.addEventListener('click', function () { go(i); });
@@ -878,6 +883,7 @@
         var dots = dotsWrap.querySelectorAll('.at-story-dot');
         for (var i = 0; i < dots.length; i++) {
           dots[i].setAttribute('aria-current', i === idx ? 'true' : 'false');
+          dots[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
         }
         // Preload next slide smoothly
         if (idx + 1 < slides.length) {
@@ -963,6 +969,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="container" style="padding:44px 0 56px; border-top:1px solid var(--border); font-size:13.5px; color:var(--gray); display:flex; flex-direction:column; gap:12px;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
