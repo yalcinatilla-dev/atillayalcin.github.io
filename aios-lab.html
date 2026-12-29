@@ -55,19 +55,26 @@
     }
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VD4G2HY46Y"></script>
+    <!-- Google tag (gtag.js) - deferred post-load for mobile LCP -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-VD4G2HY46Y');
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VD4G2HY46Y';
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', 'G-VD4G2HY46Y');
+        }, 1500);
+      });
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=optional" rel="stylesheet">
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=optional" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
@@ -1209,7 +1216,7 @@ footer {
         </span>
         <span style="color: #94a3b8; font-size: 0.75rem; font-family: monospace;">1080p • %100 Yerel • MIT</span>
       </div>
-      <video controls preload="none" playsinline poster="https://www.atillayalcin.ai/assets/aios-v400-tr-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #04070d; border: 1px solid #1e293b;">
+      <video controls preload="none" playsinline data-poster="https://www.atillayalcin.ai/assets/aios-v400-tr-poster.jpg" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; background: #04070d; border: 1px solid #1e293b;">
         <source src="https://www.atillayalcin.ai/assets/ATILLAYALCIN_AI_OS_v400_TR_Site.mp4" type="video/mp4">
         Tarayıcınız HTML5 video oynatmayı desteklemiyor.
       </video>
@@ -2630,5 +2637,28 @@ footer {
     })();
     </script>
 
+<script>
+  (function() {
+    var vids = document.querySelectorAll('video[data-poster]');
+    if (!vids.length) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var v = entry.target;
+            if (v.dataset.poster) {
+              v.setAttribute('poster', v.dataset.poster);
+              v.removeAttribute('data-poster');
+            }
+            io.unobserve(v);
+          }
+        });
+      }, { rootMargin: '250px' });
+      vids.forEach(function(v) { io.observe(v); });
+    } else {
+      vids.forEach(function(v) { v.setAttribute('poster', v.dataset.poster); });
+    }
+  })();
+</script>
 </body>
 </html>
