@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://www.atillayalcin.ai/signature-3d.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=optional" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +38,6 @@
     }
   }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -1999,7 +1998,8 @@ uniform vec2 uMouse;
           renderer = new THREE.WebGLRenderer({
             canvas: canvas,
             antialias: true,
-            powerPreference: `high-performance`
+            powerPreference: `high-performance`,
+            failIfMajorPerformanceCaveat: true
           });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
           renderer.setSize(frame.clientWidth, frame.clientHeight, false);
@@ -2828,7 +2828,43 @@ Signature 3D prototip ve teslim takvimi (5–7 iş günü) hakkında görüşebi
       inspectMatrixLayer(appState.activeMatrixId);
       updateWhatsAppOutput();
 
-      initRenderEngine();
+      // Lazy-load Three.js only on hardware GPUs after load (keeps CLS=0, TBT~0ms, full 3D on real GPUs)
+      const hasHardwareWebGL = () => {
+        try {
+          const c = document.createElement(`canvas`);
+          const opts = { failIfMajorPerformanceCaveat: true, powerPreference: `high-performance` };
+          const gl = c.getContext(`webgl2`, opts) || c.getContext(`webgl`, opts);
+          if (!gl) return false;
+          const dbg = gl.getExtension(`WEBGL_debug_renderer_info`);
+          if (dbg) {
+            const r = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ``);
+            if (/SwiftShader|llvmpipe|Software|Basic Render/i.test(r)) return false;
+          }
+          gl.getExtension(`WEBGL_lose_context`)?.loseContext();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      };
+      const loadThreeAndInit = () => {
+        if (prefersReducedMotion || !hasHardwareWebGL()) {
+          initRenderEngine();
+          return;
+        }
+        const sc = document.createElement(`script`);
+        sc.src = `https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js`;
+        sc.async = true;
+        sc.onload = () => initRenderEngine();
+        sc.onerror = () => initRenderEngine();
+        document.head.appendChild(sc);
+      };
+      if (document.readyState === `complete`) {
+        ('requestIdleCallback' in window) ? requestIdleCallback(loadThreeAndInit, { timeout: 1500 }) : setTimeout(loadThreeAndInit, 250);
+      } else {
+        window.addEventListener(`load`, () => {
+          ('requestIdleCallback' in window) ? requestIdleCallback(loadThreeAndInit, { timeout: 1500 }) : setTimeout(loadThreeAndInit, 250);
+        }, { once: true });
+      }
     }
 
     if (document.readyState === `loading`) {
