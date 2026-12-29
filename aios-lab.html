@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr" class="page-aios-lab" data-school="obsidyen" data-default-school="obsidyen" data-page-key="aios-lab">
 <head>
     <meta charset="UTF-8">
@@ -66,8 +66,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500&family=Jost:ital,wght@0,100..900;1,100..900&display=optional" rel="stylesheet">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <style>
         :root {
@@ -522,7 +524,6 @@
             .vision-wrapper { flex-direction: column-reverse; }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style id="ay3d-world-styles">
 /* ATILLAYALCIN.AI — Editorial 3D Persistent 3D Scroll-World & Showcase CSS */
 html, body {
@@ -660,7 +661,7 @@ footer {
 
     </style>
     <link rel="stylesheet" href="atelier-tokens.css">
-    <script src="atelier-school.js"></script>
+    <script src="atelier-school.js" defer></script>
 </head>
 <body data-world-page="home">
     <div id="ay3d-dock" role="toolbar" aria-label="3D Atmosfer Kontrolleri">
@@ -772,6 +773,7 @@ footer {
         </div>
     </div>
 
+    <main>
     <section id="home">
         
         
@@ -956,12 +958,12 @@ footer {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px;">
                     <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid #1a1a1a;">
                         <span style="color: var(--primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">Local-First • Zero Exfiltration</span>
-                        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">OpenCode 2.x, Google Antigravity & Yerel Ollama</h4>
+                        <h3 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">OpenCode 2.x, Google Antigravity &amp; Yerel Ollama</h3>
                         <p style="color: #888; font-size: 0.85rem; margin: 0; line-height: 1.5;">10 uzman ajan, Anti-Confirmation (critic) doğrulama geçişi ve SHA-256 checkpoint onay kapılarıyla kurumsal veriler kurum dışına çıkmadan işlenir.</p>
                     </div>
                     <div style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid #1a1a1a;">
                         <span style="color: #10b981; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">Deterministic Engine</span>
-                        <h4 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">Autonomous BoM & TCO (DOM-B/E)</h4>
+                        <h3 style="color: #fff; margin: 0 0 8px 0; font-size: 1.1rem;">Autonomous BoM &amp; TCO (DOM-B/E)</h3>
                         <p style="color: #888; font-size: 0.85rem; margin: 0; line-height: 1.5;">Teknik şartnamelerden P/N seviyesinde doğrulanabilir Master Kitlist, kilit (lock-in) analizi ve 3–5 yıllık TCO/CapEx-OpEx modellemesi.</p>
                     </div>
                 </div>
@@ -1135,7 +1137,7 @@ footer {
                 <p style="color:#aaa; font-size: 1.05rem; line-height: 1.7;">Masanın hem "Çözüm Mimarisi / Entegratör" hem de "Teknik Satınalma / Şartname Denetimi" tarafında bulunmanın kazandırdığı çift yönlü perspektifle; birlikte çalıştığım stratejik iş ortaklarını hantal altyapı maliyetlerinden kurtarıyor, veri merkezi ve lisanslama süreçlerinde %25–%40 doğrulanabilir TCO tasarrufu ve sürdürülebilir bir rekabet üstünlüğü inşa ediyorum.</p>
             </div>
             <div class="vision-img-container">
-                <img src="https://www.atillayalcin.ai/atilla.jpg" alt="Atilla Yalcin">
+                <img src="https://www.atillayalcin.ai/atilla.jpg" alt="Atilla Yalçın" width="400" height="400" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -1146,17 +1148,17 @@ footer {
             <div class="grid" style="margin-bottom: 80px;">
                 <div class="value-prop-box">
                     <i class="fas fa-handshake"></i>
-                    <h4>Kurumsal Orkestrasyon</h4>
+                    <h3>Kurumsal Orkestrasyon</h3>
                     <p>Birlikte çalıştığımız kurumların teknik kapasitesini artırıyor, kurum hedefleriyle global pazar dinamiklerini mühendislik seviyesinde kusursuzca hizalıyorum.</p>
                 </div>
                 <div class="value-prop-box">
                     <i class="fas fa-chart-line"></i>
-                    <h4>Finansal Optimizasyon</h4>
+                    <h3>Finansal Optimizasyon</h3>
                     <p>Teknik mimarileri ROI ve TCO odaklı otonom finansal modellere dönüştürerek, kurumun yatırım geri dönüş hızını (kaldıracını) maksimize ediyorum.</p>
                 </div>
                 <div class="value-prop-box">
                     <i class="fas fa-check-double"></i>
-                    <h4>Operasyonel Güven</h4>
+                    <h3>Operasyonel Güven</h3>
                     <p>Projelerde "Sıfır Hata" prensibiyle çalışarak riskleri daha masada (laboratuvarda) çözer, şartname ve BoM kaynaklı zaman/maliyet kayıplarını tamamen engellerim.</p>
                 </div>
             </div>
@@ -1207,7 +1209,7 @@ footer {
         </span>
         <span style="color: #94a3b8; font-size: 0.75rem; font-family: monospace;">1080p • %100 Yerel • MIT</span>
       </div>
-      <video controls preload="metadata" playsinline poster="https://www.atillayalcin.ai/assets/aios-v400-tr-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #04070d; border: 1px solid #1e293b;">
+      <video controls preload="none" playsinline poster="https://www.atillayalcin.ai/assets/aios-v400-tr-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #04070d; border: 1px solid #1e293b;">
         <source src="https://www.atillayalcin.ai/assets/ATILLAYALCIN_AI_OS_v400_TR_Site.mp4" type="video/mp4">
         Tarayıcınız HTML5 video oynatmayı desteklemiyor.
       </video>
@@ -1447,7 +1449,7 @@ footer {
       <div style="display: flex; align-items: center; gap: 12px;">
         <span style="color: #aaa; font-weight: 600; font-size: 0.9rem;">Overseer-OS Odağı</span>
         <label style="position: relative; display: inline-block; width: 48px; height: 26px; cursor: pointer;">
-          <input type="checkbox" id="overseer-toggle" style="opacity: 0; width: 0; height: 0;" onchange="toggleOverseer()">
+          <input type="checkbox" id="overseer-toggle" aria-label="Overseer Modu Aç/Kapat" style="opacity: 0; width: 0; height: 0;" onchange="toggleOverseer()">
           <span id="toggle-bg" style="position: absolute; inset: 0; background-color: #333; transition: .35s; border-radius: 34px;">
             <span id="toggle-knob" style="position: absolute; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: #fff; transition: .35s; border-radius: 50%;"></span>
           </span>
@@ -1572,7 +1574,7 @@ footer {
       'DOM-E': { label: 'Altyapı, Cloud & Red Team', agent: 'dom-e-infra-sec', color: '#10b981', cmds: '/arch-review, /failover, /sizing, /migration, /repatriation, /lockin-free, /threat-model, /red-team, /pii-shield, /zero-trust, /vuln-audit', nodes: [11,12,27,30,45,46,48,49,50,53,55,68,70,73,74,75,77,81,82,87] },
       'DOM-F': { label: 'Ürün, Yazılım & AI Mühendisliği', agent: 'dom-f-ai-eng', color: '#14b8a6', cmds: '/prd, /rice, /refactor, /test-gen, /perf-opt, /api-spec, /data-pipeline, /prompt-eval, /rag-audit, /chunk-opt, /rerank, /route, /swarm, /heal', nodes: [7,13,14,15,28,37,41,51,56,60,65,66,69,71,72,86] },
       'DOM-G': { label: 'Yönetim, Finans & Büyüme', agent: 'dom-g-exec-fin', color: '#a855f7', cmds: '/pr-crisis, /board-deck, /contract-redline, /post-mortem, /runway, /unit-econ, /dcf-model, /tax-shield, /gtm-play, /sla-matrix', nodes: [18,25,26,58,62,80,84] },
-      'DOM-H': { label: 'Verimlilik & Zihinsel Modeller', agent: 'dom-h-clarity', color: '#6366f1', cmds: '/kb-search, /brain-dump, /bias-check, /reframe, /inversion, /first-principles, /feynman, /eisenhower, /deepwork, /burnout-shield', nodes: [24,31,33,35,36,78,79] }
+      'DOM-H': { label: 'Verimlilik & Zihinsel Modeller', agent: 'dom-h-clarity', color: '#a5b4fc', cmds: '/kb-search, /brain-dump, /bias-check, /reframe, /inversion, /first-principles, /feynman, /eisenhower, /deepwork, /burnout-shield', nodes: [24,31,33,35,36,78,79] }
     };
 
     const OVERSEER_COLOR = '#00f2ff';
@@ -2016,19 +2018,21 @@ footer {
         </div>
     </section>
 
+    </main>
+
     <footer>
-        <p>&copy; 2026 Atilla Yalçın • Kurumsal BT Altyapı & AI-Ready Dijital Mimarisi</p>
-        <p style="letter-spacing: 2px; margin-top: 10px; color: #777;">
-            <a href="mailto:contact@atillayalcin.ai" style="color: #777; text-decoration: none;">contact@atillayalcin.ai</a> • 
+        <p style="color: #cbd5e1;">&copy; 2026 Atilla Yalçın • Kurumsal BT Altyapı &amp; AI-Ready Dijital Mimarisi</p>
+        <p style="letter-spacing: 2px; margin-top: 10px; color: #cbd5e1;">
+            <a href="mailto:contact@atillayalcin.ai" style="color: #cbd5e1; text-decoration: none;">contact@atillayalcin.ai</a> • 
             <a href="https://wa.me/905336541069" target="_blank" style="color: #10b981; text-decoration: none;">+90 533 654 10 69</a> • 
             atillayalcin.ai
         </p>
         
         <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
-            <a href="https://github.com/yalcinatilla-dev" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-github"></i></a>
-            <a href="https://www.producthunt.com/@yalcinatilla_dev" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-product-hunt"></i></a>
-            <a href="https://www.linkedin.com/in/atillayalcin-ai" target="_blank" style="color: #888; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-linkedin"></i></a>
-            <a href="https://wa.me/905336541069" target="_blank" style="color: #10b981; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/yalcinatilla-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="color: #cbd5e1; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.producthunt.com/@yalcinatilla_dev" target="_blank" rel="noopener noreferrer" aria-label="Product Hunt" style="color: #cbd5e1; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-product-hunt" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/atillayalcin-ai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="color: #cbd5e1; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://wa.me/905336541069" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="color: #10b981; font-size: 1.2rem; transition: color 0.3s;"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
         </div>
 
         <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
@@ -2040,8 +2044,36 @@ footer {
 
 
     <script id="ay3d-bg-engine">
-/* ATILLAYALCIN.AI — Universal Atilla Yalçın Studio Scroll-World Background Engine (All Pages) */
+/* ATILLAYALCIN.AI — Universal Atilla Yalçın Studio Scroll-World Background Engine (Lazy Hardware GPU) */
 (function () {
+    function hasHardwareWebGL() {
+        try {
+            const c = document.createElement('canvas');
+            const opts = { failIfMajorPerformanceCaveat: true, powerPreference: 'high-performance' };
+            const gl = c.getContext('webgl2', opts) || c.getContext('webgl', opts);
+            if (!gl) return false;
+            const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+            if (dbg && /SwiftShader|llvmpipe|Software|Basic Render/i.test(String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ''))) return false;
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+            return true;
+        } catch (e) { return false; }
+    }
+    function scheduleAy3D() {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (reduceMotion || isCoarse || window.innerWidth < 900 || !hasHardwareWebGL()) return;
+        const sc = document.createElement('script');
+        sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        sc.async = true;
+        sc.onload = function () { if (typeof THREE !== 'undefined') bootAy3D(); };
+        document.head.appendChild(sc);
+    }
+    window.addEventListener('load', function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(scheduleAy3D, { timeout: 2000 });
+        else setTimeout(scheduleAy3D, 600);
+    }, { once: true });
+
+    function bootAy3D() {
     if (typeof THREE === 'undefined') return;
     if (!document.getElementById('ay3d-world-canvas')) {
         const c = document.createElement('canvas');
@@ -2061,7 +2093,7 @@ footer {
     const canvas = document.getElementById('ay3d-world-canvas');
     let renderer;
     try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     } catch (e) { return; }
 
     const PAGE_THEMES = {
@@ -2233,6 +2265,7 @@ footer {
         renderer.render(scene, camera);
     }
     requestAnimationFrame(loop);
+    }
 })();
 
     </script>
