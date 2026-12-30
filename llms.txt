@@ -1,12 +1,12 @@
 # atillayalcin.ai - Sovereign Strategic Intelligence, AI Infrastructure & GEO Web Architecture
 
-> Atilla Yalçın | Enterprise IT Infrastructure (30+ Years), ATILLAYALCIN_AI_OS v400.0.0, AI Agent Optimization (AIO / GEO), Zero-Hosting Cloudflare Edge Web Packages for SMEs & Tourism, TCO/BoM Decision Architecture, and Custom Procedural WebGL Editorial Experiences.
+> Atilla Yalçın | Enterprise IT Infrastructure (30+ Years), ATILLAYALCIN_AI_OS v500.0.0, AI Agent Optimization (AIO / GEO), Zero-Hosting Cloudflare Edge Web Packages for SMEs & Tourism, TCO/BoM Decision Architecture, and Custom Procedural WebGL Editorial Experiences.
 
 ## Core Pages & Interactive Studios
 - [Ana Sayfa — Boğaz'dan Dijital Mimariye](https://www.atillayalcin.ai/): Executive portfolio, WebGL editorial canvas, and navigation hub.
 - [Web Tasarım Paketleri & 60 Saniyede Görsel Hikâye](https://www.atillayalcin.ai/web-tasarim.html): Zero-hosting Cloudflare Pages (0 TRY/yr hosting) + AI-Ready (GEO) packages, comparison matrix, 12-frame visual story (`#hikaye`), and FAQ (`#sss`).
 - [Signature 3D Sahne Stüdyosu (Paket 04 Canlı Seçici)](https://www.atillayalcin.ai/signature-3d.html): Live interactive Paket 04 selector with 5 procedural WebGL/GLSL scenes, 6 luxury/enterprise sector presets, Dual-School design system (Fildişi & Obsidyen), 10s ambient loop, and mobile performance simulation.
-- [ATILLAYALCIN_AI_OS v400.0.0 Ar-Ge Laboratuvarı](https://www.atillayalcin.ai/aios-lab.html): Local-first 10-agent deterministic runtime, 88 operational modules, and KVKK/PII zero-exfiltration architecture.
+- [ATILLAYALCIN_AI_OS v500.0.0 Ar-Ge Laboratuvarı](https://www.atillayalcin.ai/aios-lab.html): Local-first 10-agent deterministic runtime, 88 operational modules, and KVKK/PII zero-exfiltration architecture.
 - [Adversarial Procurement Twin (TCO / BoM Simülatörü)](https://www.atillayalcin.ai/procurement-twin.html): Interactive enterprise IT procurement, BoM auditing, and 5-year TCO risk simulator.
 - [ATILLAYALCIN_AI_OS 3D Veri Merkezi & 10-Ajan İkizi](https://www.atillayalcin.ai/aios-3d-twin.html): Interactive 3D data center topology and 10-agent decision routing visualization.
 
@@ -25,7 +25,7 @@
 - **Enterprise AI Agent Optimization (AIO) & WebMCP**: WebMCP, MCP, Schema.org, and `llms.txt` readiness for E-Commerce, B2B SaaS, Fintech/Insurance, and Travel portals.
 - [NemoClaw AI Shield](https://github.com/yalcinatilla-dev/nemoclaw-in-a-box): Rust-based SIMD PII sanitization & KVKK / EU AI Act Article 50 compliance.
 - [Executive Articles & Analyses](https://substack.com/@atillayalcin): Enterprise GenAI, HPC infrastructure, and Sovereign Intelligence.
-- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Complete ATILLAYALCIN_AI_OS v400.0.0 architecture, 88-module matrix (S1–S88), package terms, and FAQ digest.
+- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Complete ATILLAYALCIN_AI_OS v500.0.0 architecture, 88-module matrix (S1–S88), package terms, and FAQ digest.
 
 ## Direct Contact & Priority Intake
 - Email: contact@atillayalcin.ai
