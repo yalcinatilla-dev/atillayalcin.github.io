@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://www.atillayalcin.ai/web-tasarim.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.atillayalcin.ai/geo.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
   </url>
   <url>
     <loc>https://www.atillayalcin.ai/signature-3d.html</loc>
