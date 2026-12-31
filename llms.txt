@@ -32,7 +32,7 @@
 - **Enterprise AI Agent Optimization (AIO) & WebMCP**: WebMCP, MCP, Schema.org, and `llms.txt` readiness for E-Commerce, B2B SaaS, Fintech/Insurance, and Travel portals.
 - [NemoClaw AI Shield](https://github.com/yalcinatilla-dev/nemoclaw-in-a-box): Rust-based SIMD PII sanitization & KVKK / EU AI Act Article 50 compliance.
 - [Executive Articles & Analyses](https://substack.com/@atillayalcin): Enterprise GenAI, HPC infrastructure, and Sovereign Intelligence.
-- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Complete ATILLAYALCIN_AI_OS v500.0.0 architecture, 88-module matrix (S1–S88), package terms, and FAQ digest.
+- [Full Knowledge Manifest](https://www.atillayalcin.ai/llms-full.txt): Complete ATILLAYALCIN_AI_OS v520.0.0 architecture, 88-module matrix (S1–S88), package terms, and FAQ digest.
 
 ## Direct Contact & Priority Intake
 - Email: contact@atillayalcin.ai
