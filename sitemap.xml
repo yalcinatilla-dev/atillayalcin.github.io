@@ -25,8 +25,14 @@
     <priority>0.92</priority>
   </url>
   <url>
+    <loc>https://www.atillayalcin.ai/control-tower.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.93</priority>
+  </url>
+  <url>
     <loc>https://www.atillayalcin.ai/aios-lab.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
